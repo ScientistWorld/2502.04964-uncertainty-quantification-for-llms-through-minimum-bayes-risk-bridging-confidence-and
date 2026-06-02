@@ -21,9 +21,10 @@ shows improved rejection performance on QA, summarization, and translation.
 - The paper reports GSM8K PRR/AUROC improvements for several 7B/8B base
   models; this workspace reproduces the GSM8K setting at smaller scale with an
   accessible open model.
-- Reproduced milestone: `core_claim`. On 123 GSM8K best-sample examples with
-  the Qwen3 replacement model, CoCoA-SP reached PRR 0.649 versus SP 0.256 and
-  consistency 0.536.
+- Reproduced milestone: `core_claim_plus`. On 64 GSM8K best-sample examples
+  with the Qwen3 replacement model, CoCoA-SP reached PRR 0.586 versus SP 0.509
+  and consistency 0.351. On 48 GSM8K MBR-selection examples, CoCoA-SP reached
+  PRR 0.793 versus SP 0.578 and consistency 0.372.
 
 ---
 
@@ -114,10 +115,11 @@ different generation protocol.
 
 ## Evaluation Protocol
 
-The current reusable benchmark evaluates GSM8K test questions. A method writes
-JSONL records containing a generated answer, exact-match quality, and named
-uncertainty scores. `scripts/evaluate.sh` reads those records and writes
-`scoring/scores.json`; it does not call the method implementation.
+The current reusable benchmark evaluates GSM8K test questions under greedy,
+best-sample, and MBR response-selection protocols. A method writes JSONL
+records containing a generated answer, a gold answer, and named uncertainty
+scores. `scripts/evaluate.sh` recomputes exact-match quality from the artifact
+and writes `scoring/scores.json`; it does not call the method implementation.
 
 ---
 
@@ -181,12 +183,38 @@ uncertainty scores. `scripts/evaluate.sh` reads those records and writes
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.4h
+- **Jobs**: 3 total (1 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 23:42] - core_claim_plus
+- The MBR job was killed after producing 61 of 64 requested rows, so the reusable MBR scale was reduced to a completed 48-row prefix.
+- Scored the real 48-row MBR artifact: CoCoA-SP/CoCoA-PPL/CoCoA-MTE PRR 0.793 beats SP/PPL PRR 0.578, MTE PRR 0.495, and consistency PRR 0.372.
+- Updated `scripts/reproduce.sh` and `scripts/run.sh` so the MBR experiment targets the completed 48-example scale.
+
+### [2026-06-02 23:09] - core_claim
+- Continuation audit found the implementation faithful to the paper's sampling-based CoCoA computation and the evaluator artifact-only.
+- Fixed evaluator integrity so correctness is recomputed from prediction/gold fields rather than trusting method-supplied quality labels.
+- Rescored the best-sample artifact at the reusable 64-example scale: CoCoA-SP PRR 0.586 beats SP PRR 0.509 and consistency PRR 0.351.
+- Added a planned MBR-selection experiment axis from the paper's third response-selection protocol; milestone remains `core_claim` until that job returns.
+
+### [2026-06-02 22:31] - core_claim
+- Implemented and evaluated the paper's sampling-based CoCoA uncertainty score: confidence uncertainty multiplied by Monte Carlo semantic consistency uncertainty.
+- Reproduced the core claim on GSM8K with an accessible Qwen3-1.7B model substitution: in the best-sample setup, CoCoA-SP improves PRR over both SP-only and consistency-only uncertainty.
+- Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

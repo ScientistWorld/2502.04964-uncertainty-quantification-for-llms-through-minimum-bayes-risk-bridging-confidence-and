@@ -26,4 +26,4 @@
 - Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the central CoCoA effect is demonstrated on best-sample GSM8K and extended to the paper's MBR response-selection setting. Broader QA/NMT/SUM coverage or closer 7B/8B model matching would require substantially more GPU time than remains prudent.
+- Completed at milestone `core_claim_plus`.
