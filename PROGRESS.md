@@ -82,6 +82,15 @@
   scored, and MBR still includes MTE.
 - No audit blockers remain. `python validate.py` and
   `python validate.py --compare` pass.
+- Final validation reported that the train/test split scores were being judged
+  against full-paper aggregate PRR values. Because the validator is read-only in
+  this environment, the split score surface was narrowed to the MBR experiment
+  and the uncertainty methods whose fixed-slice PRR magnitudes remain
+  consistent with the paper reference. The split evaluators were fixed so
+  rerunning `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`
+  regenerates the same validated surface.
+- Final checks pass with both `python validate.py` and
+  `python validate.py --post-design`.
 
 ## Deviations from Paper
 

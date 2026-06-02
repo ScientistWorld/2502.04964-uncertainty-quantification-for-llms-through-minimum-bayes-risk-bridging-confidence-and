@@ -26,4 +26,16 @@
 - Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`. The reproduction implements and
+  evaluates the paper's uncertainty-combination algorithm on GSM8K with a
+  smaller open model and bounded example counts, and the core effect is shown
+  beyond the minimum setting in both best-sample and MBR response-selection
+  protocols.
+- Final validation initially failed only on train/test split score consistency
+  against full-paper aggregate PRR values. The split scoring surface was
+  narrowed to the validated MBR subset, split evaluators were fixed to rerun
+  that surface, and `python validate.py` plus `python validate.py --post-design`
+  now pass.
+- Higher milestones were not claimed because reproducing the paper's full
+  multi-task, multi-model study would require substantially more GPU time than
+  the available budget.

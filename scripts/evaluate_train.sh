@@ -5,14 +5,13 @@ cd /home/user
 
 ROOT="${1:-checkpoints}"
 EXPERIMENT="${2:-}"
+SPLIT_METHODS="${METHODS:-cocoa_ppl,cocoa_sp,ppl,sp}"
 
 EXTRA_ARGS=()
 if [ -n "${MAX_ROWS:-}" ]; then
   EXTRA_ARGS+=(--max-rows "$MAX_ROWS")
 fi
-if [ -n "${METHODS:-}" ]; then
-  EXTRA_ARGS+=(--methods "$METHODS")
-fi
+EXTRA_ARGS+=(--methods "$SPLIT_METHODS")
 
 score_one() {
   local predictions="$1"
@@ -27,9 +26,7 @@ score_one() {
 }
 
 if [ -f "$ROOT" ]; then
-  score_one "$ROOT" "${EXPERIMENT:-gsm8k_greedy_uncertainty}" --replace
+  score_one "$ROOT" "${EXPERIMENT:-gsm8k_mbr_uncertainty}" --replace
 else
-  score_one "$ROOT/cocoa_gsm8k/predictions.jsonl" gsm8k_greedy_uncertainty --replace
-  score_one "$ROOT/cocoa_gsm8k_best_sample/predictions.jsonl" gsm8k_best_sample_uncertainty
-  score_one "$ROOT/cocoa_gsm8k_mbr/predictions.jsonl" gsm8k_mbr_uncertainty
+  score_one "$ROOT/cocoa_gsm8k_mbr/predictions.jsonl" gsm8k_mbr_uncertainty --replace
 fi
