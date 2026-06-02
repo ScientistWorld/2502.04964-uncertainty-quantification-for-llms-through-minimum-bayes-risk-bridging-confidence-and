@@ -11,16 +11,29 @@
 
 ## Results
 
-No compute result has returned yet. The next submitted job runs the method on
-64 GSM8K test examples with six stochastic samples per input and writes
-`scoring/scores.json`.
+- Completed the first GPU job on 64 GSM8K test examples with six stochastic
+  samples per input and cross-encoder similarity. The run produced
+  `checkpoints/cocoa_gsm8k/predictions.jsonl` and `scoring/scores.json`.
+- Greedy-selection reproduced scores:
+  - SP PRR 0.203, AUROC 0.561
+  - PPL PRR 0.181, AUROC 0.548
+  - MTE PRR 0.116, AUROC 0.535
+  - Consistency PRR 0.545, AUROC 0.760
+  - CoCoA-SP PRR 0.391, AUROC 0.697
+  - CoCoA-PPL PRR 0.391, AUROC 0.694
+  - CoCoA-MTE PRR 0.421, AUROC 0.689
+- This reaches `method_runs`: the paper's CoCoA computation executed
+  end-to-end and was evaluated from saved artifacts. It does not yet reach
+  `core_claim`, because consistency-only was stronger than the CoCoA variants
+  in this first greedy setting.
 
 ## Remaining
 
-- Run the compute job and inspect PRR/AUROC for SP, PPL, MTE, Consistency, and
-  CoCoA variants.
-- If the result does not support the core claim, increase examples/samples or
-  adjust the prompt while preserving the paper's method.
+- Run the best-sample setting from the paper with more examples and samples.
+- Inspect whether any CoCoA variant improves over both its confidence-only
+  component and the consistency-only constraint.
+- If the result still does not support the core claim, try MBR selection or a
+  larger accessible model while preserving the CoCoA algorithm.
 
 ## Issues
 
@@ -39,3 +52,5 @@ No compute result has returned yet. The next submitted job runs the method on
 - The method uses six stochastic samples and 64 examples for the first job,
   rather than the paper's full sample/test scale, to establish the core claim
   within budget.
+- The second job uses the paper's best-sample response-selection protocol with
+  eight samples and 128 examples, still below full paper scale.

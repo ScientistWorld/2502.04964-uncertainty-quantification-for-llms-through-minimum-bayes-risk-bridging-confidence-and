@@ -6,3 +6,10 @@ This experiment tests whether a method can attach useful uncertainty scores to
 math word-problem answers. The scientific purpose is to determine whether
 incorrect answers are ranked as more rejectable than correct answers under a
 fixed question-answering evaluation setting.
+
+## gsm8k_best_sample_uncertainty
+
+This experiment tests the same uncertainty-ranking problem when the answer being
+judged is chosen from stochastic candidates by model probability. The purpose is
+to check whether uncertainty remains useful under a common non-greedy answer
+selection setting while preserving the same task, dataset, and scoring rules.

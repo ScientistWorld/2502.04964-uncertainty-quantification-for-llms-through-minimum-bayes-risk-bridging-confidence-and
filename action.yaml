@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Run first GPU reproduction job: Qwen3-1.7B CoCoA on 64 GSM8K examples with six samples and cross-encoder similarity, then write scoring/scores.json."
+milestone: method_runs
+notes: "Run best-sample CoCoA on 128 GSM8K examples with eight samples and cross-encoder similarity to test the core claim against confidence-only and consistency-only constraints."

@@ -20,6 +20,8 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("predictions", nargs="?", default="checkpoints/cocoa_gsm8k/predictions.jsonl")
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--experiment", default="gsm8k_greedy_uncertainty")
+    parser.add_argument("--replace", action="store_true", help="Replace scores.json instead of merging this experiment.")
     return parser.parse_args()
 
 
@@ -48,9 +50,14 @@ def main() -> None:
             "num_examples": len(rows),
         }
 
-    scores = {"experiments": {"gsm8k_greedy_uncertainty": {"results": result_rows}}}
     out_path = Path(args.scores)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    if args.replace or not out_path.exists():
+        scores = {"experiments": {}}
+    else:
+        scores = json.loads(out_path.read_text())
+        scores.setdefault("experiments", {})
+    scores["experiments"][args.experiment] = {"results": result_rows}
     out_path.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 

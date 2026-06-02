@@ -6,6 +6,13 @@ Tests whether uncertainty scores rank incorrect GSM8K greedy generations above
 correct ones.
 - **Metric**: `prr` (higher is better)
 
+## Primary: gsm8k_best_sample_uncertainty
+
+Tests the same uncertainty ranking task when the evaluated answer is selected
+as the most probable stochastic sample, matching a second response-selection
+protocol from the paper.
+- **Metric**: `prr` (higher is better)
+
 ## Constraint: answer_quality
 
 Checks that uncertainty ranking is evaluated on actual generated answers rather

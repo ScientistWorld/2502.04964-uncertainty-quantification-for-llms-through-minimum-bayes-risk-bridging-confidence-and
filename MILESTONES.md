@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -19,6 +19,13 @@
 - Read the paper and extracted the CoCoA algorithm and evaluation protocol.
 - Implemented the method, evaluation, download script, and environment setup.
 - Preparing the first compute job; no method run has completed yet.
+
+### [2026-06-02 21:25] - method_runs
+- Completed the first GPU job on 64 GSM8K examples with six stochastic samples.
+- The actual CoCoA algorithm ran end-to-end and wrote artifact-based
+  PRR/AUROC scores.
+- Not claiming `core_claim` yet: in the greedy setting, consistency-only PRR
+  was higher than all CoCoA variants.
 
 ## Stop Justification
 - Not stopped.

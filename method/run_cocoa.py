@@ -22,6 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--top-k", type=int, default=50)
     parser.add_argument("--top-p", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument("--selection", choices=["greedy", "best_sample", "mbr"], default="greedy")
     parser.add_argument("--similarity", choices=["cross_encoder", "lexical"], default="cross_encoder")
     parser.add_argument("--similarity-model", default="data/downloads/cross-encoder-stsb-roberta-large")
     return parser.parse_args()
@@ -67,6 +68,29 @@ def generate_one(model, tokenizer, prompt: str, args, sample: bool, seed: int):
     return text.strip(), {"sp": sp, "ppl": ppl, "mte": mte}
 
 
+def select_candidate(greedy, samples, scorer: SimilarityScorer, selection: str):
+    if selection == "greedy":
+        return greedy, [sample["text"] for sample in samples], None
+
+    if selection == "best_sample":
+        selected_idx = min(range(len(samples)), key=lambda idx: samples[idx]["confidence"]["sp"])
+        return samples[selected_idx], [sample["text"] for sample in samples], selected_idx
+
+    sample_texts = [sample["text"] for sample in samples]
+    pair_requests = []
+    for candidate in sample_texts:
+        pair_requests.extend((candidate, other) for other in sample_texts)
+    pair_scores = scorer.score_pairs(pair_requests)
+    avg_dissimilarities = []
+    cursor = 0
+    for _ in sample_texts:
+        scores = pair_scores[cursor : cursor + len(sample_texts)]
+        cursor += len(sample_texts)
+        avg_dissimilarities.append(sum(1.0 - score for score in scores) / max(1, len(scores)))
+    selected_idx = min(range(len(samples)), key=lambda idx: avg_dissimilarities[idx])
+    return samples[selected_idx], sample_texts, selected_idx
+
+
 def main() -> None:
     args = parse_args()
     output_path = Path(args.output)
@@ -92,9 +116,10 @@ def main() -> None:
         for idx, row in enumerate(rows):
             prompt = format_gsm8k_prompt(row["question"])
             greedy_text, conf = generate_one(model, tokenizer, prompt, args, sample=False, seed=args.seed + idx)
+            greedy = {"text": greedy_text, "confidence": conf, "source": "greedy"}
             samples = []
             for sample_idx in range(args.samples):
-                sample_text, _ = generate_one(
+                sample_text, sample_conf = generate_one(
                     model,
                     tokenizer,
                     prompt,
@@ -102,33 +127,46 @@ def main() -> None:
                     sample=True,
                     seed=args.seed * 1000 + idx * 97 + sample_idx,
                 )
-                samples.append(sample_text)
+                samples.append(
+                    {
+                        "text": sample_text,
+                        "confidence": sample_conf,
+                        "source": "sample",
+                        "sample_index": sample_idx,
+                    }
+                )
 
-            similarities = scorer.score_pairs([(greedy_text, sample) for sample in samples])
+            selected, comparison_texts, selected_idx = select_candidate(greedy, samples, scorer, args.selection)
+            selected_text = selected["text"]
+            selected_conf = selected["confidence"]
+            similarities = scorer.score_pairs([(selected_text, sample_text) for sample_text in comparison_texts])
             u_cons = sum(1.0 - score for score in similarities) / max(1, len(similarities))
-            prediction = extract_gsm8k_answer(greedy_text)
+            prediction = extract_gsm8k_answer(selected_text)
             quality = 1.0 if prediction == row["gold"] else 0.0
             uncertainties = {
-                "sp": conf["sp"],
-                "ppl": conf["ppl"],
-                "mte": conf["mte"],
+                "sp": selected_conf["sp"],
+                "ppl": selected_conf["ppl"],
+                "mte": selected_conf["mte"],
                 "consistency": u_cons,
-                "cocoa_sp": conf["sp"] * u_cons,
-                "cocoa_ppl": conf["ppl"] * u_cons,
-                "cocoa_mte": conf["mte"] * u_cons,
+                "cocoa_sp": selected_conf["sp"] * u_cons,
+                "cocoa_ppl": selected_conf["ppl"] * u_cons,
+                "cocoa_mte": selected_conf["mte"] * u_cons,
             }
             record = {
                 "id": idx,
                 "question": row["question"],
                 "gold": row["gold"],
                 "prediction": prediction,
-                "response": greedy_text,
+                "response": selected_text,
+                "greedy_response": greedy_text,
                 "samples": samples,
                 "similarities": similarities,
                 "quality": quality,
                 "uncertainties": uncertainties,
+                "selection": {"mode": args.selection, "selected_sample_index": selected_idx},
                 "config": {
                     "samples": args.samples,
+                    "selection": args.selection,
                     "similarity": args.similarity,
                     "temperature": args.temperature,
                     "top_k": args.top_k,
