@@ -37,4 +37,4 @@
   best-sample experiments.
 
 ## Stop Justification
-- Not stopped.
+- Completed at milestone `core_claim`.

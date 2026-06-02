@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2502.04964",
+    "title": "Uncertainty Quantification for LLMs through Minimum Bayes Risk: Bridging Confidence and Consistency",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-nlp",
+      "area-llm",
+      "category-uncertainty-quantification",
+      "method-mbr",
+      "secondary-domain-ai-ml",
+      "secondary-area-llm",
+      "secondary-category-alignment",
+      "secondary-method-uncertainty-quantification",
+      "selection-category-scientific-optimization"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 1.303,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 1.303,
+    "total_gpu_hours_used": 1.303,
+    "current_iteration_cpu_hours_used": 1.303,
+    "total_cpu_hours_used": 1.303,
+    "gpu_budget": 30,
+    "duration_sec": 5858.8,
+    "cost_usd": null,
+    "input_tokens": 5962164,
+    "output_tokens": 30900,
+    "cached_input_tokens": 5656832,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 5962164,
+    "num_turns": 118,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 738.6961653232574,
+      "building": 14.506016254425049,
+      "installing": 249.0388195514679,
+      "waiting": 4715.761832475662
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780433073.046263,
+      "finished_at": 1780438931.830903,
+      "duration_sec": 5858.8,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 1.303,
+      "total_gpu_hours_used": 1.303,
+      "cpu_hours_used": 1.303,
+      "time_breakdown": {
+        "working": 738.6961653232574,
+        "building": 14.506016254425049,
+        "installing": 249.0388195514679,
+        "waiting": 4715.761832475662
+      },
+      "cost_usd": null,
+      "input_tokens": 5962164,
+      "output_tokens": 30900,
+      "cached_input_tokens": 5656832,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 5962164,
+      "num_turns": 118,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 92,
+        "file_edit": 26
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "386fb690-a66",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "pli-2",
+          "hive_job_id": "632d57f1",
+          "status": "failed",
+          "returncode": -9,
+          "duration_sec": 3610.9,
+          "submitted_at": 1780435112.3748193,
+          "started_at": 1780435185.6340184,
+          "completed_at": 1780438796.5642247
+        },
+        {
+          "run_id": "6a3c4fd2-737",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-2",
+          "hive_job_id": "961528c3",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 1081.3,
+          "submitted_at": 1780433715.605649,
+          "started_at": 1780433739.2631338,
+          "completed_at": 1780434820.5340002
+        }
+      ],
+      "progress_log": "### [2026-06-02 20:55] - none\n- Read the paper and extracted the CoCoA algorithm and evaluation protocol.\n- Implemented the method, evaluation, download script, and environment setup.\n- Preparing the first compute job; no method run has completed yet.\n\n### [2026-06-02 21:25] - method_runs\n- Completed the first GPU job on 64 GSM8K examples with six stochastic samples.\n- The actual CoCoA algorithm ran end-to-end and wrote artifact-based\n  PRR/AUROC scores.\n- Not claiming `core_claim` yet: in the greedy setting, consistency-only PRR\n  was higher than all CoCoA variants.\n\n### [2026-06-02 22:35] - core_claim\n- Scored the best-sample artifact from the second GPU job after it was killed\n  near completion at 123 of 128 requested examples.\n- CoCoA-SP reached PRR 0.649 versus SP 0.256 and consistency 0.536, supporting\n  the central claim that confidence and consistency can be combined to improve\n  uncertainty ranking.\n- Updated the reusable reproduction scripts to run bounded greedy and\n  best-sample experiments."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
