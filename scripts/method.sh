@@ -1,14 +1,20 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
-
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+LIMIT="${LIMIT:-64}"
+SAMPLES="${SAMPLES:-6}"
+SIMILARITY="${SIMILARITY:-cross_encoder}"
+OUTPUT="${OUTPUT:-checkpoints/cocoa_gsm8k/predictions.jsonl}"
+
+python -m method.run_cocoa \
+  --model-path data/downloads/Qwen3-1.7B \
+  --dataset data/downloads/gsm8k/test.jsonl \
+  --output "$OUTPUT" \
+  --limit "$LIMIT" \
+  --samples "$SAMPLES" \
+  --similarity "$SIMILARITY" \
+  --similarity-model data/downloads/cross-encoder-stsb-roberta-large
+
+bash scripts/evaluate.sh "$OUTPUT"

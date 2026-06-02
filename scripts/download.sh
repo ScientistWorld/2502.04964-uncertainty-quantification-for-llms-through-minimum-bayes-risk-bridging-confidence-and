@@ -1,30 +1,49 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Estimated total download size: about 5.9 GB
+# Estimated disk usage after extraction: about 5.9 GB
+set -euo pipefail
 
-set -e
+cd /home/user
+mkdir -p data/downloads
 
-cd "$(dirname "$0")"
+if [ ! -e data/downloads/gsm8k ]; then
+  mkdir -p data/downloads/gsm8k
+  python - <<'PY'
+from huggingface_hub import hf_hub_download
+from pathlib import Path
+import json
+try:
+    import pandas as pd
+except ImportError as exc:
+    raise SystemExit("pandas is required for GSM8K parquet conversion") from exc
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+root = Path("data/downloads/gsm8k")
+for split in ["train", "test"]:
+    file_path = hf_hub_download(
+        repo_id="openai/gsm8k",
+        repo_type="dataset",
+        filename=f"main/{split}-00000-of-00001.parquet",
+        local_dir="data/downloads/hf_gsm8k_raw",
+    )
+    df = pd.read_parquet(file_path)
+    with (root / f"{split}.jsonl").open("w") as handle:
+        for record in df.to_dict(orient="records"):
+            handle.write(json.dumps({"question": record["question"], "answer": record["answer"]}) + "\n")
+PY
+fi
+
+if [ ! -e data/downloads/Qwen3-1.7B/config.json ]; then
+  hf download Qwen/Qwen3-1.7B --local-dir data/downloads/Qwen3-1.7B
+fi
+
+if [ ! -e data/downloads/cross-encoder-stsb-roberta-large/config.json ]; then
+  hf download cross-encoder/stsb-roberta-large \
+    --include config.json \
+    --include tokenizer.json \
+    --include tokenizer_config.json \
+    --include special_tokens_map.json \
+    --include vocab.json \
+    --include merges.txt \
+    --include model.safetensors \
+    --local-dir data/downloads/cross-encoder-stsb-roberta-large
+fi

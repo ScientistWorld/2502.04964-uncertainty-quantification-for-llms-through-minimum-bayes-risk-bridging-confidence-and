@@ -1,15 +1,28 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The primary metric is Prediction Rejection Ratio (PRR), computed up to a
+50% rejection threshold. Predictions are sorted by their submitted uncertainty
+score, the most uncertain examples are progressively rejected, and the mean
+quality of the retained predictions is integrated over rejection rates. PRR is
+the area improvement over random rejection divided by the improvement achieved
+by an oracle ranking. Higher is better.
+
+For question answering, answer quality is exact-match accuracy after extracting
+the final numeric answer. AUROC is also reported for whether the uncertainty
+score identifies incorrect answers; higher is better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The benchmark reports information-only uncertainty scores, consistency-only
+uncertainty, and combined uncertainty scores. A useful solution should improve
+PRR over the single-signal baselines without reducing answer accuracy through a
+different generation protocol.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The current reusable benchmark evaluates GSM8K test questions. A method writes
+JSONL records containing a generated answer, exact-match quality, and named
+uncertainty scores. `scripts/evaluate.sh` reads those records and writes
+`scoring/scores.json`; it does not call the method implementation.

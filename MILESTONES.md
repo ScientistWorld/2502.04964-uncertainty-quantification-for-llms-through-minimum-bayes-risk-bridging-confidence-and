@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 20:55] - none
+- Read the paper and extracted the CoCoA algorithm and evaluation protocol.
+- Implemented the method, evaluation, download script, and environment setup.
+- Preparing the first compute job; no method run has completed yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

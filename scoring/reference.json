@@ -1,0 +1,24 @@
+{
+  "experiments": {
+    "gsm8k_greedy_uncertainty": {
+      "description": "GSM8K question answering uncertainty ranking under greedy decoding. Reference values are paper-reported GSM8K PRR/AUROC for base 7B/8B models where available; reproduction uses a documented smaller open model substitution.",
+      "weight": 1.0,
+      "primary_metric": "prr",
+      "metrics": {
+        "prr": {"higher_is_better": true, "coefficient": 1.0},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "sp": {"type": "baseline", "prr": 0.104, "auroc": 0.731},
+        "ppl": {"type": "baseline", "prr": 0.156, "auroc": 0.700},
+        "mte": {"type": "baseline", "prr": 0.054, "auroc": 0.721},
+        "consistency": {"type": "baseline", "prr": 0.387},
+        "cocoa_sp": {"type": "proposed", "prr": 0.300, "auroc": 0.774},
+        "cocoa_ppl": {"type": "proposed", "prr": 0.128, "auroc": 0.800},
+        "cocoa_mte": {"type": "proposed", "prr": 0.050, "auroc": 0.814}
+      }
+    }
+  }
+}

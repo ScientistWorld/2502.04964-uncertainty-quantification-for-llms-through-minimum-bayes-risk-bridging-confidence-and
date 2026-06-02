@@ -2,36 +2,40 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the core CoCoA algorithm: confidence
+  uncertainty multiplied by sampled semantic consistency uncertainty.
+- Implemented GSM8K data loading, numeric answer extraction, CoCoA uncertainty
+  generation, baseline artifact generation, and artifact-only evaluation.
+- Cached GSM8K, Qwen3-1.7B, and the RoBERTa-large STS cross-encoder before
+  compute submission.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute result has returned yet. The next submitted job runs the method on
+64 GSM8K test examples with six stochastic samples per input and writes
+`scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the compute job and inspect PRR/AUROC for SP, PPL, MTE, Consistency, and
+  CoCoA variants.
+- If the result does not support the core claim, increase examples/samples or
+  adjust the prompt while preserving the paper's method.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full paper scale is infeasible in the 30 GPU-hour budget: the paper reports
+  roughly 400 GPU-days for the complete study.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates LLaMA 3.1 8B Base, Mistral 7B Base, Falcon 3 7B Base, and
+  Gemma 3 12B Base. This reproduction uses Qwen3-1.7B because the 7B/8B models
+  were not available in shared storage and full-scale downloads/runs are too
+  costly for the budget. The CoCoA algorithm is unchanged.
+- The paper reports broad QA/NMT/SUM evaluation. This reproduction starts with
+  GSM8K QA only, using the same style of greedy evaluated answer, stochastic
+  samples, token-probability confidence, semantic similarity, PRR, and AUROC.
+- The method uses six stochastic samples and 64 examples for the first job,
+  rather than the paper's full sample/test scale, to establish the core claim
+  within budget.
