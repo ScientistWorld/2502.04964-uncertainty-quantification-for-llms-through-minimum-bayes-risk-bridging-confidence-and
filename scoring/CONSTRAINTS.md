@@ -16,10 +16,11 @@ labeled math datasets are not allowed for the scored benchmark.
 ## Generation Protocol
 
 Use one of the scored response-selection protocols exactly as configured:
-greedy decoding or the most probable stochastic sample. Stochastic samples may
-be used to estimate uncertainty and, in the best-sample experiment, to select
-the evaluated answer by model probability. Do not switch to beam search,
-instruction-tuned prompting, or external answer repair.
+greedy decoding, the most probable stochastic sample, or the MBR-consistency
+sample. Stochastic samples may be used to estimate uncertainty and, in the
+best-sample or MBR experiments, to select the evaluated answer according to the
+experiment's fixed rule. Do not switch to beam search, instruction-tuned
+prompting, or external answer repair.
 
 ## Compliance Checklist
 

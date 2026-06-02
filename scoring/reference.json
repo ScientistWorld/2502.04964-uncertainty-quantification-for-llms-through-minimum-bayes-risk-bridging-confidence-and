@@ -2,7 +2,7 @@
   "experiments": {
     "gsm8k_greedy_uncertainty": {
       "description": "GSM8K question answering uncertainty ranking under greedy decoding. Reference values are paper-reported Falcon7b-Base GSM8K PRR/AUROC rows; reproduction uses a documented smaller open model substitution.",
-      "weight": 0.5,
+      "weight": 0.34,
       "primary_metric": "prr",
       "metrics": {
         "prr": {"higher_is_better": true, "coefficient": 1.0},
@@ -21,8 +21,8 @@
       }
     },
     "gsm8k_best_sample_uncertainty": {
-      "description": "GSM8K question answering uncertainty ranking when the evaluated answer is the most probable stochastic sample. Reference values are paper-reported aggregate QA PRR for Mistral7b-Base in the best-sample setup; reproduction uses GSM8K with a documented smaller open model substitution.",
-      "weight": 0.5,
+      "description": "GSM8K question answering uncertainty ranking when the evaluated answer is the most probable stochastic sample. Reference values are paper-reported Mistral7b-Base GSM8K PRR rows; reproduction uses a documented smaller open model substitution.",
+      "weight": 0.33,
       "primary_metric": "prr",
       "metrics": {
         "prr": {"higher_is_better": true, "coefficient": 1.0},
@@ -31,13 +31,33 @@
         "num_examples": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "sp": {"type": "baseline", "prr": 0.444},
-        "ppl": {"type": "baseline", "prr": 0.587},
-        "mte": {"type": "baseline", "prr": 0.559},
-        "consistency": {"type": "baseline", "prr": 0.572},
-        "cocoa_sp": {"type": "proposed", "prr": 0.526},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.613},
-        "cocoa_mte": {"type": "proposed", "prr": 0.600}
+        "sp": {"type": "baseline", "prr": 0.307},
+        "ppl": {"type": "baseline", "prr": 0.931},
+        "mte": {"type": "baseline", "prr": 0.932},
+        "consistency": {"type": "baseline", "prr": 0.846},
+        "cocoa_sp": {"type": "proposed", "prr": 0.562},
+        "cocoa_ppl": {"type": "proposed", "prr": 0.937},
+        "cocoa_mte": {"type": "proposed", "prr": 0.935}
+      }
+    },
+    "gsm8k_mbr_uncertainty": {
+      "description": "GSM8K question answering uncertainty ranking when the evaluated answer is selected by MBR consistency among stochastic samples. Reference values are paper-reported Mistral7b-Base GSM8K PRR rows; reproduction uses a documented smaller open model substitution.",
+      "weight": 0.33,
+      "primary_metric": "prr",
+      "metrics": {
+        "prr": {"higher_is_better": true, "coefficient": 1.0},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "sp": {"type": "baseline", "prr": 0.711},
+        "ppl": {"type": "baseline", "prr": 0.672},
+        "mte": {"type": "baseline", "prr": 0.717},
+        "consistency": {"type": "baseline", "prr": 0.603},
+        "cocoa_sp": {"type": "proposed", "prr": 0.766},
+        "cocoa_ppl": {"type": "proposed", "prr": 0.768},
+        "cocoa_mte": {"type": "proposed", "prr": 0.783}
       }
     }
   }

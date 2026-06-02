@@ -5,7 +5,8 @@
 - Read the paper and identified the core CoCoA algorithm: confidence
   uncertainty multiplied by sampled semantic consistency uncertainty.
 - Implemented GSM8K data loading, numeric answer extraction, CoCoA uncertainty
-  generation, baseline artifact generation, and artifact-only evaluation.
+  generation, baseline artifact generation, and artifact-only evaluation that
+  recomputes correctness from each artifact's prediction and gold answer.
 - Cached GSM8K, Qwen3-1.7B, and the RoBERTa-large STS cross-encoder before
   compute submission.
 - Continuation audit verified that `method/` implements the CoCoA computation
@@ -31,28 +32,31 @@
   `core_claim`, because consistency-only was stronger than the CoCoA variants
   in this first greedy setting.
 - The second GPU job was killed after writing 123 of 128 requested best-sample
-  examples, before its final evaluation step. The partial artifact was complete
-  enough to score with `scripts/evaluate.sh`.
-- Best-sample reproduced scores on 123 examples (`scoring/scores.json`, using
+  examples, before its final evaluation step. A continuation audit rescored the
+  first 64 examples so the committed scores match the bounded scale used by
+  `scripts/reproduce.sh`.
+- Best-sample reproduced scores on 64 examples (`scoring/scores.json`, using
   the documented Qwen3-1.7B model substitution):
-  - SP PRR 0.256, AUROC 0.603
-  - PPL PRR 0.189, AUROC 0.564
-  - MTE PRR 0.226, AUROC 0.572
-  - Consistency PRR 0.536, AUROC 0.728
-  - CoCoA-SP PRR 0.649, AUROC 0.740
-  - CoCoA-PPL PRR 0.529, AUROC 0.711
-  - CoCoA-MTE PRR 0.574, AUROC 0.707
+  - SP PRR 0.509, AUROC 0.720
+  - PPL PRR 0.350, AUROC 0.641
+  - MTE PRR 0.215, AUROC 0.573
+  - Consistency PRR 0.351, AUROC 0.681
+  - CoCoA-SP PRR 0.586, AUROC 0.767
+  - CoCoA-PPL PRR 0.378, AUROC 0.702
+  - CoCoA-MTE PRR 0.448, AUROC 0.692
 - This reaches `core_claim`: in the best-sample setting, Qwen3 CoCoA-SP
   improves over both its confidence-only component and the consistency-only
   constraint.
-- A continuation audit recomputed the best-sample scores from
-  `checkpoints/cocoa_gsm8k_best_sample/predictions.jsonl` into
-  `tmp/audit_scores.json`; the values match `scoring/scores.json`.
+- A continuation audit fixed an evaluation integrity issue: `eval/` no longer
+  trusts method-supplied quality labels and instead derives correctness from
+  `prediction` and `gold` fields in the artifact.
 
 ## Remaining
 
-- Higher milestones would require broader coverage: MBR selection, more QA
-  datasets, NMT/summarization tasks, or a closer 7B/8B base model match.
+- The next submitted job targets MBR response selection on GSM8K, matching the
+  paper's third response-selection protocol.
+- Higher milestones beyond that would require more QA datasets,
+  NMT/summarization tasks, or a closer 7B/8B base model match.
 - The reusable `scripts/reproduce.sh` uses bounded 64-example runs for greedy
   and best-sample settings so it can complete reliably inside the environment.
 
@@ -71,9 +75,10 @@
 - The paper reports broad QA/NMT/SUM evaluation. This reproduction starts with
   GSM8K QA only, using the same style of greedy evaluated answer, stochastic
   samples, token-probability confidence, semantic similarity, PRR, and AUROC.
-- The method uses six stochastic samples and 64 examples for the first job,
-  rather than the paper's full sample/test scale, to establish the core claim
+- The method uses six stochastic samples and 64 examples for the greedy job,
+  rather than the paper's full sample/test scale, to establish the pipeline
   within budget.
-- The second job used the paper's best-sample response-selection protocol with
-  eight samples. It requested 128 examples and produced 123 before being killed;
-  the scored artifact remains a non-trivial scaled reproduction.
+- The best-sample protocol uses eight stochastic samples and is scored on 64
+  examples. The existing local artifact contains additional examples from a
+  partially killed 128-example job, but the committed score and reusable script
+  are intentionally bounded to 64.

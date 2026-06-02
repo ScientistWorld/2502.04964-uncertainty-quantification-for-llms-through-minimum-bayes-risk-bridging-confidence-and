@@ -2,18 +2,19 @@ import argparse
 import json
 from pathlib import Path
 
+from data.gsm8k import extract_gsm8k_answer
 from eval.metrics import auroc, mean, prr
 
 
-METHOD_MAP = {
-    "sp": "sp",
-    "ppl": "ppl",
-    "mte": "mte",
-    "consistency": "consistency",
-    "cocoa_sp": "cocoa_sp",
-    "cocoa_ppl": "cocoa_ppl",
-    "cocoa_mte": "cocoa_mte",
-}
+KNOWN_UNCERTAINTIES = [
+    "sp",
+    "ppl",
+    "mte",
+    "consistency",
+    "cocoa_sp",
+    "cocoa_ppl",
+    "cocoa_mte",
+]
 
 
 def parse_args():
@@ -34,16 +35,36 @@ def read_jsonl(path: str | Path) -> list[dict]:
     return rows
 
 
+def answer_quality(row: dict) -> float:
+    gold = extract_gsm8k_answer(str(row.get("gold", "")))
+    raw_prediction = row.get("prediction")
+    if raw_prediction is None:
+        raw_prediction = row.get("response", "")
+    prediction = extract_gsm8k_answer(str(raw_prediction))
+    return 1.0 if prediction and prediction == gold else 0.0
+
+
+def uncertainty_keys(rows: list[dict]) -> list[str]:
+    discovered: set[str] = set()
+    for row in rows:
+        discovered.update(row.get("uncertainties", {}).keys())
+    ordered = [key for key in KNOWN_UNCERTAINTIES if key in discovered]
+    ordered.extend(sorted(discovered - set(KNOWN_UNCERTAINTIES)))
+    if not ordered:
+        raise ValueError("No uncertainty scores found in prediction artifact.")
+    return ordered
+
+
 def main() -> None:
     args = parse_args()
     rows = read_jsonl(args.predictions)
-    qualities = [float(row["quality"]) for row in rows]
+    qualities = [answer_quality(row) for row in rows]
     errors = [0 if quality >= 0.5 else 1 for quality in qualities]
 
     result_rows = {}
-    for method_name, key in METHOD_MAP.items():
+    for key in uncertainty_keys(rows):
         uncertainties = [float(row["uncertainties"][key]) for row in rows]
-        result_rows[method_name] = {
+        result_rows[key] = {
             "prr": prr(qualities, uncertainties),
             "auroc": auroc(errors, uncertainties),
             "accuracy": mean(qualities),

@@ -25,4 +25,5 @@ score. The scored answer generation protocol and dataset should remain fixed.
 - Replacing uncertainty quantification with supervised correctness prediction
   trained on GSM8K test labels.
 - Changing the problem to reranking many generated answers by answer quality.
-  The benchmark scores uncertainty for the fixed greedy answer.
+  Each benchmark split scores uncertainty for the response selected by that
+  experiment's fixed protocol.

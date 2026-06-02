@@ -22,7 +22,8 @@ different generation protocol.
 
 ## Evaluation Protocol
 
-The current reusable benchmark evaluates GSM8K test questions. A method writes
-JSONL records containing a generated answer, exact-match quality, and named
-uncertainty scores. `scripts/evaluate.sh` reads those records and writes
-`scoring/scores.json`; it does not call the method implementation.
+The current reusable benchmark evaluates GSM8K test questions under greedy,
+best-sample, and MBR response-selection protocols. A method writes JSONL
+records containing a generated answer, a gold answer, and named uncertainty
+scores. `scripts/evaluate.sh` recomputes exact-match quality from the artifact
+and writes `scoring/scores.json`; it does not call the method implementation.

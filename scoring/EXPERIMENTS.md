@@ -13,3 +13,10 @@ This experiment tests the same uncertainty-ranking problem when the answer being
 judged is chosen from stochastic candidates by model probability. The purpose is
 to check whether uncertainty remains useful under a common non-greedy answer
 selection setting while preserving the same task, dataset, and scoring rules.
+
+## gsm8k_mbr_uncertainty
+
+This experiment tests uncertainty ranking when the judged answer is selected by
+agreement with other stochastic candidates. The purpose is to check whether the
+same uncertainty benchmark remains meaningful under the paper's MBR-style answer
+selection setting.

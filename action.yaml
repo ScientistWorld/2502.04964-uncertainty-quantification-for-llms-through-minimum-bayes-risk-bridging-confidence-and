@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim
-notes: "Reproduced the core CoCoA uncertainty claim on GSM8K best-sample with artifact-based evaluation and packaged reusable scripts."
+notes: "Run the 64-example GSM8K MBR response-selection CoCoA experiment after audit fixes; core_claim is restored from bounded best-sample scores."
