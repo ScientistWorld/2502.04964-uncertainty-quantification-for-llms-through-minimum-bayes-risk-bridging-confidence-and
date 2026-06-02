@@ -17,7 +17,8 @@
 - Completed the first GPU job on 64 GSM8K test examples with six stochastic
   samples per input and cross-encoder similarity. The run produced
   `checkpoints/cocoa_gsm8k/predictions.jsonl` and `scoring/scores.json`.
-- Greedy-selection reproduced scores (`qwen3_*` entries in `scores.json`):
+- Greedy-selection reproduced scores (`scoring/scores.json`, using the
+  documented Qwen3-1.7B model substitution):
   - SP PRR 0.203, AUROC 0.561
   - PPL PRR 0.181, AUROC 0.548
   - MTE PRR 0.116, AUROC 0.535
@@ -32,8 +33,8 @@
 - The second GPU job was killed after writing 123 of 128 requested best-sample
   examples, before its final evaluation step. The partial artifact was complete
   enough to score with `scripts/evaluate.sh`.
-- Best-sample reproduced scores on 123 examples (`qwen3_*` entries in
-  `scores.json`):
+- Best-sample reproduced scores on 123 examples (`scoring/scores.json`, using
+  the documented Qwen3-1.7B model substitution):
   - SP PRR 0.256, AUROC 0.603
   - PPL PRR 0.189, AUROC 0.564
   - MTE PRR 0.226, AUROC 0.572
@@ -57,7 +58,7 @@
 
 ## Issues
 
-- Full paper scale is infeasible in the 30 GPU-hour budget: the paper reports
+- Full paper scale is infeasible in the 10 GPU-hour budget: the paper reports
   roughly 400 GPU-days for the complete study.
 - No audit blockers remain. `python validate.py --compare` passes.
 

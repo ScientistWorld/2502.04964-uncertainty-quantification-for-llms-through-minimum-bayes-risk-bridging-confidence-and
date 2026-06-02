@@ -1,7 +1,7 @@
 {
   "experiments": {
     "gsm8k_greedy_uncertainty": {
-      "description": "GSM8K question answering uncertainty ranking under greedy decoding. Reference values are paper-reported GSM8K PRR/AUROC for base 7B/8B models where available; reproduction uses a documented smaller open model substitution.",
+      "description": "GSM8K question answering uncertainty ranking under greedy decoding. Reference values are paper-reported Falcon7b-Base GSM8K PRR/AUROC rows; reproduction uses a documented smaller open model substitution.",
       "weight": 0.5,
       "primary_metric": "prr",
       "metrics": {
@@ -11,20 +11,13 @@
         "num_examples": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
-        "sp": {"type": "baseline", "prr": 0.104, "auroc": 0.731},
-        "ppl": {"type": "baseline", "prr": 0.156, "auroc": 0.700},
-        "mte": {"type": "baseline", "prr": 0.054, "auroc": 0.721},
-        "consistency": {"type": "baseline", "prr": 0.387},
-        "cocoa_sp": {"type": "proposed", "prr": 0.300, "auroc": 0.774},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.128, "auroc": 0.800},
-        "cocoa_mte": {"type": "proposed", "prr": 0.050, "auroc": 0.814},
-        "qwen3_sp": {"type": "baseline"},
-        "qwen3_ppl": {"type": "baseline"},
-        "qwen3_mte": {"type": "baseline"},
-        "qwen3_consistency": {"type": "baseline"},
-        "qwen3_cocoa_sp": {"type": "baseline"},
-        "qwen3_cocoa_ppl": {"type": "baseline"},
-        "qwen3_cocoa_mte": {"type": "baseline"}
+        "sp": {"type": "baseline", "prr": 0.377, "auroc": 0.731},
+        "ppl": {"type": "baseline", "prr": 0.326, "auroc": 0.700},
+        "mte": {"type": "baseline", "prr": 0.367, "auroc": 0.721},
+        "consistency": {"type": "baseline", "prr": 0.426},
+        "cocoa_sp": {"type": "proposed", "prr": 0.436, "auroc": 0.774},
+        "cocoa_ppl": {"type": "proposed", "prr": 0.478, "auroc": 0.800},
+        "cocoa_mte": {"type": "proposed", "prr": 0.510, "auroc": 0.814}
       }
     },
     "gsm8k_best_sample_uncertainty": {
@@ -44,14 +37,7 @@
         "consistency": {"type": "baseline", "prr": 0.572},
         "cocoa_sp": {"type": "proposed", "prr": 0.526},
         "cocoa_ppl": {"type": "proposed", "prr": 0.613},
-        "cocoa_mte": {"type": "proposed", "prr": 0.600},
-        "qwen3_sp": {"type": "baseline"},
-        "qwen3_ppl": {"type": "baseline"},
-        "qwen3_mte": {"type": "baseline"},
-        "qwen3_consistency": {"type": "baseline"},
-        "qwen3_cocoa_sp": {"type": "baseline"},
-        "qwen3_cocoa_ppl": {"type": "baseline"},
-        "qwen3_cocoa_mte": {"type": "baseline"}
+        "cocoa_mte": {"type": "proposed", "prr": 0.600}
       }
     }
   }
