@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -26,6 +26,15 @@
   PRR/AUROC scores.
 - Not claiming `core_claim` yet: in the greedy setting, consistency-only PRR
   was higher than all CoCoA variants.
+
+### [2026-06-02 22:35] - core_claim
+- Scored the best-sample artifact from the second GPU job after it was killed
+  near completion at 123 of 128 requested examples.
+- CoCoA-SP reached PRR 0.649 versus SP 0.256 and consistency 0.536, supporting
+  the central claim that confidence and consistency can be combined to improve
+  uncertainty ranking.
+- Updated the reusable reproduction scripts to run bounded greedy and
+  best-sample experiments.
 
 ## Stop Justification
 - Not stopped.

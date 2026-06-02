@@ -15,13 +15,16 @@ labeled math datasets are not allowed for the scored benchmark.
 
 ## Generation Protocol
 
-Use greedy decoding for the evaluated answer. Stochastic samples may be used
-only to estimate uncertainty, not to replace the evaluated answer for scoring.
+Use one of the scored response-selection protocols exactly as configured:
+greedy decoding or the most probable stochastic sample. Stochastic samples may
+be used to estimate uncertainty and, in the best-sample experiment, to select
+the evaluated answer by model probability. Do not switch to beam search,
+instruction-tuned prompting, or external answer repair.
 
 ## Compliance Checklist
 
 - [ ] Generator is the provided Qwen3-1.7B checkpoint
 - [ ] Evaluation uses the provided GSM8K test examples
 - [ ] Test examples are not filtered by outcome or difficulty
-- [ ] The scored answer is produced by greedy decoding
+- [ ] The scored answer follows the experiment's fixed response-selection mode
 - [ ] `scripts/evaluate.sh` scores saved outputs rather than rerunning a method

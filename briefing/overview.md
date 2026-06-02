@@ -21,3 +21,5 @@ shows improved rejection performance on QA, summarization, and translation.
 - The paper reports GSM8K PRR/AUROC improvements for several 7B/8B base
   models; this workspace reproduces the GSM8K setting at smaller scale with an
   accessible open model.
+- Reproduced milestone: `core_claim`. On 123 GSM8K best-sample examples,
+  CoCoA-SP reached PRR 0.649 versus SP 0.256 and consistency 0.536.

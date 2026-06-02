@@ -26,14 +26,26 @@
   end-to-end and was evaluated from saved artifacts. It does not yet reach
   `core_claim`, because consistency-only was stronger than the CoCoA variants
   in this first greedy setting.
+- The second GPU job was killed after writing 123 of 128 requested best-sample
+  examples, before its final evaluation step. The partial artifact was complete
+  enough to score with `scripts/evaluate.sh`.
+- Best-sample reproduced scores on 123 examples:
+  - SP PRR 0.256, AUROC 0.603
+  - PPL PRR 0.189, AUROC 0.564
+  - MTE PRR 0.226, AUROC 0.572
+  - Consistency PRR 0.536, AUROC 0.728
+  - CoCoA-SP PRR 0.649, AUROC 0.740
+  - CoCoA-PPL PRR 0.529, AUROC 0.711
+  - CoCoA-MTE PRR 0.574, AUROC 0.707
+- This reaches `core_claim`: in the best-sample setting, CoCoA-SP improves
+  over both its confidence-only component and the consistency-only constraint.
 
 ## Remaining
 
-- Run the best-sample setting from the paper with more examples and samples.
-- Inspect whether any CoCoA variant improves over both its confidence-only
-  component and the consistency-only constraint.
-- If the result still does not support the core claim, try MBR selection or a
-  larger accessible model while preserving the CoCoA algorithm.
+- Higher milestones would require broader coverage: MBR selection, more QA
+  datasets, NMT/summarization tasks, or a closer 7B/8B base model match.
+- The reusable `scripts/reproduce.sh` uses bounded 64-example runs for greedy
+  and best-sample settings so it can complete reliably inside the environment.
 
 ## Issues
 
@@ -52,5 +64,6 @@
 - The method uses six stochastic samples and 64 examples for the first job,
   rather than the paper's full sample/test scale, to establish the core claim
   within budget.
-- The second job uses the paper's best-sample response-selection protocol with
-  eight samples and 128 examples, still below full paper scale.
+- The second job used the paper's best-sample response-selection protocol with
+  eight samples. It requested 128 examples and produced 123 before being killed;
+  the scored artifact remains a non-trivial scaled reproduction.

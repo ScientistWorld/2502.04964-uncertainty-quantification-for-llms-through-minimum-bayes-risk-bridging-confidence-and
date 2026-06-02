@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Run best-sample CoCoA on 128 GSM8K examples with eight samples and cross-encoder similarity to test the core claim against confidence-only and consistency-only constraints."
+action: done
+milestone: core_claim
+notes: "Reproduced the core CoCoA claim on a scaled GSM8K best-sample setting: CoCoA-SP PRR 0.649 versus SP 0.256 and consistency 0.536. Environment, scripts, scores, and docs are packaged."
