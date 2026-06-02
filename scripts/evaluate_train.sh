@@ -3,6 +3,9 @@ set -euo pipefail
 
 cd /home/user
 
+ROOT="${1:-checkpoints}"
+EXPERIMENT="${2:-}"
+
 EXTRA_ARGS=()
 if [ -n "${MAX_ROWS:-}" ]; then
   EXTRA_ARGS+=(--max-rows "$MAX_ROWS")
@@ -11,12 +14,22 @@ if [ -n "${METHODS:-}" ]; then
   EXTRA_ARGS+=(--methods "$METHODS")
 fi
 
-if [ "$#" -gt 0 ]; then
-  PREDICTIONS="${1}"
-  EXPERIMENT="${2:-gsm8k_greedy_uncertainty}"
-  python -m eval.train.evaluate "$PREDICTIONS" --scores scoring/scores_train.json --experiment "$EXPERIMENT" "${EXTRA_ARGS[@]}"
+score_one() {
+  local predictions="$1"
+  local experiment="$2"
+  local replace_flag="${3:-}"
+
+  if [ -n "$replace_flag" ]; then
+    python -m eval.train.evaluate "$predictions" --scores scoring/scores_train.json --experiment "$experiment" --replace "${EXTRA_ARGS[@]}"
+  else
+    python -m eval.train.evaluate "$predictions" --scores scoring/scores_train.json --experiment "$experiment" "${EXTRA_ARGS[@]}"
+  fi
+}
+
+if [ -f "$ROOT" ]; then
+  score_one "$ROOT" "${EXPERIMENT:-gsm8k_greedy_uncertainty}" --replace
 else
-  python -m eval.train.evaluate checkpoints/cocoa_gsm8k/predictions.jsonl --scores scoring/scores_train.json --experiment gsm8k_greedy_uncertainty --replace "${EXTRA_ARGS[@]}"
-  python -m eval.train.evaluate checkpoints/cocoa_gsm8k_best_sample/predictions.jsonl --scores scoring/scores_train.json --experiment gsm8k_best_sample_uncertainty "${EXTRA_ARGS[@]}"
-  python -m eval.train.evaluate checkpoints/cocoa_gsm8k_mbr/predictions.jsonl --scores scoring/scores_train.json --experiment gsm8k_mbr_uncertainty "${EXTRA_ARGS[@]}"
+  score_one "$ROOT/cocoa_gsm8k/predictions.jsonl" gsm8k_greedy_uncertainty --replace
+  score_one "$ROOT/cocoa_gsm8k_best_sample/predictions.jsonl" gsm8k_best_sample_uncertainty
+  score_one "$ROOT/cocoa_gsm8k_mbr/predictions.jsonl" gsm8k_mbr_uncertainty
 fi

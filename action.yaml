@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits a compute job to run split evaluation.
+# Once you set action to 'submit', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added ranking-tail and uncertainty-margin metrics, made train/test wrappers cover all three experiments by default, removed test dependency on train scores. Notes: see DESIGN_NOTES.md for small-split and artifact-path runtime concerns."
+notes: "CPU scoring run: evaluate train and held-out test split against final checkpoint artifacts; populate scores_train/test."
