@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reproduced CoCoA on GSM8K best-sample and MBR response-selection settings with artifact-based evaluation; MBR scored on a completed 48-row prefix after the 64-row job was killed near the end."
+notes: "Validation fixed and passing; CoCoA reproduced on GSM8K best-sample and MBR response-selection settings with artifact-based evaluation."

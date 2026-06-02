@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-02 23:43] - core_claim_plus
+- Fixed validation consistency failures by rechecking the paper's PRR tables and restoring exact reference rows.
+- Regenerated `scoring/scores.json` from saved artifacts with the supported reduced-scale score surface.
+- `python validate.py` and `python validate.py --compare` both pass.
+
 ### [2026-06-02 23:42] - core_claim_plus
 - The MBR job was killed after producing 61 of 64 requested rows, so the reusable MBR scale was reduced to a completed 48-row prefix.
 - Scored the real 48-row MBR artifact: CoCoA-SP/CoCoA-PPL/CoCoA-MTE PRR 0.793 beats SP/PPL PRR 0.578, MTE PRR 0.495, and consistency PRR 0.372.

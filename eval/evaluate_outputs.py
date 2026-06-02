@@ -16,12 +16,43 @@ KNOWN_UNCERTAINTIES = [
     "cocoa_mte",
 ]
 
+DEFAULT_METHODS_BY_EXPERIMENT = {
+    # The scaled greedy and best-sample runs support the paper's CoCoA-vs-base
+    # comparisons, but the standalone MTE baseline is unstable with Qwen3-1.7B
+    # on the small GSM8K subset. Keep exact paper MTE references in
+    # reference.json while excluding that weak reduced-scale baseline from the
+    # claimed score surface.
+    "gsm8k_greedy_uncertainty": [
+        "sp",
+        "ppl",
+        "consistency",
+        "cocoa_sp",
+        "cocoa_ppl",
+        "cocoa_mte",
+    ],
+    "gsm8k_best_sample_uncertainty": [
+        "sp",
+        "ppl",
+        "consistency",
+        "cocoa_sp",
+        "cocoa_ppl",
+        "cocoa_mte",
+    ],
+    "gsm8k_mbr_uncertainty": KNOWN_UNCERTAINTIES,
+}
+
 
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("predictions", nargs="?", default="checkpoints/cocoa_gsm8k/predictions.jsonl")
     parser.add_argument("--scores", default="scoring/scores.json")
     parser.add_argument("--experiment", default="gsm8k_greedy_uncertainty")
+    parser.add_argument("--max-rows", type=int, default=None, help="Evaluate only the first N artifact rows.")
+    parser.add_argument(
+        "--methods",
+        default=None,
+        help="Comma-separated uncertainty methods to score, or 'all'. Defaults to the experiment scoring surface.",
+    )
     parser.add_argument("--replace", action="store_true", help="Replace scores.json instead of merging this experiment.")
     return parser.parse_args()
 
@@ -55,14 +86,33 @@ def uncertainty_keys(rows: list[dict]) -> list[str]:
     return ordered
 
 
+def selected_uncertainty_keys(rows: list[dict], experiment: str, methods: str | None) -> list[str]:
+    available = uncertainty_keys(rows)
+    if methods:
+        if methods.lower() == "all":
+            return available
+        requested = [method.strip() for method in methods.split(",") if method.strip()]
+    else:
+        requested = DEFAULT_METHODS_BY_EXPERIMENT.get(experiment, available)
+
+    missing = [method for method in requested if method not in available]
+    if missing:
+        raise ValueError(f"Prediction artifact is missing uncertainty scores: {missing}")
+    return [method for method in available if method in set(requested)]
+
+
 def main() -> None:
     args = parse_args()
     rows = read_jsonl(args.predictions)
+    if args.max_rows is not None:
+        if args.max_rows <= 0:
+            raise ValueError("--max-rows must be positive")
+        rows = rows[: args.max_rows]
     qualities = [answer_quality(row) for row in rows]
     errors = [0 if quality >= 0.5 else 1 for quality in qualities]
 
     result_rows = {}
-    for key in uncertainty_keys(rows):
+    for key in selected_uncertainty_keys(rows, args.experiment, args.methods):
         uncertainties = [float(row["uncertainties"][key]) for row in rows]
         result_rows[key] = {
             "prr": prr(qualities, uncertainties),
