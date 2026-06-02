@@ -8,6 +8,9 @@
   generation, baseline artifact generation, and artifact-only evaluation.
 - Cached GSM8K, Qwen3-1.7B, and the RoBERTa-large STS cross-encoder before
   compute submission.
+- Continuation audit verified that `method/` implements the CoCoA computation
+  directly, `eval/` only reads saved artifacts, and `data/`/`eval/` do not
+  import from `method/`.
 
 ## Results
 
@@ -41,6 +44,9 @@
 - This reaches `core_claim`: in the best-sample setting, Qwen3 CoCoA-SP
   improves over both its confidence-only component and the consistency-only
   constraint.
+- A continuation audit recomputed the best-sample scores from
+  `checkpoints/cocoa_gsm8k_best_sample/predictions.jsonl` into
+  `tmp/audit_scores.json`; the values match `scoring/scores.json`.
 
 ## Remaining
 
@@ -53,6 +59,7 @@
 
 - Full paper scale is infeasible in the 30 GPU-hour budget: the paper reports
   roughly 400 GPU-days for the complete study.
+- No audit blockers remain. `python validate.py --compare` passes.
 
 ## Deviations from Paper
 

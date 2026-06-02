@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Validated packaged CoCoA GSM8K reproduction. Best-sample CoCoA-SP improves over confidence-only and consistency-only baselines; environment passes validate.py --compare."
+notes: "Continuation audit restored core_claim. Method implements CoCoA directly, eval is artifact-only, recomputed best-sample scores match scores.json, and validate.py --compare passes."
