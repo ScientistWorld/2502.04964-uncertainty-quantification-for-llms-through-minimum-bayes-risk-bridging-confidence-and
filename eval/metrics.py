@@ -63,6 +63,10 @@ def top_reject_error_rate(qualities: list[float], uncertainties: list[float], fr
     return mean([1.0 - qualities[i] for i in order[:count]])
 
 
+def top_reject_error_lift(qualities: list[float], uncertainties: list[float], fraction: float = 0.25) -> float:
+    return top_reject_error_rate(qualities, uncertainties, fraction) - (1.0 - mean(qualities))
+
+
 def uncertainty_error_margin(qualities: list[float], uncertainties: list[float]) -> float:
     errors = [float(quality < 0.5) for quality in qualities]
     error_scores = [score for score, error in zip(uncertainties, errors) if error]

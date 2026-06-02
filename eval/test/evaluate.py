@@ -3,10 +3,11 @@ import json
 from pathlib import Path
 
 from data.gsm8k import extract_gsm8k_answer
-from eval.metrics import auroc, mean, prr, top_reject_error_rate, uncertainty_error_margin
+from eval.metrics import auroc, mean, prr, top_reject_error_lift, uncertainty_error_margin
 
 
 SLICE = "test"
+SPLIT_IDS = Path(__file__).with_name("split_ids.json")
 
 
 def parse_args() -> argparse.Namespace:
@@ -33,8 +34,16 @@ def read_jsonl(path: str | Path) -> list[dict]:
     return rows
 
 
-def split_rows(rows: list[dict]) -> list[dict]:
-    return [row for index, row in enumerate(rows) if index % 2 == 1]
+def split_rows(rows: list[dict], experiment: str) -> list[dict]:
+    split_ids = json.loads(SPLIT_IDS.read_text())
+    if experiment not in split_ids:
+        raise ValueError(f"No test split IDs configured for experiment: {experiment}")
+    wanted = set(split_ids[experiment])
+    selected = [row for row in rows if row.get("id") in wanted]
+    missing = sorted(wanted - {row.get("id") for row in selected})
+    if missing:
+        raise ValueError(f"Prediction artifact is missing test split IDs for {experiment}: {missing[:10]}")
+    return selected
 
 
 def answer_quality(row: dict) -> float:
@@ -73,7 +82,7 @@ def main() -> None:
         if args.max_rows <= 0:
             raise ValueError("--max-rows must be positive")
         rows = rows[: args.max_rows]
-    rows = split_rows(rows)
+    rows = split_rows(rows, args.experiment)
     if not rows:
         raise ValueError("Test split is empty.")
 
@@ -86,7 +95,7 @@ def main() -> None:
         result_rows[key] = {
             "prr": prr(qualities, uncertainties),
             "auroc": auroc(errors, uncertainties),
-            "top_reject_error_rate": top_reject_error_rate(qualities, uncertainties),
+            "top_reject_error_lift": top_reject_error_lift(qualities, uncertainties),
             "uncertainty_error_margin": uncertainty_error_margin(qualities, uncertainties),
             "accuracy": mean(qualities),
             "num_examples": len(rows),
@@ -100,9 +109,9 @@ def main() -> None:
         scores = json.loads(out_path.read_text())
         scores.setdefault("experiments", {})
     scores["slice"] = SLICE
-    scores["experiments"][args.experiment] = {
+        scores["experiments"][args.experiment] = {
         "slice": SLICE,
-        "split": "odd_artifact_rows",
+        "split": "fixed_test_ids",
         "results": result_rows,
     }
     out_path.write_text(json.dumps(scores, indent=2) + "\n")
