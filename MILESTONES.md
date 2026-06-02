@@ -23,4 +23,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-- Higher milestones would require broader task/model coverage beyond the remaining practical budget, but the packaged environment, scripts, and scores already demonstrate the paper's central claim on a non-trivial scaled setting.
