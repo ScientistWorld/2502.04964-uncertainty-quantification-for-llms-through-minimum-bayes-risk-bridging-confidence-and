@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Run first GPU reproduction job: Qwen3-1.7B CoCoA on 64 GSM8K examples with six samples and cross-encoder similarity, then write scoring/scores.json."
