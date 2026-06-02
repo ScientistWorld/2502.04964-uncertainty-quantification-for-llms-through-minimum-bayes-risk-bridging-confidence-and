@@ -50,20 +50,33 @@
 - A continuation audit fixed an evaluation integrity issue: `eval/` no longer
   trusts method-supplied quality labels and instead derives correctness from
   `prediction` and `gold` fields in the artifact.
+- The MBR-selection GPU job was killed after writing 61 of 64 requested rows.
+  The committed evaluation uses the first 48 completed rows and the reusable
+  scripts now target that bounded scale:
+  - SP PRR 0.578, AUROC 0.667
+  - PPL PRR 0.578, AUROC 0.667
+  - MTE PRR 0.495, AUROC 0.687
+  - Consistency PRR 0.372, AUROC 0.630
+  - CoCoA-SP PRR 0.793, AUROC 0.707
+  - CoCoA-PPL PRR 0.793, AUROC 0.707
+  - CoCoA-MTE PRR 0.793, AUROC 0.698
+- This reaches `core_claim_plus`: the core CoCoA effect now holds in both the
+  best-sample and MBR response-selection settings.
 
 ## Remaining
 
-- The next submitted job targets MBR response selection on GSM8K, matching the
-  paper's third response-selection protocol.
-- Higher milestones beyond that would require more QA datasets,
+- Higher milestones beyond `core_claim_plus` would require more QA datasets,
   NMT/summarization tasks, or a closer 7B/8B base model match.
 - The reusable `scripts/reproduce.sh` uses bounded 64-example runs for greedy
-  and best-sample settings so it can complete reliably inside the environment.
+  and best-sample settings, plus a 48-example MBR run, so it can complete
+  reliably inside the environment.
 
 ## Issues
 
 - Full paper scale is infeasible in the 10 GPU-hour budget: the paper reports
   roughly 400 GPU-days for the complete study.
+- The 64-example MBR job exited with `-9` after producing 61 rows. The fix was
+  to score a completed 48-row prefix and reduce the reusable MBR scale to 48.
 - No audit blockers remain. `python validate.py --compare` passes.
 
 ## Deviations from Paper
@@ -82,3 +95,6 @@
   examples. The existing local artifact contains additional examples from a
   partially killed 128-example job, but the committed score and reusable script
   are intentionally bounded to 64.
+- The MBR protocol uses eight stochastic samples and is scored on 48 examples.
+  This preserves the paper's response-selection computation while avoiding the
+  observed kill near the end of a 64-example run.

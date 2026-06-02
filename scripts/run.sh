@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd /home/user
 
-LIMIT=64 \
+LIMIT=48 \
 SAMPLES=8 \
 SIMILARITY=cross_encoder \
 SELECTION=mbr \

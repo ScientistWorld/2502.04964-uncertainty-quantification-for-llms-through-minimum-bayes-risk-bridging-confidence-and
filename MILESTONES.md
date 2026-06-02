@@ -1,8 +1,13 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
+
+### [2026-06-02 23:42] - core_claim_plus
+- The MBR job was killed after producing 61 of 64 requested rows, so the reusable MBR scale was reduced to a completed 48-row prefix.
+- Scored the real 48-row MBR artifact: CoCoA-SP/CoCoA-PPL/CoCoA-MTE PRR 0.793 beats SP/PPL PRR 0.578, MTE PRR 0.495, and consistency PRR 0.372.
+- Updated `scripts/reproduce.sh` and `scripts/run.sh` so the MBR experiment targets the completed 48-example scale.
 
 ### [2026-06-02 23:09] - core_claim
 - Continuation audit found the implementation faithful to the paper's sampling-based CoCoA computation and the evaluator artifact-only.
@@ -16,4 +21,4 @@
 - Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Stopping at `core_claim`: the central CoCoA effect is demonstrated in a non-trivial GSM8K setting, while broader QA/NMT/SUM coverage would require substantially more GPU time than the remaining budget should risk.
+- Stopping at `core_claim_plus`: the central CoCoA effect is demonstrated on best-sample GSM8K and extended to the paper's MBR response-selection setting. Broader QA/NMT/SUM coverage or closer 7B/8B model matching would require substantially more GPU time than remains prudent.

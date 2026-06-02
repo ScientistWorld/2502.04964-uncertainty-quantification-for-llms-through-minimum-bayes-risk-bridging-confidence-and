@@ -19,7 +19,7 @@ OUTPUT=checkpoints/cocoa_gsm8k_best_sample/predictions.jsonl \
 EXPERIMENT=gsm8k_best_sample_uncertainty \
 bash scripts/method.sh
 
-LIMIT=64 \
+LIMIT=48 \
 SAMPLES=8 \
 SIMILARITY=cross_encoder \
 SELECTION=mbr \

@@ -91,6 +91,52 @@
           "num_examples": 64
         }
       }
+    },
+    "gsm8k_mbr_uncertainty": {
+      "results": {
+        "sp": {
+          "prr": 0.5778364264232985,
+          "auroc": 0.6666666666666666,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "ppl": {
+          "prr": 0.5778364264232985,
+          "auroc": 0.6666666666666666,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "mte": {
+          "prr": 0.49473269710740336,
+          "auroc": 0.6866096866096866,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "consistency": {
+          "prr": 0.37208384587435217,
+          "auroc": 0.6296296296296297,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "cocoa_sp": {
+          "prr": 0.7925845542108795,
+          "auroc": 0.7065527065527065,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "cocoa_ppl": {
+          "prr": 0.7925845542108795,
+          "auroc": 0.7065527065527065,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        },
+        "cocoa_mte": {
+          "prr": 0.7925845542108795,
+          "auroc": 0.698005698005698,
+          "accuracy": 0.1875,
+          "num_examples": 48
+        }
+      }
     }
   }
 }
