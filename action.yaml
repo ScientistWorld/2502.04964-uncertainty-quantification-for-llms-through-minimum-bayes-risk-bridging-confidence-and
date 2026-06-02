@@ -29,4 +29,4 @@
 
 action: done
 milestone: core_claim
-notes: "Reproduced the core CoCoA claim on a scaled GSM8K best-sample setting: CoCoA-SP PRR 0.649 versus SP 0.256 and consistency 0.536. Environment, scripts, scores, and docs are packaged."
+notes: "Reproduced the core CoCoA claim on a scaled GSM8K best-sample setting with Qwen3-named scores: qwen3_cocoa_sp PRR 0.649 versus qwen3_sp 0.256 and qwen3_consistency 0.536. Environment, scripts, scores, and docs are packaged."

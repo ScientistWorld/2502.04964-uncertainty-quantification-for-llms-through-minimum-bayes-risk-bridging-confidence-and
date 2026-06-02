@@ -14,7 +14,7 @@
 - Completed the first GPU job on 64 GSM8K test examples with six stochastic
   samples per input and cross-encoder similarity. The run produced
   `checkpoints/cocoa_gsm8k/predictions.jsonl` and `scoring/scores.json`.
-- Greedy-selection reproduced scores:
+- Greedy-selection reproduced scores (`qwen3_*` entries in `scores.json`):
   - SP PRR 0.203, AUROC 0.561
   - PPL PRR 0.181, AUROC 0.548
   - MTE PRR 0.116, AUROC 0.535
@@ -29,7 +29,8 @@
 - The second GPU job was killed after writing 123 of 128 requested best-sample
   examples, before its final evaluation step. The partial artifact was complete
   enough to score with `scripts/evaluate.sh`.
-- Best-sample reproduced scores on 123 examples:
+- Best-sample reproduced scores on 123 examples (`qwen3_*` entries in
+  `scores.json`):
   - SP PRR 0.256, AUROC 0.603
   - PPL PRR 0.189, AUROC 0.564
   - MTE PRR 0.226, AUROC 0.572
@@ -37,8 +38,9 @@
   - CoCoA-SP PRR 0.649, AUROC 0.740
   - CoCoA-PPL PRR 0.529, AUROC 0.711
   - CoCoA-MTE PRR 0.574, AUROC 0.707
-- This reaches `core_claim`: in the best-sample setting, CoCoA-SP improves
-  over both its confidence-only component and the consistency-only constraint.
+- This reaches `core_claim`: in the best-sample setting, Qwen3 CoCoA-SP
+  improves over both its confidence-only component and the consistency-only
+  constraint.
 
 ## Remaining
 

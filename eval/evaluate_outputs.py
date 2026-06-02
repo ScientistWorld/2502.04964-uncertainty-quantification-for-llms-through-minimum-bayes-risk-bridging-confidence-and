@@ -6,13 +6,13 @@ from eval.metrics import auroc, mean, prr
 
 
 METHOD_MAP = {
-    "sp": "sp",
-    "ppl": "ppl",
-    "mte": "mte",
-    "consistency": "consistency",
-    "cocoa_sp": "cocoa_sp",
-    "cocoa_ppl": "cocoa_ppl",
-    "cocoa_mte": "cocoa_mte",
+    "qwen3_sp": "sp",
+    "qwen3_ppl": "ppl",
+    "qwen3_mte": "mte",
+    "qwen3_consistency": "consistency",
+    "qwen3_cocoa_sp": "cocoa_sp",
+    "qwen3_cocoa_ppl": "cocoa_ppl",
+    "qwen3_cocoa_mte": "cocoa_mte",
 }
 
 

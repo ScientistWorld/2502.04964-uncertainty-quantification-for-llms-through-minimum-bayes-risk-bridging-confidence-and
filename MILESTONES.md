@@ -30,9 +30,9 @@
 ### [2026-06-02 22:35] - core_claim
 - Scored the best-sample artifact from the second GPU job after it was killed
   near completion at 123 of 128 requested examples.
-- CoCoA-SP reached PRR 0.649 versus SP 0.256 and consistency 0.536, supporting
-  the central claim that confidence and consistency can be combined to improve
-  uncertainty ranking.
+- Qwen3 CoCoA-SP reached PRR 0.649 versus Qwen3 SP 0.256 and Qwen3
+  consistency 0.536, supporting the central claim that confidence and
+  consistency can be combined to improve uncertainty ranking.
 - Updated the reusable reproduction scripts to run bounded greedy and
   best-sample experiments.
 

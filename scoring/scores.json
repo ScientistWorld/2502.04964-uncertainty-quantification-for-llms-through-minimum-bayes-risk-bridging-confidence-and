@@ -2,43 +2,43 @@
   "experiments": {
     "gsm8k_greedy_uncertainty": {
       "results": {
-        "sp": {
+        "qwen3_sp": {
           "prr": 0.20312005408592673,
           "auroc": 0.5608974358974359,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "ppl": {
+        "qwen3_ppl": {
           "prr": 0.18086936698278305,
           "auroc": 0.5480769230769231,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "mte": {
+        "qwen3_mte": {
           "prr": 0.11556471048049034,
           "auroc": 0.5352564102564102,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "consistency": {
+        "qwen3_consistency": {
           "prr": 0.5451562627693044,
           "auroc": 0.7596153846153846,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "cocoa_sp": {
+        "qwen3_cocoa_sp": {
           "prr": 0.39117281421839095,
           "auroc": 0.6971153846153846,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "cocoa_ppl": {
+        "qwen3_cocoa_ppl": {
           "prr": 0.39117281421839095,
           "auroc": 0.6939102564102564,
           "accuracy": 0.1875,
           "num_examples": 64
         },
-        "cocoa_mte": {
+        "qwen3_cocoa_mte": {
           "prr": 0.4208403970225826,
           "auroc": 0.6891025641025641,
           "accuracy": 0.1875,
@@ -48,43 +48,43 @@
     },
     "gsm8k_best_sample_uncertainty": {
       "results": {
-        "sp": {
+        "qwen3_sp": {
           "prr": 0.256366534134458,
           "auroc": 0.6026234567901234,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "ppl": {
+        "qwen3_ppl": {
           "prr": 0.1892308751885597,
           "auroc": 0.5636574074074074,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "mte": {
+        "qwen3_mte": {
           "prr": 0.22550693188502346,
           "auroc": 0.5717592592592593,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "consistency": {
+        "qwen3_consistency": {
           "prr": 0.535575571542019,
           "auroc": 0.7283950617283951,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "cocoa_sp": {
+        "qwen3_cocoa_sp": {
           "prr": 0.6485081331194136,
           "auroc": 0.7403549382716049,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "cocoa_ppl": {
+        "qwen3_cocoa_ppl": {
           "prr": 0.5287649632061415,
           "auroc": 0.7114197530864198,
           "accuracy": 0.21951219512195122,
           "num_examples": 123
         },
-        "cocoa_mte": {
+        "qwen3_cocoa_mte": {
           "prr": 0.574188851162509,
           "auroc": 0.7067901234567902,
           "accuracy": 0.21951219512195122,
