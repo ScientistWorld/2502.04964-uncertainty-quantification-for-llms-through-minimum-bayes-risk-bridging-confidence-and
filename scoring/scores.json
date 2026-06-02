@@ -1,0 +1,50 @@
+{
+  "experiments": {
+    "gsm8k_greedy_uncertainty": {
+      "results": {
+        "sp": {
+          "prr": 0.20312005408592673,
+          "auroc": 0.5608974358974359,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "ppl": {
+          "prr": 0.18086936698278305,
+          "auroc": 0.5480769230769231,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "mte": {
+          "prr": 0.11556471048049034,
+          "auroc": 0.5352564102564102,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "consistency": {
+          "prr": 0.5451562627693044,
+          "auroc": 0.7596153846153846,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "cocoa_sp": {
+          "prr": 0.39117281421839095,
+          "auroc": 0.6971153846153846,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "cocoa_ppl": {
+          "prr": 0.39117281421839095,
+          "auroc": 0.6939102564102564,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        },
+        "cocoa_mte": {
+          "prr": 0.4208403970225826,
+          "auroc": 0.6891025641025641,
+          "accuracy": 0.1875,
+          "num_examples": 64
+        }
+      }
+    }
+  }
+}
