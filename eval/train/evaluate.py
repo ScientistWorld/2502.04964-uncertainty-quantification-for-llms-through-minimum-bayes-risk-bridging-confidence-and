@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from data.gsm8k import extract_gsm8k_answer
-from eval.metrics import auroc, mean, prr
+from eval.metrics import auroc, mean, prr, top_reject_error_rate, uncertainty_error_margin
 
 
 SLICE = "train"
@@ -86,6 +86,8 @@ def main() -> None:
         result_rows[key] = {
             "prr": prr(qualities, uncertainties),
             "auroc": auroc(errors, uncertainties),
+            "top_reject_error_rate": top_reject_error_rate(qualities, uncertainties),
+            "uncertainty_error_margin": uncertainty_error_margin(qualities, uncertainties),
             "accuracy": mean(qualities),
             "num_examples": len(rows),
         }

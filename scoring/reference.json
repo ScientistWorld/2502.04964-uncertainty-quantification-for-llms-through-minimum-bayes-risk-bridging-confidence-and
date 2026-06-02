@@ -5,10 +5,12 @@
       "weight": 0.34,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
+        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
+        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Answer correctness on the fixed generated-response artifact, included to detect task or artifact drift."},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
       },
       "results": {
         "sp": {"type": "baseline", "prr": 0.377, "auroc": 0.731},
@@ -25,10 +27,12 @@
       "weight": 0.33,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
+        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
+        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Answer correctness on the fixed generated-response artifact, included to detect task or artifact drift."},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
       },
       "results": {
         "sp": {"type": "baseline", "prr": 0.444},
@@ -45,10 +49,12 @@
       "weight": 0.33,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0}
+        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
+        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
+        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
+        "accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Answer correctness on the fixed generated-response artifact, included to detect task or artifact drift."},
+        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
       },
       "results": {
         "sp": {"type": "baseline", "prr": 0.711},

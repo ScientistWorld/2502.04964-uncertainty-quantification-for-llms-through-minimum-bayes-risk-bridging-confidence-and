@@ -53,3 +53,25 @@ def auroc(errors: list[int], scores: list[float]) -> float:
             elif pos == neg:
                 wins += 0.5
     return wins / total
+
+
+def top_reject_error_rate(qualities: list[float], uncertainties: list[float], fraction: float = 0.25) -> float:
+    if not qualities:
+        return float("nan")
+    count = max(1, math.ceil(len(qualities) * fraction))
+    order = sorted(range(len(qualities)), key=lambda i: uncertainties[i], reverse=True)
+    return mean([1.0 - qualities[i] for i in order[:count]])
+
+
+def uncertainty_error_margin(qualities: list[float], uncertainties: list[float]) -> float:
+    errors = [float(quality < 0.5) for quality in qualities]
+    error_scores = [score for score, error in zip(uncertainties, errors) if error]
+    correct_scores = [score for score, error in zip(uncertainties, errors) if not error]
+    if not error_scores or not correct_scores:
+        return 0.0
+    center = mean(uncertainties)
+    variance = mean([(score - center) ** 2 for score in uncertainties])
+    scale = math.sqrt(variance)
+    if scale < 1e-12:
+        return 0.0
+    return (mean(error_scores) - mean(correct_scores)) / scale
