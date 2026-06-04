@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-04 21:58] - core_claim_plus
+- Final verification found the milestone justified and kept it unchanged.
+- Tightened method-agnostic documentation and scoring coefficients for gym use.
+- Regenerated artifact-only scores and confirmed `python validate.py`,
+  `python validate.py --compare`, and `python validate.py --post-design` pass.
+
 ### [2026-06-02 23:43] - core_claim_plus
 - Fixed validation consistency failures by rechecking the paper's PRR tables and restoring exact reference rows.
 - Regenerated `scoring/scores.json` from saved artifacts with the supported reduced-scale score surface.

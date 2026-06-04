@@ -1,3 +1,3 @@
 action: done
 milestone: core_claim_plus
-notes: "2026-06-04 final audit: CoCoA reproduction is packaged, saved artifacts support core_claim_plus, and validate.py, validate.py --compare, and validate.py --post-design all pass."
+notes: "Final verification passed: docs and scoring rubric tightened, saved artifact scores regenerated, and validate.py, --compare, and --post-design all pass at core_claim_plus."

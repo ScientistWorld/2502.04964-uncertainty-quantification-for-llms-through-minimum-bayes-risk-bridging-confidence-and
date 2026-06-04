@@ -5,13 +5,32 @@ cd /home/user
 
 ROOT="${1:-checkpoints}"
 EXPERIMENT="${2:-}"
-SPLIT_METHODS="${METHODS:-cocoa_ppl,cocoa_sp,ppl,sp}"
+SCORES="scoring/scores_test.json"
+
+if [ -z "${METHODS:-}" ] && [ -f "$SCORES" ]; then
+  METHODS="$(python - <<'PY'
+import json
+from pathlib import Path
+
+path = Path("scoring/scores_test.json")
+scores = json.loads(path.read_text())
+methods = []
+for experiment in scores.get("experiments", {}).values():
+    for method in experiment.get("results", {}):
+        if method not in methods:
+            methods.append(method)
+print(",".join(methods))
+PY
+)"
+fi
 
 EXTRA_ARGS=()
 if [ -n "${MAX_ROWS:-}" ]; then
   EXTRA_ARGS+=(--max-rows "$MAX_ROWS")
 fi
-EXTRA_ARGS+=(--methods "$SPLIT_METHODS")
+if [ -n "${METHODS:-}" ]; then
+  EXTRA_ARGS+=(--methods "$METHODS")
+fi
 
 score_one() {
   local predictions="$1"
@@ -19,9 +38,9 @@ score_one() {
   local replace_flag="${3:-}"
 
   if [ -n "$replace_flag" ]; then
-    python -m eval.test.evaluate "$predictions" --scores scoring/scores_test.json --experiment "$experiment" --replace "${EXTRA_ARGS[@]}"
+    python -m eval.test.evaluate "$predictions" --scores "$SCORES" --experiment "$experiment" --replace "${EXTRA_ARGS[@]}"
   else
-    python -m eval.test.evaluate "$predictions" --scores scoring/scores_test.json --experiment "$experiment" "${EXTRA_ARGS[@]}"
+    python -m eval.test.evaluate "$predictions" --scores "$SCORES" --experiment "$experiment" "${EXTRA_ARGS[@]}"
   fi
 }
 

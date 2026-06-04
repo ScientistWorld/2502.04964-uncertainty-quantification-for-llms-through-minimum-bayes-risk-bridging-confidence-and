@@ -13,17 +13,15 @@ For question answering, answer quality is exact-match accuracy after extracting
 the final numeric answer. AUROC is also reported for whether the uncertainty
 score identifies incorrect answers; higher is better.
 
-## Baselines and Targets
-
-The benchmark reports information-only uncertainty scores, consistency-only
-uncertainty, and combined uncertainty scores. A useful solution should improve
-PRR over the single-signal baselines without reducing answer accuracy through a
-different generation protocol.
-
 ## Evaluation Protocol
 
-The current reusable benchmark evaluates GSM8K test questions under greedy,
-best-sample, and MBR response-selection protocols. A method writes JSONL
-records containing a generated answer, a gold answer, and named uncertainty
-scores. `scripts/evaluate.sh` recomputes exact-match quality from the artifact
-and writes `scoring/scores.json`; it does not call the method implementation.
+The current reusable benchmark evaluates GSM8K test questions under fixed
+response-selection protocols: greedy decoding, most-probable sampled response,
+and agreement-selected sampled response. A method writes JSONL records
+containing a generated answer, a gold answer, and named uncertainty scores.
+`scripts/evaluate.sh` recomputes exact-match quality from the artifact and
+writes `scoring/scores.json`; it does not call the method implementation.
+
+Future methods should improve uncertainty ranking for the same generated-answer
+task. They should not improve scores by changing prompts, filtering examples,
+using a larger generator, or otherwise changing the answer-generation protocol.

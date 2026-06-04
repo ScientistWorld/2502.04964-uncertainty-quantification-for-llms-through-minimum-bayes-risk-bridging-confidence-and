@@ -5,36 +5,48 @@
         "sp": {
           "prr": 0.20312005408592673,
           "auroc": 0.5608974358974359,
+          "top_reject_error_rate": 0.8125,
+          "uncertainty_error_margin": 0.11161820209237629,
           "accuracy": 0.1875,
           "num_examples": 64
         },
         "ppl": {
           "prr": 0.18086936698278305,
           "auroc": 0.5480769230769231,
+          "top_reject_error_rate": 0.8125,
+          "uncertainty_error_margin": 0.058575638142617195,
           "accuracy": 0.1875,
           "num_examples": 64
         },
         "consistency": {
           "prr": 0.5451562627693044,
           "auroc": 0.7596153846153846,
+          "top_reject_error_rate": 0.9375,
+          "uncertainty_error_margin": 0.8648239549179019,
           "accuracy": 0.1875,
           "num_examples": 64
         },
         "cocoa_sp": {
           "prr": 0.39117281421839095,
           "auroc": 0.6971153846153846,
+          "top_reject_error_rate": 0.875,
+          "uncertainty_error_margin": 0.43790656674822026,
           "accuracy": 0.1875,
           "num_examples": 64
         },
         "cocoa_ppl": {
           "prr": 0.39117281421839095,
           "auroc": 0.6939102564102564,
+          "top_reject_error_rate": 0.875,
+          "uncertainty_error_margin": 0.4211810525772496,
           "accuracy": 0.1875,
           "num_examples": 64
         },
         "cocoa_mte": {
           "prr": 0.4208403970225826,
           "auroc": 0.6891025641025641,
+          "top_reject_error_rate": 0.9375,
+          "uncertainty_error_margin": 0.4226380222553523,
           "accuracy": 0.1875,
           "num_examples": 64
         }
@@ -45,36 +57,48 @@
         "sp": {
           "prr": 0.5087389202144528,
           "auroc": 0.7196495619524406,
+          "top_reject_error_rate": 0.9375,
+          "uncertainty_error_margin": 0.7531793222522635,
           "accuracy": 0.265625,
           "num_examples": 64
         },
         "ppl": {
           "prr": 0.34953468956294936,
           "auroc": 0.6408010012515645,
+          "top_reject_error_rate": 0.8125,
+          "uncertainty_error_margin": 0.4723037940418177,
           "accuracy": 0.265625,
           "num_examples": 64
         },
         "consistency": {
           "prr": 0.3511451961504418,
           "auroc": 0.6808510638297872,
+          "top_reject_error_rate": 0.8125,
+          "uncertainty_error_margin": 0.47199298456228966,
           "accuracy": 0.265625,
           "num_examples": 64
         },
         "cocoa_sp": {
           "prr": 0.5859460009328473,
           "auroc": 0.7672090112640801,
+          "top_reject_error_rate": 0.875,
+          "uncertainty_error_margin": 0.8484501681782202,
           "accuracy": 0.265625,
           "num_examples": 64
         },
         "cocoa_ppl": {
           "prr": 0.3779119815352949,
           "auroc": 0.7021276595744681,
+          "top_reject_error_rate": 0.8125,
+          "uncertainty_error_margin": 0.5968279580945958,
           "accuracy": 0.265625,
           "num_examples": 64
         },
         "cocoa_mte": {
           "prr": 0.44773874526404817,
           "auroc": 0.6921151439299124,
+          "top_reject_error_rate": 0.875,
+          "uncertainty_error_margin": 0.38990312705275815,
           "accuracy": 0.265625,
           "num_examples": 64
         }
@@ -85,42 +109,56 @@
         "sp": {
           "prr": 0.5778364264232985,
           "auroc": 0.6666666666666666,
+          "top_reject_error_rate": 0.9166666666666666,
+          "uncertainty_error_margin": 0.5605925060902348,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "ppl": {
           "prr": 0.5778364264232985,
           "auroc": 0.6666666666666666,
+          "top_reject_error_rate": 0.9166666666666666,
+          "uncertainty_error_margin": 0.5605925060902344,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "mte": {
           "prr": 0.49473269710740336,
           "auroc": 0.6866096866096866,
+          "top_reject_error_rate": 0.9166666666666666,
+          "uncertainty_error_margin": 0.6356631258375799,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "consistency": {
           "prr": 0.37208384587435217,
           "auroc": 0.6296296296296297,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.4634683733587751,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "cocoa_sp": {
           "prr": 0.7925845542108795,
           "auroc": 0.7065527065527065,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.6499460593597716,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "cocoa_ppl": {
           "prr": 0.7925845542108795,
           "auroc": 0.7065527065527065,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.6499460593597719,
           "accuracy": 0.1875,
           "num_examples": 48
         },
         "cocoa_mte": {
           "prr": 0.7925845542108795,
           "auroc": 0.698005698005698,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.7026553062355968,
           "accuracy": 0.1875,
           "num_examples": 48
         }

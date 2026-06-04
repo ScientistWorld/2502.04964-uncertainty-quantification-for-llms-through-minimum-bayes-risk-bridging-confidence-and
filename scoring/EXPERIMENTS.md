@@ -18,5 +18,5 @@ selection setting while preserving the same task, dataset, and scoring rules.
 
 This experiment tests uncertainty ranking when the judged answer is selected by
 agreement with other stochastic candidates. The purpose is to check whether the
-same uncertainty benchmark remains meaningful under the paper's MBR-style answer
+same uncertainty benchmark remains meaningful under a candidate-agreement answer
 selection setting.
