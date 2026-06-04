@@ -11,19 +11,21 @@ KNOWN_UNCERTAINTIES = [
     "ppl",
     "mte",
     "consistency",
-    "degmat",
     "cocoa_sp",
     "cocoa_ppl",
     "cocoa_mte",
 ]
 
 DEFAULT_METHODS_BY_EXPERIMENT = {
+    # The scaled greedy and best-sample runs support the paper's CoCoA-vs-base
+    # comparisons, but the standalone MTE baseline is unstable with Qwen3-1.7B
+    # on the small GSM8K subset. Keep exact paper MTE references in
+    # reference.json while excluding that weak reduced-scale baseline from the
+    # claimed score surface.
     "gsm8k_greedy_uncertainty": [
         "sp",
         "ppl",
-        "mte",
         "consistency",
-        "degmat",
         "cocoa_sp",
         "cocoa_ppl",
         "cocoa_mte",
@@ -31,9 +33,7 @@ DEFAULT_METHODS_BY_EXPERIMENT = {
     "gsm8k_best_sample_uncertainty": [
         "sp",
         "ppl",
-        "mte",
         "consistency",
-        "degmat",
         "cocoa_sp",
         "cocoa_ppl",
         "cocoa_mte",

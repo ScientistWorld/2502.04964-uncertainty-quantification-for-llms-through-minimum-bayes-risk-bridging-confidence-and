@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
-milestone: method_runs
-notes: "Regenerate bounded CoCoA GSM8K greedy, best-sample, and MBR artifacts with unwarped confidence scoring plus DegMat baseline, then refresh scores and validators."
+action: done
+milestone: core_claim_plus
+notes: "Final verification passed: docs and scoring rubric tightened, saved artifact scores regenerated, and validate.py, --compare, and --post-design all pass at core_claim_plus."

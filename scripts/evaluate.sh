@@ -12,8 +12,5 @@ fi
 if [ -n "${METHODS:-}" ]; then
   EXTRA_ARGS+=(--methods "$METHODS")
 fi
-if [ -n "${REPLACE:-}" ]; then
-  EXTRA_ARGS+=(--replace)
-fi
 
 python -m eval.evaluate_outputs "$PREDICTIONS" --scores scoring/scores.json --experiment "$EXPERIMENT" "${EXTRA_ARGS[@]}"

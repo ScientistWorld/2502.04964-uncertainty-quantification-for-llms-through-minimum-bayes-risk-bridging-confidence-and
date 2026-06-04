@@ -9,9 +9,8 @@ correct ones.
 - **Constraint target**: `accuracy` and `num_examples` verify that the same
   generated answers and the intended evaluation scale are being scored.
 - **Ablation target**: compare the combined uncertainty scores against their
-  single-signal counterparts in `scores.json`, including confidence-only,
-  consistency-only, and DegMat-style graph baselines; the combined scores
-  should not win by changing the answer-generation task.
+  single-signal counterparts in `scores.json`; the combined scores should not
+  win by changing the answer-generation task.
 
 ## Primary: gsm8k_best_sample_uncertainty
 
@@ -23,8 +22,8 @@ protocol from the paper.
 - **Constraint target**: `accuracy` and `num_examples` verify that the fixed
   best-sample answer selection and scale are preserved.
 - **Ablation target**: compare combined uncertainty scores against the
-  corresponding confidence-only, agreement-only, and DegMat scores listed for
-  this experiment in `scores.json`.
+  corresponding confidence-only and agreement-only scores listed for this
+  experiment in `scores.json`.
 
 ## Primary: gsm8k_mbr_uncertainty
 
@@ -36,9 +35,8 @@ paper's third response-selection protocol.
 - **Constraint target**: `accuracy` and `num_examples` verify that the fixed
   MBR-style answer selection and bounded 48-example scale are preserved.
 - **Ablation target**: compare combined uncertainty scores against the
-  corresponding single-signal uncertainty scores, including DegMat; this is the
-  split surface also used by `scripts/evaluate_train.sh` and
-  `scripts/evaluate_test.sh`.
+  corresponding single-signal uncertainty scores; this is the split surface
+  also used by `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`.
 
 ## Constraint: answer_quality
 

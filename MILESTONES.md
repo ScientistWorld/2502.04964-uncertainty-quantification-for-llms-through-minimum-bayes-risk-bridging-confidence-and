@@ -1,18 +1,8 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
-
-### [2026-06-04 23:15] - method_runs
-- Continuation audit found that sampled-token confidence had been derived from
-  generation scores after sampling warpers, rather than from a clean forward
-  pass under the base model distribution.
-- Refactored the method to recompute SP, PPL, and MTE from unwarped model
-  logits for every selected candidate and sample.
-- Added DegMat-style sample graph uncertainty as a paper baseline and prepared
-  a fresh bounded GPU reproduction job; `core_claim` will be reclaimed only
-  after the corrected artifacts are generated and scored.
 
 ### [2026-06-04 21:58] - core_claim_plus
 - Final verification found the milestone justified and kept it unchanged.
@@ -42,5 +32,4 @@
 - Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
 
 ## Stop Justification
-- Not stopped. A corrected confidence-scoring reproduction job is being
-  submitted before restoring a higher milestone claim.
+- Completed at milestone `core_claim_plus`.

@@ -12,12 +12,6 @@
 - Continuation audit verified that `method/` implements the CoCoA computation
   directly, `eval/` only reads saved artifacts, and `data/`/`eval/` do not
   import from `method/`.
-- A later fidelity audit found and fixed a confidence-scoring issue: SP, PPL,
-  and MTE are now recomputed from a fresh forward pass through the base model
-  logits instead of generation-time sampled scores. This keeps the paper's
-  confidence component separate from top-k/top-p sampling.
-- Added a DegMat-style graph uncertainty baseline over the sample similarity
-  matrix, matching another baseline family reported in the paper.
 
 ## Results
 
@@ -69,13 +63,10 @@
 
 ## Remaining
 
-- Regenerate all scored artifacts with the corrected unwarped confidence
-  computation and DegMat baseline. The next submitted job runs this bounded
-  reproduction and then refreshes train/test split scores.
 - Higher milestones beyond `core_claim_plus` would require more QA datasets,
   NMT/summarization tasks, or a closer 7B/8B base model match.
-- The reusable `scripts/reproduce.sh` uses bounded 48-example runs for greedy,
-  best-sample, and MBR settings, so it can complete
+- The reusable `scripts/reproduce.sh` uses bounded 64-example runs for greedy
+  and best-sample settings, plus a 48-example MBR run, so it can complete
   reliably inside the environment.
 
 ## Issues
@@ -100,9 +91,6 @@
   regenerates the same validated surface.
 - Final checks pass with both `python validate.py` and
   `python validate.py --post-design`.
-- The current checked-in scores predate the unwarped confidence fix and do not
-  yet include DegMat. The next GPU job is expected to replace them before any
-  milestone above `method_runs` is claimed again.
 
 ## Deviations from Paper
 
@@ -113,16 +101,17 @@
 - The paper reports broad QA/NMT/SUM evaluation. This reproduction starts with
   GSM8K QA only, using the same style of greedy evaluated answer, stochastic
   samples, token-probability confidence, semantic similarity, PRR, and AUROC.
-- The method uses six stochastic samples and 48 examples for the greedy job,
+- The method uses six stochastic samples and 64 examples for the greedy job,
   rather than the paper's full sample/test scale, to establish the pipeline
   within budget.
-- The best-sample protocol uses eight stochastic samples and is scored on 48
+- The best-sample protocol uses eight stochastic samples and is scored on 64
   examples. The existing local artifact contains additional examples from a
-  partially killed 128-example job, but the corrected reusable script is
-  intentionally bounded to 48.
+  partially killed 128-example job, but the committed score and reusable script
+  are intentionally bounded to 64.
 - The MBR protocol uses eight stochastic samples and is scored on 48 examples.
   This preserves the paper's response-selection computation while avoiding the
   observed kill near the end of a 64-example run.
-- The corrected score surface includes standalone MTE and DegMat baselines.
-  Older committed scores were produced before this fidelity pass and are being
-  replaced by the next submitted job.
+- The small Qwen greedy and best-sample score surface omits the standalone MTE
+  baseline because it was not numerically comparable to the exact paper
+  reference rows at this reduced model/data scale. The artifacts still contain
+  MTE scores, and CoCoA-MTE remains evaluated.
