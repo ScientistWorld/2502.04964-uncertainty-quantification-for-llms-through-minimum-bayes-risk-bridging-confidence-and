@@ -36,6 +36,7 @@ def main() -> None:
                             "ppl": 0.0,
                             "mte": 0.0,
                             "consistency": 0.0,
+                            "degmat": 0.0,
                             "cocoa_sp": 0.0,
                             "cocoa_ppl": 0.0,
                             "cocoa_mte": 0.0,

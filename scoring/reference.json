@@ -17,6 +17,7 @@
         "ppl": {"type": "baseline", "prr": 0.326, "auroc": 0.700},
         "mte": {"type": "baseline", "prr": 0.367, "auroc": 0.721},
         "consistency": {"type": "baseline", "prr": 0.426},
+        "degmat": {"type": "baseline", "prr": 0.395},
         "cocoa_sp": {"type": "proposed", "prr": 0.436, "auroc": 0.774},
         "cocoa_ppl": {"type": "proposed", "prr": 0.478, "auroc": 0.800},
         "cocoa_mte": {"type": "proposed", "prr": 0.510, "auroc": 0.814}
@@ -39,6 +40,7 @@
         "ppl": {"type": "baseline", "prr": 0.587},
         "mte": {"type": "baseline", "prr": 0.559},
         "consistency": {"type": "baseline", "prr": 0.572},
+        "degmat": {"type": "baseline", "prr": 0.465},
         "cocoa_sp": {"type": "proposed", "prr": 0.526},
         "cocoa_ppl": {"type": "proposed", "prr": 0.613},
         "cocoa_mte": {"type": "proposed", "prr": 0.600}
@@ -61,6 +63,7 @@
         "ppl": {"type": "baseline", "prr": 0.672},
         "mte": {"type": "baseline", "prr": 0.717},
         "consistency": {"type": "baseline", "prr": 0.603},
+        "degmat": {"type": "baseline", "prr": 0.392},
         "cocoa_sp": {"type": "proposed", "prr": 0.766},
         "cocoa_ppl": {"type": "proposed", "prr": 0.768},
         "cocoa_mte": {"type": "proposed", "prr": 0.783}
