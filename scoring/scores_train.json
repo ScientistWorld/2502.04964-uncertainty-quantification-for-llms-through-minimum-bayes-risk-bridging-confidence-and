@@ -6,36 +6,36 @@
       "split": "fixed_train_ids",
       "results": {
         "cocoa_ppl": {
-          "prr": 0.9542367690416512,
-          "auroc": 0.7066666666666667,
+          "prr": 0.7560226627405288,
+          "auroc": 0.7052631578947368,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.6937295754443502,
-          "accuracy": 0.1935483870967742,
-          "num_examples": 31
+          "uncertainty_error_margin": 0.6573385182258225,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
         },
         "cocoa_sp": {
-          "prr": 0.9542367690416512,
-          "auroc": 0.7066666666666667,
+          "prr": 0.7560226627405288,
+          "auroc": 0.7052631578947368,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.6937295754443505,
-          "accuracy": 0.1935483870967742,
-          "num_examples": 31
+          "uncertainty_error_margin": 0.6573385182258225,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
         },
         "ppl": {
-          "prr": 0.471368124682695,
-          "auroc": 0.6533333333333333,
-          "top_reject_error_rate": 0.875,
-          "uncertainty_error_margin": 0.5166928896487146,
-          "accuracy": 0.1935483870967742,
-          "num_examples": 31
+          "prr": 0.6711961050840896,
+          "auroc": 0.631578947368421,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.5553854962164352,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
         },
         "sp": {
-          "prr": 0.471368124682695,
-          "auroc": 0.6533333333333333,
-          "top_reject_error_rate": 0.875,
-          "uncertainty_error_margin": 0.5166928896487148,
-          "accuracy": 0.1935483870967742,
-          "num_examples": 31
+          "prr": 0.6711961050840896,
+          "auroc": 0.631578947368421,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.5553854962164352,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
         }
       }
     }

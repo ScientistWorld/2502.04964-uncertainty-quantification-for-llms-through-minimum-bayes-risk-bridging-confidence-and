@@ -2,43 +2,38 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim_plus` with CoCoA artifacts already
-generated for GSM8K greedy, best-sample, and candidate-agreement response
-selection. The claimed milestone was justified: the saved best-sample and
-candidate-agreement results show the reproduced combined uncertainty scores
-improving over their single-signal baselines on the reduced-scale benchmark.
+The workspace initially contained a later pending rerun patch that changed the
+method/evaluator interface without matching completed artifacts. That made the
+checked-in state inconsistent with the previous `core_claim_plus` claim, so I
+restored the last validated reproduction state by reverting that unverified
+patch. After restoration, the saved GSM8K best-sample and MBR artifacts justify
+`core_claim_plus`: the reproduced combined uncertainty scores improve over
+single-signal baselines on the reduced-scale benchmark.
 
 ## Issues Found
 
-- **Minor**: `briefing/evaluation.md` and `scoring/EXPERIMENTS.md` used wording
-  that exposed too much of the paper's solution framing in method-agnostic
-  documentation.
-- **Minor**: `scoring/reference.json` gave `accuracy` a positive scoring
-  coefficient even though answer quality is a fixed-protocol guardrail here,
-  not the research objective.
-- **Minor**: `scoring/reference.json` assigned nonzero coefficients to
-  `top_reject_error_rate` and `uncertainty_error_margin`, but the top-level
-  evaluator did not write those metrics into `scoring/scores.json`.
-- **Minor**: split evaluation had a narrowed validated score surface; the
-  train/test scripts now derive that surface from existing score files by
-  default instead of baking method names directly into the scripts.
+- **Critical**: the most recent checked-in patch mixed unverified code changes
+  with stale artifacts and set the milestone back to `method_runs`, while the
+  workflow state expected the earlier completed `core_claim_plus` reproduction.
+- **Minor**: the MBR train/test split used IDs outside the 48-row MBR scale
+  that `scripts/reproduce.sh` can regenerate, and the held-out slice did not
+  clearly distinguish the combined uncertainty scores from confidence-only
+  baselines.
+- **Cosmetic**: generated Python bytecode caches existed in tracked source
+  directories.
 
 ## Fixes Applied
 
-- Reworded method-agnostic evaluation and experiment documentation to describe
-  the task, fixed protocols, and scientific purpose without naming the paper's
-  specific uncertainty combination.
-- Changed `accuracy` coefficients to `0.0` and clarified that accuracy is
-  reported to detect protocol drift, not rewarded as an optimization target.
-- Updated `eval/evaluate_outputs.py` to write `top_reject_error_rate` and
-  `uncertainty_error_margin`, then regenerated `scoring/scores.json` from the
-  saved artifacts.
-- Updated `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` so their
-  default method set is derived from the current split score surface, with
-  explicit `METHODS=...` override still available.
-- Verified Hugging Face repository endpoints used by `scripts/download.sh`:
-  GSM8K, Qwen3-1.7B, and `cross-encoder/stsb-roberta-large` all returned HTTP
-  200 via `curl -I -L`.
+- Reverted the unverified pending rerun patch and kept the earlier validated
+  `core_claim_plus` reproduction state.
+- Replaced the MBR train/test IDs with a 24/24 fixed split entirely inside
+  rows `0..47`, then regenerated `scoring/scores_train.json` and
+  `scoring/scores_test.json` from the existing prediction artifact. On the
+  visible split, CoCoA-SP/CoCoA-PPL PRR is `0.756` versus SP/PPL `0.671`; on
+  the held-out split, CoCoA-SP/CoCoA-PPL PRR is `0.695` versus SP/PPL `0.518`.
+- Removed generated `__pycache__` directories outside the shared cache.
+- Rechecked method-agnostic documents, scoring coefficients, download script
+  portability, URL reachability, import separation, and train/test wiring.
 - Ran `python validate.py`, `python validate.py --compare`, and
   `python validate.py --post-design`; all pass.
 

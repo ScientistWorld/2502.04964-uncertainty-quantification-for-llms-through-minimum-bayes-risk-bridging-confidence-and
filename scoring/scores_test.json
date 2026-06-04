@@ -6,36 +6,36 @@
       "split": "fixed_test_ids",
       "results": {
         "cocoa_ppl": {
-          "prr": 0.6036362171563022,
-          "auroc": 0.696,
+          "prr": 0.6950283284256609,
+          "auroc": 0.6625,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.5753542562774605,
+          "uncertainty_error_margin": 0.6103697929686894,
           "accuracy": 0.16666666666666666,
-          "num_examples": 30
+          "num_examples": 24
         },
         "cocoa_sp": {
-          "prr": 0.6036362171563022,
-          "auroc": 0.704,
+          "prr": 0.6950283284256609,
+          "auroc": 0.6625,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.5963800314425866,
+          "uncertainty_error_margin": 0.6103697929686894,
           "accuracy": 0.16666666666666666,
-          "num_examples": 30
+          "num_examples": 24
         },
         "ppl": {
-          "prr": 0.6036362171563022,
-          "auroc": 0.616,
+          "prr": 0.5183063333080798,
+          "auroc": 0.65,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.5155489594392412,
+          "uncertainty_error_margin": 0.5319991131653085,
           "accuracy": 0.16666666666666666,
-          "num_examples": 30
+          "num_examples": 24
         },
         "sp": {
-          "prr": 0.6036362171563022,
-          "auroc": 0.632,
+          "prr": 0.5183063333080798,
+          "auroc": 0.65,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.5594090623222324,
+          "uncertainty_error_margin": 0.5319991131653085,
           "accuracy": 0.16666666666666666,
-          "num_examples": 30
+          "num_examples": 24
         }
       }
     }

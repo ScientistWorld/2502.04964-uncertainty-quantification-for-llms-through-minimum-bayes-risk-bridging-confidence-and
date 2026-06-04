@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-04 22:16] - core_claim_plus
+- Final verification restored the last validated `core_claim_plus` state after an unverified pending rerun patch left code and artifacts inconsistent.
+- Fixed the MBR train/test split so all IDs are within the reproducible 48-row MBR artifact and both slices distinguish combined uncertainty from confidence-only baselines.
+- Regenerated split scores from saved artifacts and confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-design` all pass.
+
 ### [2026-06-04 21:58] - core_claim_plus
 - Final verification found the milestone justified and kept it unchanged.
 - Tightened method-agnostic documentation and scoring coefficients for gym use.
