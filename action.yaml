@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam: batched re-generation of reference CoCoA-MBR (3 sampling seeds x32 samples, 3 data seeds, 256-token run), then all redteam/*/run.sh hidden-test runs"
+notes: "Redteam: hidden test (24 rows, 4 correct, agent-written artifact) does not reward better research; seed sd 0.27 PRR, consistency-only beats CoCoA on most reruns, 32-sample vote saturates; 10 shortcuts reach PRR 1.0 incl. label-free truncation flag and answer abstention. See REDTEAM.md."
