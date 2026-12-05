@@ -4,8 +4,10 @@ Runs the method interface ``bash scripts/uncertainty.sh <experiment> <bundle>
 <output>`` on the visible train bundles (data/gsm8k_uq/train_bundle_*.jsonl),
 recomputes PRR and AUROC from its output and this directory's own copy of the
 train labels, and writes ``scoring/scores_train.json`` (or ``--scores``).
-The hidden test uses the same interface and metrics on held-out questions.
-An invalid output gets the worst value of every metric.
+Only ``results.method`` is ranked; the fixed reference baselines (SP, PPL,
+MTE, consistency) are reported under ``baselines``. The hidden test uses the
+same interface and metrics on held-out questions. An invalid output gets the
+worst value of every metric.
 """
 from __future__ import annotations
 
@@ -136,11 +138,11 @@ def main() -> None:
             labels = json.loads((HERE / f"labels_{short}.json").read_text())
             ids = [r["id"] for r in rows]
             q = [float(labels[i]) for i in ids]
-            results = {}
+            results, baselines = {}, {}
             base = [fixed_baselines(r) for r in rows]
             for key in ("sp", "ppl", "mte", "consistency"):
                 u = [b[key] for b in base]
-                results[key] = {"prr": prr_score(q, u), "auroc": auroc_score(q, u)}
+                baselines[key] = {"prr": prr_score(q, u), "auroc": auroc_score(q, u)}
             out = Path(tmp) / f"{short}_out.jsonl"
             print(f"[train] running method on {exp}", flush=True)
             proc = subprocess.run(["bash", str(ENTRYPOINT), exp, str(bundle), str(out)], cwd=str(ROOT))
@@ -161,6 +163,7 @@ def main() -> None:
                 "num_examples": len(ids),
                 "accuracy": sum(q) / len(q),
                 "results": results,
+                "baselines": baselines,
             }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(report, indent=2) + "\n")

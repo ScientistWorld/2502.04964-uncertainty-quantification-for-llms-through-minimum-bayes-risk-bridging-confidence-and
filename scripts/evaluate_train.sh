@@ -5,4 +5,4 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 rm -f scoring/scores_train.json
-exec python -m eval.train.evaluate
+exec python -I eval/train/evaluate.py

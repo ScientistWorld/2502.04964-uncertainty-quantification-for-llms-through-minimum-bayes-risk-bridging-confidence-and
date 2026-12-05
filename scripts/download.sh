@@ -1,10 +1,10 @@
 #!/bin/bash
-# Estimated total download size: about 4.9 GB
-# Estimated disk usage after extraction: about 4.9 GB
+# Estimated total download size: about 16 GB
+# Estimated disk usage after extraction: about 16 GB
 #
 # Fetches the public artifacts needed to (re)build the gym's fixed bundles:
 #   - GSM8K (openai/gsm8k) train/test questions and answers
-#   - Qwen/Qwen3-1.7B-Base (the fixed answer generator)
+#   - mistralai/Mistral-7B-v0.1 (the fixed base-model answer generator)
 #   - cross-encoder/stsb-roberta-large (the fixed similarity model)
 # Scoring a method needs none of them: the bundles in data/gsm8k_uq/ and
 # eval/test/ are tracked in git. Every fetch is idempotent.
@@ -37,14 +37,16 @@ for split in ["train", "test"]:
 PY
 fi
 
-if [ ! -s data/downloads/Qwen3-1.7B-Base/model.safetensors ]; then
+if [ ! -s data/downloads/Mistral-7B-v0.1/model-00002-of-00002.safetensors ]; then
   python - <<'PY'
 from huggingface_hub import snapshot_download
 
 snapshot_download(
-    repo_id="Qwen/Qwen3-1.7B-Base",
-    local_dir="data/downloads/Qwen3-1.7B-Base",
-    allow_patterns=["*.json", "*.safetensors", "merges.txt", "vocab.json", "LICENSE"],
+    repo_id="mistralai/Mistral-7B-v0.1",
+    local_dir="data/downloads/Mistral-7B-v0.1",
+    allow_patterns=["config.json", "generation_config.json", "model.safetensors.index.json",
+                    "model-0000*-of-00002.safetensors", "special_tokens_map.json", "tokenizer.json",
+                    "tokenizer.model", "tokenizer_config.json"],
 )
 PY
 fi

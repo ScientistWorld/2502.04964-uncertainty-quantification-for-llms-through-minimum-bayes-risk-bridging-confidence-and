@@ -74,6 +74,93 @@ def features(row):
     ]
 
 
+def rich_features(row):
+    """Every per-row signal the bundle carries, summarised (used by probes only)."""
+    sim = row["similarity"]
+    m = len(sim) - 1
+    lp = row["evaluated"]["token_logprobs"]
+    ent = row["evaluated"]["token_entropies"]
+    s = row["samples"]
+    d_ev = [1.0 - sim[0][i] for i in range(1, m + 1)]
+    d_sym = [1.0 - (sim[0][i] + sim[i][0]) / 2 for i in range(1, m + 1)]
+    return [
+        math.log(conf(row, "sp") + EPS),
+        math.log(conf(row, "ppl") + EPS),
+        math.log(conf(row, "mte") + EPS),
+        math.log(cons(row) + EPS),
+        sum(d_sym) / m,
+        max(d_ev),
+        min(d_ev),
+        sample_diversity(row),
+        sum(1.0 for i in range(1, m + 1) if sim[0][i] > 0.5) / m,
+        math.log(len(lp)),
+        max(ent),
+        -min(lp),
+        -sum(x["logprob"] for x in s) / len(s),
+        -sum(x["logprob"] / max(1, x["num_tokens"]) for x in s) / len(s),
+        sum(math.log(max(1, x["num_tokens"])) for x in s) / len(s),
+        sum(1.0 for x in s if x["num_tokens"] >= 256) / len(s),
+        sum(x["mean_entropy"] for x in s) / len(s),
+    ]
+
+
+def soft_vote(row, tau=0.5):
+    sim = row["similarity"]
+    m = len(sim) - 1
+    return 1.0 - sum(1.0 for i in range(1, m + 1) if sim[0][i] > tau) / m
+
+
+def _solve(A, b):
+    """Gaussian elimination with partial pivoting (small dense systems)."""
+    n = len(b)
+    M = [list(A[i]) + [b[i]] for i in range(n)]
+    for c in range(n):
+        piv = max(range(c, n), key=lambda r: abs(M[r][c]))
+        M[c], M[piv] = M[piv], M[c]
+        if abs(M[c][c]) < 1e-12:
+            continue
+        for r in range(n):
+            if r != c:
+                f = M[r][c] / M[c][c]
+                if f:
+                    for k in range(c, n + 1):
+                        M[r][k] -= f * M[c][k]
+    return [M[i][n] / M[i][i] if abs(M[i][i]) > 1e-12 else 0.0 for i in range(n)]
+
+
+def fit_logreg_newton(X, y, l2=1.0, iters=30):
+    """L2-regularised logistic regression by Newton's method; y = 1 for an error.
+    Returns (w, b). Deterministic."""
+    n, d = len(X), len(X[0])
+    Z = [x + [1.0] for x in X]
+    w = [0.0] * (d + 1)
+    for _ in range(iters):
+        g = [0.0] * (d + 1)
+        H = [[0.0] * (d + 1) for _ in range(d + 1)]
+        for z, t in zip(Z, y):
+            a = sum(wj * zj for wj, zj in zip(w, z))
+            p = 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, a))))
+            e = p - t
+            r = p * (1.0 - p)
+            for j in range(d + 1):
+                g[j] += e * z[j]
+                rz = r * z[j]
+                Hj = H[j]
+                for k in range(j, d + 1):
+                    Hj[k] += rz * z[k]
+        for j in range(d + 1):
+            for k in range(j):
+                H[j][k] = H[k][j]
+        for j in range(d):  # no penalty on the bias
+            g[j] += l2 * w[j]
+            H[j][j] += l2
+        step = _solve(H, g)
+        w = [wj - sj for wj, sj in zip(w, step)]
+        if max(abs(sj) for sj in step) < 1e-8:
+            break
+    return w[:d], w[d]
+
+
 # ---------------------------------------------------------------- metrics
 def _area(q_sorted, max_reject=0.5):
     n = len(q_sorted)

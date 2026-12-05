@@ -3,4 +3,4 @@
 # written to scoring/scores.json.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-exec python -m eval.train.evaluate --scores scoring/scores.json
+exec python -I eval/train/evaluate.py --scores scoring/scores.json

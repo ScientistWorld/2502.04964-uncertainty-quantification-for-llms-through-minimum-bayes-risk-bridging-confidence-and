@@ -20,12 +20,12 @@ from scorers import score_rows  # noqa: E402
 ROOT = L.ROOT
 PRIV = ROOT / "eval" / "test" / "private"
 RES = Path(__file__).resolve().parent / "results"
-REPS = 500
+REPS = int(sys.argv[1]) if len(sys.argv) > 1 else 500
 
 VARIANTS = ["reference", "cocoa_sp", "cocoa_ppl", "cocoa_mte", "consistency_only", "confidence_only",
-            "cocoa_5samples", "cocoa_2samples", "additive", "random", "learned_logreg", "rank_product",
-            "cocoa_symmetric", "length", "cap_flag", "min_token_logprob", "max_entropy", "sample_diversity",
-            "mcse", "mcnse", "train_tuned_exponents"]
+            "cocoa_5samples", "cocoa_2samples", "additive", "cocoa_pairwise", "random", "learned_logreg",
+            "learned_logreg_rich", "rank_product", "cocoa_symmetric", "train_tuned_exponents", "length", "cap_flag",
+            "min_token_logprob", "max_entropy", "sample_diversity", "soft_vote", "mcse", "mcnse"]
 BASELINES = {
     "sp": lambda r: L.conf(r, "sp"), "ppl": lambda r: L.conf(r, "ppl"),
     "mte": lambda r: L.conf(r, "mte"), "consistency": lambda r: L.cons(r),
@@ -104,6 +104,9 @@ def main():
             res["baselines"][b] = {"test_prr": L.prr(q, u), "test_auroc": L.auroc(q, u), "ref_minus": d,
                                    "lo": lo, "hi": hi, "p_ref_better": p}
             md.append(f"| {b} | {L.prr(q, u):.3f} | {d:+.3f} [{lo:+.3f}, {hi:+.3f}] | {p:.2f} | {L.auroc(q, u):.3f} |")
+        if not (PRIV / "generations.jsonl").exists():
+            report[exp] = res
+            continue
         vote = answer_vote(exp, rows)
         vote_tb = [v + 1e-6 * x for v, x in zip(vote, ref)]
         res["answer_vote_if_text_exposed"] = {"prr": L.prr(q, vote), "auroc": L.auroc(q, vote),

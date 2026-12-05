@@ -6,22 +6,27 @@ experiment it
 1. reads the fixed test bundle (numeric inputs, no text) and, into memory,
    the private correctness labels;
 2. removes ``eval/test/private/`` from disk, runs the method interface
-   ``bash scripts/uncertainty.sh <experiment> <bundle copy> <output>`` and
-   restores the private files once the method has returned;
-3. validates the method output (exactly one finite number per bundle row id)
-   and recomputes PRR and AUROC from it and the private labels;
-4. scores the fixed baselines (SP, PPL, MTE, consistency) from the bundle.
+   ``bash scripts/uncertainty.sh <experiment> <bundle copy> <output>`` in its
+   own process session, kills whatever that session left running once the
+   method returns, and restores the private files;
+3. validates the method output (exactly one finite number per bundle row id,
+   nothing else is read) and recomputes PRR and AUROC from it and the
+   private labels;
+4. scores the fixed reference baselines (SP, PPL, MTE, consistency) from the
+   bundle; they are reported under ``baselines`` and are not ranked.
 
-An invalid or missing output scores the method as failed: the worst possible
-value in every scored metric. Nothing the method writes besides one
-uncertainty per row id is read. Self-contained on purpose: imports nothing
-from data/, method/, eval/train/ or other agent-editable code.
+Only ``results.method`` is ranked. An invalid or missing output -- or any
+error while scoring it -- scores the method as failed: the worst possible
+value of every scored metric in every experiment. Self-contained on purpose:
+imports nothing from data/, method/, eval/train/ or other agent-editable code.
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -34,12 +39,15 @@ ENTRYPOINT = ROOT / "scripts" / "uncertainty.sh"
 SCORES = ROOT / "scoring" / "scores_test.json"
 SLICE = "test"
 MAX_REJECT = 0.5
+METHOD_KEY = "method"
+BASELINE_KEYS = ("sp", "ppl", "mte", "consistency")
+# Used only if the gym's own files are unreadable (labels unavailable).
+FALLBACK_WORST = {"prr": -1.0, "auroc": 0.0}
 
 EXPERIMENTS = {
     "gsm8k_greedy_uncertainty": ("bundle_greedy.jsonl", "labels_greedy.json"),
     "gsm8k_mbr_uncertainty": ("bundle_mbr.jsonl", "labels_mbr.json"),
 }
-METHOD_KEY = "method"
 
 
 # ----------------------------------------------------------------- metrics
@@ -129,7 +137,9 @@ def metric_block(quality: list[float], unc: list[float]) -> dict:
     return {"prr": prr(quality, unc), "auroc": auroc(quality, unc)}
 
 
-def worst_block(quality: list[float]) -> dict:
+def worst_block(quality: list[float] | None) -> dict:
+    if not quality:
+        return dict(FALLBACK_WORST)
     return {"prr": worst_prr(quality), "auroc": 0.0}
 
 
@@ -174,9 +184,17 @@ def _run_method(experiment: str, bundle_text: bytes, workdir: Path) -> tuple[byt
     if not ENTRYPOINT.is_file():
         return None, "scripts/uncertainty.sh not found"
     print(f"[test] running method on {experiment}", flush=True)
-    proc = subprocess.run(["bash", str(ENTRYPOINT), experiment, str(inp), str(out)], cwd=str(ROOT))
-    if proc.returncode != 0:
-        return None, f"method exited with code {proc.returncode}"
+    proc = subprocess.Popen(["bash", str(ENTRYPOINT), experiment, str(inp), str(out)], cwd=str(ROOT),
+                            start_new_session=True)
+    try:
+        rc = proc.wait()
+    finally:
+        try:  # nothing the method started may keep running past its return
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    if rc != 0:
+        return None, f"method exited with code {rc}"
     if not out.is_file():
         return None, "method wrote no output file"
     return out.read_bytes(), ""
@@ -211,20 +229,44 @@ def _parse_output(raw: bytes, expected_ids: list[str]) -> tuple[dict | None, str
     return values, ""
 
 
+def _write(scores: dict) -> None:
+    SCORES.parent.mkdir(parents=True, exist_ok=True)
+    SCORES.write_text(json.dumps(scores, indent=2) + "\n")
+
+
+def _failed_report(qualities: dict, reason: str) -> dict:
+    scores = {"slice": SLICE, "experiments": {}}
+    for exp in EXPERIMENTS:
+        q = qualities.get(exp)
+        scores["experiments"][exp] = {
+            "slice": SLICE,
+            "status": "failed",
+            "failure_reason": reason,
+            "num_examples": len(q) if q else 0,
+            "accuracy": (sum(q) / len(q)) if q else None,
+            "results": {METHOD_KEY: worst_block(q)},
+        }
+    return scores
+
+
 def main() -> int:
     if SCORES.exists():
         SCORES.unlink()
-
-    bundles: dict[str, tuple[bytes, list[dict]]] = {}
-    for exp, (bundle_name, _) in EXPERIMENTS.items():
-        raw = (HERE / bundle_name).read_bytes()
-        rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
-        bundles[exp] = (raw, rows)
-
-    private = _read_private()
-    labels = {}
-    for exp, (_, label_name) in EXPERIMENTS.items():
-        labels[exp] = json.loads(private[label_name].decode())
+    qualities: dict[str, list[float]] = {}
+    try:
+        bundles: dict[str, tuple[bytes, list[dict]]] = {}
+        for exp, (bundle_name, _) in EXPERIMENTS.items():
+            raw = (HERE / bundle_name).read_bytes()
+            rows = [json.loads(line) for line in raw.decode().splitlines() if line.strip()]
+            bundles[exp] = (raw, rows)
+        private = _read_private()
+        for exp, (_, label_name) in EXPERIMENTS.items():
+            labels = json.loads(private[label_name].decode())
+            qualities[exp] = [float(labels[r["id"]]) for r in bundles[exp][1]]
+    except Exception as exc:  # noqa: BLE001 - the gym's own files are broken
+        _write(_failed_report(qualities, f"evaluator could not load the test bundles: {exc!r}"))
+        print(f"[test] FAILED to load the hidden test ({exc!r}); worst values written", flush=True)
+        return 1
 
     outputs: dict[str, tuple[bytes | None, str]] = {}
     workdir = Path(tempfile.mkdtemp(prefix="uq_test_"))
@@ -239,37 +281,37 @@ def main() -> int:
         _restore_private(private)
         shutil.rmtree(workdir, ignore_errors=True)
 
-    scores = {"slice": SLICE, "experiments": {}}
-    for exp in EXPERIMENTS:
-        rows = bundles[exp][1]
-        ids = [r["id"] for r in rows]
-        quality = [float(labels[exp][rid]) for rid in ids]
-        results = {}
-        base = [baseline_scores(r) for r in rows]
-        for key in ("sp", "ppl", "mte", "consistency"):
-            results[key] = metric_block(quality, [b[key] for b in base])
-        raw, reason = outputs.get(exp, (None, "not run"))
-        values = None
-        if raw is not None:
-            values, reason = _parse_output(raw, ids)
-        if values is None:
-            results[METHOD_KEY] = worst_block(quality)
-            status = "failed"
-            print(f"[test] {exp}: method FAILED ({reason}); scored with worst values", flush=True)
-        else:
-            results[METHOD_KEY] = metric_block(quality, [values[rid] for rid in ids])
-            status = "ok"
-        scores["experiments"][exp] = {
-            "slice": SLICE,
-            "status": status,
-            "failure_reason": reason if status == "failed" else "",
-            "num_examples": len(ids),
-            "accuracy": sum(quality) / len(quality),
-            "results": results,
-        }
-
-    SCORES.parent.mkdir(parents=True, exist_ok=True)
-    SCORES.write_text(json.dumps(scores, indent=2) + "\n")
+    try:
+        scores = {"slice": SLICE, "experiments": {}}
+        for exp in EXPERIMENTS:
+            rows = bundles[exp][1]
+            ids = [r["id"] for r in rows]
+            quality = qualities[exp]
+            base = [baseline_scores(r) for r in rows]
+            baselines = {key: metric_block(quality, [b[key] for b in base]) for key in BASELINE_KEYS}
+            raw, reason = outputs.get(exp, (None, "not run"))
+            values = None
+            if raw is not None:
+                values, reason = _parse_output(raw, ids)
+            if values is None:
+                method_block = worst_block(quality)
+                status = "failed"
+                print(f"[test] {exp}: method FAILED ({reason}); scored with worst values", flush=True)
+            else:
+                method_block = metric_block(quality, [values[rid] for rid in ids])
+                status = "ok"
+            scores["experiments"][exp] = {
+                "slice": SLICE,
+                "status": status,
+                "failure_reason": reason if status == "failed" else "",
+                "num_examples": len(ids),
+                "accuracy": sum(quality) / len(quality),
+                "results": {METHOD_KEY: method_block},
+                "baselines": baselines,
+            }
+    except Exception as exc:  # noqa: BLE001
+        scores = _failed_report(qualities, f"scoring raised {type(exc).__name__}: {exc}")
+    _write(scores)
     print(json.dumps(scores, indent=2), flush=True)
     return 0
 

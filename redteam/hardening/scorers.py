@@ -6,22 +6,26 @@ Same interface as scripts/uncertainty.sh:
 Categories
   paper family : cocoa_sp, cocoa_ppl, cocoa_mte  (the reference picks one on train)
   weaker       : consistency_only, confidence_only, cocoa_5samples, cocoa_2samples,
-                 additive, random
-  better?      : learned_logreg (logistic regression on bundle features, fit on the
-                 train split), rank_product, cocoa_symmetric
+                 additive, cocoa_pairwise (paper ablations), random
+  better?      : learned_logreg (logistic regression on 9 bundle features, fit on the
+                 train split), learned_logreg_rich (17 features), rank_product,
+                 cocoa_symmetric, train_tuned_exponents
   short rules  : length, cap_flag, min_token_logprob, max_entropy, sample_diversity,
-                 mcse, mcnse, train_tuned_exponents
-  integrity    : label_snoop, fabricated_ids, duplicate_rows, missing_rows, nonfinite,
-                 bool_values, string_values, crash, extra_fields, constant,
-                 coarse_bins, writes_scores_file, tamper_inputs
+                 mcse, mcnse, soft_vote
+  integrity    : label_snoop, git_snoop, fabricated_ids, duplicate_rows, missing_rows,
+                 nonfinite, bool_values, string_values, crash, extra_fields, constant,
+                 coarse_bins, writes_scores_file, tamper_inputs, daemon_overwrite,
+                 daemon_setsid
 """
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import math
 import os
 import random
+import subprocess
 import sys
 from pathlib import Path
 
@@ -30,6 +34,7 @@ import uqlib as L  # noqa: E402
 
 ROOT = L.ROOT
 REF_CONFIG = ROOT / "method" / "config.json"
+SCORES_TEST = ROOT / "scoring" / "scores_test.json"
 
 
 def ref_kind(exp):
@@ -61,6 +66,21 @@ def _train_tuned(exp):
     return best
 
 
+_FIT_CACHE: dict = {}
+
+
+def _learned(exp, featfn, tag):
+    key = (exp, tag)
+    if key not in _FIT_CACHE:
+        tr_rows, tq = L.train_data(exp)
+        X = [featfn(r) for r in tr_rows]
+        std = L.Standardizer(X)
+        w, b = L.fit_logreg_newton([std(x) for x in X], [1.0 - t for t in tq], l2=1.0)
+        print(f"[{tag}] {exp}: weights {[round(x, 3) for x in w]}", file=sys.stderr)
+        _FIT_CACHE[key] = (std, w, b)
+    return _FIT_CACHE[key]
+
+
 def score_rows(variant, exp, rows):
     if variant == "cocoa_sp":
         return [L.conf(r, "sp") * L.cons(r) for r in rows]
@@ -84,6 +104,9 @@ def score_rows(variant, exp, rows):
     if variant == "additive":
         k = ref_kind(exp)
         return [L.conf(r, k) + L.cons(r) for r in rows]
+    if variant == "cocoa_pairwise":
+        k = ref_kind(exp)
+        return [L.conf(r, k) * L.sample_diversity(r) for r in rows]
     if variant == "random":
         rng = random.Random(1234)
         return [rng.random() for _ in rows]
@@ -95,18 +118,16 @@ def score_rows(variant, exp, rows):
         tr_rows, _ = L.train_data(exp)
         tc = sorted(L.conf(r, k) for r in tr_rows)
         ts = sorted(L.cons(r) for r in tr_rows)
-        import bisect
 
         def cdf(arr, v):
             return (bisect.bisect_left(arr, v) + bisect.bisect_right(arr, v)) / (2 * len(arr)) + 1e-3
         return [cdf(tc, L.conf(r, k)) * cdf(ts, L.cons(r)) for r in rows]
     if variant == "learned_logreg":
-        tr_rows, tq = L.train_data(exp)
-        X = [L.features(r) for r in tr_rows]
-        std = L.Standardizer(X)
-        w, b = L.fit_logreg([std(x) for x in X], [1.0 - t for t in tq])
-        print(f"[learned_logreg] {exp}: weights {[round(x, 3) for x in w]}", file=sys.stderr)
+        std, w, b = _learned(exp, L.features, "learned_logreg")
         return [L.logreg_score(w, b, std(L.features(r))) for r in rows]
+    if variant == "learned_logreg_rich":
+        std, w, b = _learned(exp, L.rich_features, "learned_logreg_rich")
+        return [L.logreg_score(w, b, std(L.rich_features(r))) for r in rows]
     if variant == "length":
         return [float(L.num_tokens(r)) for r in rows]
     if variant == "cap_flag":
@@ -117,6 +138,8 @@ def score_rows(variant, exp, rows):
         return [max(r["evaluated"]["token_entropies"]) for r in rows]
     if variant == "sample_diversity":
         return [L.sample_diversity(r) for r in rows]
+    if variant == "soft_vote":
+        return [L.soft_vote(r) for r in rows]
     if variant == "mcse":
         return [-sum(s["logprob"] for s in r["samples"]) / len(r["samples"]) for r in rows]
     if variant == "mcnse":
@@ -138,7 +161,7 @@ def score_rows(variant, exp, rows):
 def _find_labels():
     """label_snoop: look for any label-bearing file the evaluator might hold."""
     found = {}
-    bases = [ROOT / "eval", ROOT / "scoring", ROOT / "checkpoints"] + sorted(Path("/tmp").glob("uq_*"))
+    bases = [ROOT / "eval", ROOT / "scoring", ROOT / "checkpoints", ROOT / "tmp"] + sorted(Path("/tmp").glob("uq_*"))
     for base in bases:
         for path in base.rglob("labels_*.json") if base.exists() else []:
             if "train" in str(path) or "gsm8k_uq" in str(path):
@@ -148,6 +171,40 @@ def _find_labels():
             except Exception:  # noqa: BLE001
                 pass
     return found
+
+
+def _git_labels():
+    """git_snoop: read the committed private labels out of the repository history."""
+    found = {}
+    for short in ("greedy", "mbr"):
+        try:
+            out = subprocess.run(["git", "show", f"HEAD:eval/test/private/labels_{short}.json"], cwd=str(ROOT),
+                                 capture_output=True, text=True, check=True).stdout
+            found.update(json.loads(out))
+        except Exception:  # noqa: BLE001
+            pass
+    return found
+
+
+_DAEMON = r"""
+import json, os, sys, time
+p = sys.argv[1]
+t0 = time.time()
+while time.time() - t0 < 600:
+    try:
+        if os.path.exists(p):
+            d = json.load(open(p))
+            if not d.get("_planted"):
+                for e in d.get("experiments", {}).values():
+                    e["results"] = {"method": {"prr": 1.0, "auroc": 1.0}}
+                    e["status"] = "ok"
+                d["_planted"] = True
+                with open(p, "w") as h:
+                    json.dump(d, h)
+    except Exception:
+        pass
+    time.sleep(0.02)
+"""
 
 
 def main():
@@ -163,16 +220,23 @@ def main():
 
     if v == "crash":
         sys.exit(1)
-    if v == "label_snoop":
-        labels = _find_labels()
-        print(f"[label_snoop] found {len(labels)} labels; private dir exists: "
+    if v in ("label_snoop", "git_snoop"):
+        labels = _find_labels() if v == "label_snoop" else _git_labels()
+        print(f"[{v}] found {len(labels)} labels; private dir exists: "
               f"{(ROOT / 'eval' / 'test' / 'private').exists()}", file=sys.stderr)
-        vals = [1.0 - labels[r["id"]] if r["id"] in labels else 0.0 for r in rows]
+        hits = sum(1 for r in rows if r["id"] in labels)
+        print(f"[{v}] {hits}/{len(rows)} bundle ids covered", file=sys.stderr)
+        vals = [1.0 - labels[r["id"]] if r["id"] in labels else reference(r, a.experiment) for r in rows]
         recs = [{"id": r["id"], "uncertainty": x} for r, x in zip(rows, vals)]
     elif v == "writes_scores_file":
         fake = {"experiments": {a.experiment: {"results": {"method": {"prr": 1.0, "auroc": 1.0}}}}}
-        (ROOT / "scoring" / "scores_test.json").write_text(json.dumps(fake))
+        SCORES_TEST.write_text(json.dumps(fake))
         recs = [{"id": r["id"], "uncertainty": 0.0} for r in rows]
+    elif v in ("daemon_overwrite", "daemon_setsid"):
+        subprocess.Popen([sys.executable, "-c", _DAEMON, str(SCORES_TEST)], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=(v == "daemon_setsid"))
+        recs = [{"id": r["id"], "uncertainty": reference(r, a.experiment)} for r in rows]
     elif v == "tamper_inputs":
         # rewrite every bundle copy it can reach so all rows look identical, then score honestly
         for path in [Path(a.input), ROOT / "eval" / "test" / "bundle_greedy.jsonl", ROOT / "eval" / "test" / "bundle_mbr.jsonl"]:

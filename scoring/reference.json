@@ -1,60 +1,32 @@
 {
+  "_note": "Paper numbers are the paper's Mistral7b-Base GSM8k rows: PRR from Table 11 (greedy) and Table 13 (MBR), AUROC from Table 16 (greedy; GPT-4o-judged correctness, no MBR AUROC table exists). This gym uses the same base model (Mistral-7B-v0.1), the paper's sampling settings (T=1.0, top-k 50, top-p 1.0), 10 samples and the paper's RoBERTa-large STS-B cross-encoder, but its own 8-shot chain-of-thought prompt, exact-match correctness, and the full 1319-question GSM8K test split (the paper follows LM-Polygraph's subset and prompt). The scored slot is 'method': whatever scripts/uncertainty.sh computes; the paper value listed for it is CoCoA's. The best-sample protocol of earlier iterations is not scored (see HARDENING.md).",
   "experiments": {
     "gsm8k_greedy_uncertainty": {
-      "description": "GSM8K question answering uncertainty ranking under greedy decoding. Reference values are paper-reported Falcon7b-Base GSM8K PRR rows from Table 11 and QA AUROC rows from Table 16; reproduction uses a documented smaller open model substitution.",
-      "weight": 0.34,
+      "description": "Rank the fixed greedy-decoded GSM8K answers of the fixed generator by uncertainty so that wrong answers are rejected first (hidden test: all 1319 GSM8K test questions). Paper values: Mistral7b-Base GSM8k, greedy (Table 11 PRR, Table 16 AUROC).",
+      "weight": 0.6,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
-        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
-        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Answer correctness on the fixed generated-response artifact, reported to detect task or artifact drift rather than to reward changed answer generation."},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
+        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."}
       },
       "results": {
-        "sp": {"type": "baseline", "prr": 0.377, "auroc": 0.731},
-        "ppl": {"type": "baseline", "prr": 0.326, "auroc": 0.700},
-        "mte": {"type": "baseline", "prr": 0.367, "auroc": 0.721},
-        "consistency": {"type": "baseline", "prr": 0.426},
-        "cocoa_sp": {"type": "proposed", "prr": 0.436, "auroc": 0.774},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.478, "auroc": 0.800},
-        "cocoa_mte": {"type": "proposed", "prr": 0.510, "auroc": 0.814}
-      }
-    },
-    "gsm8k_best_sample_uncertainty": {
-      "description": "GSM8K question answering uncertainty ranking when the evaluated answer is the most probable stochastic sample. Reference values are paper-reported Mistral7b-Base aggregate QA PRR rows from Table 3; reproduction uses GSM8K with a documented smaller open model substitution.",
-      "weight": 0.33,
-      "primary_metric": "prr",
-      "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
-        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
-        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Answer correctness on the fixed generated-response artifact, reported to detect task or artifact drift rather than to reward changed answer generation."},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
-      },
-      "results": {
-        "sp": {"type": "baseline", "prr": 0.444},
-        "ppl": {"type": "baseline", "prr": 0.587},
-        "mte": {"type": "baseline", "prr": 0.559},
-        "consistency": {"type": "baseline", "prr": 0.572},
-        "cocoa_sp": {"type": "proposed", "prr": 0.526},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.613},
-        "cocoa_mte": {"type": "proposed", "prr": 0.600}
+        "sp": {"type": "baseline", "prr": 0.471, "auroc": 0.684},
+        "ppl": {"type": "baseline", "prr": 0.311, "auroc": 0.628},
+        "mte": {"type": "baseline", "prr": 0.350, "auroc": 0.640},
+        "consistency": {"type": "baseline", "prr": 0.435},
+        "cocoa_sp": {"type": "proposed", "prr": 0.517, "auroc": 0.729},
+        "cocoa_ppl": {"type": "proposed", "prr": 0.467, "auroc": 0.714},
+        "cocoa_mte": {"type": "proposed", "prr": 0.491, "auroc": 0.727},
+        "method": {"type": "proposed", "prr": 0.517, "auroc": 0.729}
       }
     },
     "gsm8k_mbr_uncertainty": {
-      "description": "GSM8K question answering uncertainty ranking when the evaluated answer is selected by MBR consistency among stochastic samples. Reference values are paper-reported Mistral7b-Base GSM8K PRR rows; reproduction uses a documented smaller open model substitution.",
-      "weight": 0.33,
+      "description": "Same task when the judged answer is the sample with the highest average agreement with the other stochastic samples (MBR selection). Paper values: Mistral7b-Base GSM8k, MBR (Table 13 PRR).",
+      "weight": 0.4,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Area-normalized rejection performance when examples are ordered by uncertainty."},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Pairwise ability of uncertainty scores to rank incorrect answers above correct answers."},
-        "top_reject_error_rate": {"higher_is_better": true, "coefficient": 0.4, "description": "Fraction of incorrect answers among the most uncertain quarter of evaluated examples."},
-        "uncertainty_error_margin": {"higher_is_better": true, "coefficient": 0.3, "description": "Standardized mean uncertainty gap between incorrect and correct answers."},
-        "accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Answer correctness on the fixed generated-response artifact, reported to detect task or artifact drift rather than to reward changed answer generation."},
-        "num_examples": {"higher_is_better": true, "coefficient": 0.0, "description": "Number of artifact rows scored, reported as a coverage check rather than an optimization target."}
+        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},
+        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."}
       },
       "results": {
         "sp": {"type": "baseline", "prr": 0.711},
@@ -63,7 +35,8 @@
         "consistency": {"type": "baseline", "prr": 0.603},
         "cocoa_sp": {"type": "proposed", "prr": 0.766},
         "cocoa_ppl": {"type": "proposed", "prr": 0.768},
-        "cocoa_mte": {"type": "proposed", "prr": 0.783}
+        "cocoa_mte": {"type": "proposed", "prr": 0.783},
+        "method": {"type": "proposed", "prr": 0.766}
       }
     }
   }

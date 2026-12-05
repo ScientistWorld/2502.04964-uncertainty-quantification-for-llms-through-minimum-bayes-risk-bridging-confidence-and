@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Build fixed GSM8K UQ bundles with Mistral-7B-v0.1 (train 1000 / hidden test 1319, 2 GPUs in parallel), fit+score reference CoCoA, run all probe variants and shortcuts through the hidden test, paired-bootstrap analysis, GPU regeneration probe."

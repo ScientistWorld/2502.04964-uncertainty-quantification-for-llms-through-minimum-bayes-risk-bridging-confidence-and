@@ -22,11 +22,12 @@ SHORT = {"gsm8k_greedy_uncertainty": "greedy", "gsm8k_mbr_uncertainty": "mbr"}
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--dataset", default="data/downloads/gsm8k/train.jsonl")
-    p.add_argument("--model-path", default="data/downloads/Qwen3-1.7B-Base")
+    p.add_argument("--model-path", default="data/downloads/Mistral-7B-v0.1")
     p.add_argument("--ce-path", default="data/downloads/cross-encoder-stsb-roberta-large")
     p.add_argument("--num-questions", type=int, default=1000)
     p.add_argument("--out-dir", default="data/gsm8k_uq")
-    p.add_argument("--max-rows", type=int, default=160)
+    p.add_argument("--max-rows", type=int, default=240)
+    p.add_argument("--device", default=None, help="e.g. cuda:0 (default: first GPU)")
     args = p.parse_args()
 
     rows = load_gsm8k(args.dataset)
@@ -34,7 +35,7 @@ def main() -> None:
     rows = [rows[i] for i in picked]
     out = Path(args.out_dir)
     records = run_generation(rows, out / "train_generations.jsonl", args.model_path, args.ce_path,
-                             seed=11, max_rows=args.max_rows)
+                             seed=11, max_rows=args.max_rows, device=args.device)
     bundles = bundle_rows(records, random.Random(17))
     for exp, b in bundles.items():
         s = SHORT[exp]

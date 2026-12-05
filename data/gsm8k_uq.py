@@ -3,14 +3,17 @@
 For a list of GSM8K questions this module produces the *fixed* inputs every
 uncertainty method is scored on:
 
-* the answers a fixed LLM gives (greedy decoding, and the MBR-selected sample
-  among stochastic samples) and whether each is correct;
+* the answers a fixed base LLM (Mistral-7B-v0.1, 8-shot chain-of-thought
+  prompt, at most 256 new tokens, stop at a blank line) gives under greedy
+  decoding, and the MBR-selected sample among stochastic samples, and whether
+  each is correct;
 * per-token log-probabilities and entropies of each evaluated answer under the
-  raw model distribution (teacher-forced, temperature 1, no truncation);
-* M stochastic samples (temperature 1.0, top-k 50, top-p 1.0) with
-  sequence-level statistics;
+  raw model distribution (the unprocessed logits at each generated position:
+  temperature 1, no top-k truncation);
+* M = 10 stochastic samples (temperature 1.0, top-k 50, top-p 1.0, as in the
+  paper) with sequence-level statistics;
 * pairwise semantic similarities between all generations from a fixed
-  cross-encoder.
+  RoBERTa-large STS-B cross-encoder (the paper's similarity function).
 
 The bundles handed to methods contain numbers only (no question or answer
 text): see ``bundle_rows``. GPU code is imported lazily so the light helpers
@@ -107,22 +110,38 @@ def load_gsm8k(path: str | Path) -> list[dict]:
 # Generation (GPU)
 # --------------------------------------------------------------------------
 
+DEFAULT_MODEL = "data/downloads/Mistral-7B-v0.1"
+DEFAULT_CE = "data/downloads/cross-encoder-stsb-roberta-large"
+
+
 class _Generator:
-    def __init__(self, model_path: str, ce_path: str, max_rows: int = 160):
+    """Fixed answer generator + fixed similarity model.
+
+    Token log-probabilities and entropies are taken from the *raw* model
+    distribution (``output_logits``: before temperature / top-k processing)
+    at each generated position, i.e. log p(y_t | x, y_<t) of the base model.
+    """
+
+    def __init__(self, model_path: str, ce_path: str, max_rows: int = 240, device: str | None = None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.torch = torch
         torch.backends.cuda.matmul.allow_tf32 = True
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        dtype = torch.bfloat16 if self.device == "cuda" else torch.float32
+        if device is None:
+            device = "cuda:0" if torch.cuda.is_available() else "cpu"
+        self.device = device
+        if device.startswith("cuda"):
+            torch.cuda.set_device(torch.device(device))
+        dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
         self.tok = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
         if self.tok.pad_token_id is None:
             self.tok.pad_token = self.tok.eos_token
+        extra = {"device_map": {"": self.device}} if self.device.startswith("cuda") else {}
         try:
-            model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, dtype=dtype)
+            model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, dtype=dtype, **extra)
         except TypeError:
-            model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, torch_dtype=dtype)
+            model = AutoModelForCausalLM.from_pretrained(model_path, local_files_only=True, torch_dtype=dtype, **extra)
         self.model = model.to(self.device).eval()
         eos = set()
         for tid in (self.tok.eos_token_id, self.tok.pad_token_id, getattr(model.generation_config, "eos_token_id", None)):
@@ -130,31 +149,30 @@ class _Generator:
                 eos.update(int(t) for t in tid)
             elif tid is not None:
                 eos.add(int(tid))
-        for special in ("<|endoftext|>", "<|im_end|>"):
-            tid = self.tok.convert_tokens_to_ids(special)
-            if isinstance(tid, int) and tid >= 0 and tid != self.tok.unk_token_id:
-                eos.add(tid)
         self.eos_ids = eos
         self.max_rows = max_rows
+        print(f"[gen] model {model_path} on {self.device} ({dtype}); eos ids {sorted(eos)}", flush=True)
 
         from sentence_transformers import CrossEncoder
 
         self.ce = CrossEncoder(ce_path, max_length=512, device=self.device)
-        if self.device == "cuda":
+        if self.device.startswith("cuda"):
             try:
                 self.ce.model.half()
             except Exception as exc:  # pragma: no cover - best effort
                 print(f"[gen] cross-encoder fp16 unavailable ({exc}); using fp32", flush=True)
 
     # -- decoding --------------------------------------------------------
-    def _generate(self, prompts: list[str], sample: bool, num_return: int, seed: int) -> list[list[int]]:
-        """Return generated token ids (one list per returned sequence, in
-        prompt-major order). Splits into sub-batches and halves on OOM."""
+    def _generate(self, prompts: list[str], sample: bool, num_return: int, seed: int):
+        """Return one (token_ids, token_logprobs, token_entropies) triple per
+        returned sequence, in prompt-major order. The statistics are computed
+        from the raw logits at every generated position. Splits into
+        sub-batches and halves the batch on OOM."""
         torch = self.torch
         from transformers import set_seed
 
         per_call = max(1, self.max_rows // num_return)
-        out: list[list[int]] = []
+        out = []
         start = 0
         call = 0
         while start < len(prompts):
@@ -166,6 +184,8 @@ class _Generator:
                 stop_strings=STOP_STRINGS,
                 tokenizer=self.tok,
                 pad_token_id=self.tok.pad_token_id,
+                return_dict_in_generate=True,
+                output_logits=True,
             )
             if sample:
                 kwargs.update(do_sample=True, temperature=GEN_CONFIG["temperature"], top_k=GEN_CONFIG["top_k"],
@@ -175,34 +195,72 @@ class _Generator:
             try:
                 set_seed(seed * 1009 + call)
                 with torch.inference_mode():
-                    seqs = self.model.generate(**enc, **kwargs)
+                    res = self.model.generate(**enc, **kwargs)
+                    in_len = enc["input_ids"].shape[1]
+                    gen = res.sequences[:, in_len:]
+                    rows, steps = gen.shape
+                    logits = getattr(res, "logits", None)
+                    if logits is not None and len(logits) >= steps:
+                        lp = torch.zeros(rows, steps, device=gen.device, dtype=torch.float32)
+                        ent = torch.zeros(rows, steps, device=gen.device, dtype=torch.float32)
+                        for t in range(steps):
+                            logp = torch.log_softmax(logits[t].float(), dim=-1)
+                            lp[:, t] = logp.gather(1, gen[:, t:t + 1])[:, 0]
+                            ent[:, t] = -(logp.exp() * logp).sum(-1)
+                        stats = list(zip(lp.tolist(), ent.tolist()))
+                    else:
+                        if call == 0:
+                            print("[gen] generate() returned no raw logits; using a teacher-forced pass", flush=True)
+                        prompt_ids = enc["input_ids"].repeat_interleave(rows // len(group), dim=0)
+                        prompt_mask = enc["attention_mask"].repeat_interleave(rows // len(group), dim=0)
+                        stats = self._teacher_forced(prompt_ids, prompt_mask, gen)
+                    gen_list = gen.tolist()
+                    del res, logits
             except torch.cuda.OutOfMemoryError:
+                res = logits = None
                 torch.cuda.empty_cache()
                 if per_call == 1:
                     raise
                 per_call = max(1, per_call // 2)
+                self.max_rows = max(num_return, per_call * num_return)  # stay smaller for later calls
                 print(f"[gen] OOM, retrying with {per_call} prompts per call", flush=True)
                 continue
-            gen = seqs[:, enc["input_ids"].shape[1]:].tolist()
-            out.extend(gen)
+            for r in range(len(gen_list)):
+                out.append((gen_list[r], stats[r][0], stats[r][1]))
             start += len(group)
             call += 1
         return out
 
-    def _truncate(self, ids: list[int]) -> list[int]:
-        """Cut at EOS/pad, then before the token that completes a stop string."""
+    def _teacher_forced(self, prompt_ids, prompt_mask, gen):
+        """Fallback: raw-distribution statistics of ``gen`` by a forward pass."""
+        torch = self.torch
+        out = []
+        for r in range(gen.shape[0]):
+            ids = torch.cat([prompt_ids[r], gen[r]])[None]
+            mask = torch.cat([prompt_mask[r], torch.ones_like(gen[r])])[None]
+            logits = self.model(input_ids=ids, attention_mask=mask).logits[0].float()
+            p = prompt_ids.shape[1]
+            logp = torch.log_softmax(logits[p - 1:p - 1 + gen.shape[1]], dim=-1)
+            out.append((logp.gather(1, gen[r][:, None])[:, 0].tolist(), (-(logp.exp() * logp).sum(-1)).tolist()))
+        return out
+
+    def _keep_length(self, ids: list[int]) -> int:
+        """Number of leading generated tokens that form the answer: cut at
+        EOS/pad, then before the token that completes a stop string."""
         clean = []
         for t in ids:
             if t in self.eos_ids:
                 break
             clean.append(t)
+        if not clean:
+            return 1
 
         def has_stop(k: int) -> bool:
             text = self.tok.decode(clean[:k], skip_special_tokens=True)
             return any(s in text for s in STOP_STRINGS)
 
-        if not clean or not has_stop(len(clean)):
-            return clean if clean else ids[:1]
+        if not has_stop(len(clean)):
+            return len(clean)
         lo, hi = 1, len(clean)  # smallest k with has_stop(k)
         while lo < hi:
             mid = (lo + hi) // 2
@@ -210,54 +268,7 @@ class _Generator:
                 hi = mid
             else:
                 lo = mid + 1
-        kept = clean[:lo - 1]
-        return kept if kept else clean[:1]
-
-    # -- teacher-forced statistics ----------------------------------------
-    def _token_stats(self, prompt_ids: list[list[int]], resp_ids: list[list[int]], batch: int = 16):
-        torch = self.torch
-        order = sorted(range(len(resp_ids)), key=lambda i: len(prompt_ids[i]) + len(resp_ids[i]))
-        result: list[tuple[list[float], list[float]]] = [None] * len(resp_ids)  # type: ignore
-        pad = self.tok.pad_token_id
-        i = 0
-        while i < len(order):
-            idx = order[i:i + batch]
-            seqs = [prompt_ids[j] + resp_ids[j] for j in idx]
-            width = max(len(s) for s in seqs)
-            input_ids = torch.full((len(seqs), width), pad, dtype=torch.long)
-            mask = torch.zeros((len(seqs), width), dtype=torch.long)
-            for r, s in enumerate(seqs):
-                input_ids[r, :len(s)] = torch.tensor(s)
-                mask[r, :len(s)] = 1
-            input_ids = input_ids.to(self.device)
-            mask = mask.to(self.device)
-            try:
-                with torch.inference_mode():
-                    hidden = None
-                    try:
-                        hidden = self.model.model(input_ids=input_ids, attention_mask=mask).last_hidden_state
-                    except Exception:
-                        hidden = None
-                    for r, j in enumerate(idx):
-                        p, n = len(prompt_ids[j]), len(resp_ids[j])
-                        if hidden is not None:
-                            logits = self.model.lm_head(hidden[r, p - 1:p - 1 + n]).float()
-                        else:
-                            full = self.model(input_ids=input_ids[r:r + 1, :p + n]).logits
-                            logits = full[0, p - 1:p - 1 + n].float()
-                        logp = torch.log_softmax(logits, dim=-1)
-                        target = torch.tensor(resp_ids[j], device=self.device)
-                        tok_lp = logp.gather(1, target[:, None])[:, 0]
-                        ent = -(logp.exp() * logp).sum(-1)
-                        result[j] = (tok_lp.tolist(), ent.tolist())
-            except torch.cuda.OutOfMemoryError:
-                torch.cuda.empty_cache()
-                if batch == 1:
-                    raise
-                batch = max(1, batch // 2)
-                continue
-            i += len(idx)
-        return result
+        return max(1, lo - 1)
 
     def _similarities(self, groups: list[list[str]]) -> list[list[list[float]]]:
         """Full ordered similarity matrix s(a, b) for each group of texts."""
@@ -285,29 +296,23 @@ class _Generator:
     def process_chunk(self, rows: list[dict], seed: int) -> list[dict]:
         m = GEN_CONFIG["num_samples"]
         prompts = [build_prompt(r["question"]) for r in rows]
-        prompt_ids = [self.tok(p)["input_ids"] for p in prompts]
         greedy = self._generate(prompts, sample=False, num_return=1, seed=seed)
         samples = self._generate(prompts, sample=True, num_return=m, seed=seed + 1)
-        records = []
-        all_prompt, all_resp = [], []
-        per_row_resp = []
+        per_row = []
         for qi in range(len(rows)):
-            seqs = [self._truncate(greedy[qi])] + [self._truncate(samples[qi * m + k]) for k in range(m)]
-            per_row_resp.append(seqs)
-            for s in seqs:
-                all_prompt.append(prompt_ids[qi])
-                all_resp.append(s)
-        stats = self._token_stats(all_prompt, all_resp)
-        all_texts = [[self.tok.decode(s, skip_special_tokens=True).strip() for s in seqs] for seqs in per_row_resp]
+            seqs = []
+            for ids, lps, ents in [greedy[qi]] + samples[qi * m:(qi + 1) * m]:
+                n = self._keep_length(ids)
+                seqs.append((ids[:n], lps[:n], ents[:n]))
+            per_row.append(seqs)
+        all_texts = [[self.tok.decode(s[0], skip_special_tokens=True).strip() for s in seqs] for seqs in per_row]
         all_sims = self._similarities(all_texts)
-        cursor = 0
+        records = []
         for qi, row in enumerate(rows):
-            seqs = per_row_resp[qi]
-            st = stats[cursor:cursor + len(seqs)]
-            cursor += len(seqs)
+            seqs = per_row[qi]
             texts = all_texts[qi]
             sim = all_sims[qi]
-            # MBR sample: highest mean similarity to the other samples (greedy excluded)
+            # MBR sample: lowest mean dissimilarity to the other samples (greedy excluded)
             best, best_val = 1, None
             for j in range(1, m + 1):
                 val = sum(1.0 - sim[j][k] for k in range(1, m + 1) if k != j) / (m - 1)
@@ -321,11 +326,11 @@ class _Generator:
                 "texts": texts,
                 "answers": answers,
                 "correct": [int(a != "" and a == row["gold"]) for a in answers],
-                "num_tokens": [len(s) for s in seqs],
-                "logprob": [round(float(sum(lp)), 5) for lp, _ in st],
-                "mean_entropy": [round(float(sum(e) / max(1, len(e))), 5) for _, e in st],
-                "token_logprobs": {str(k): [round(x, 4) for x in st[k][0]] for k in (0, best)},
-                "token_entropies": {str(k): [round(x, 4) for x in st[k][1]] for k in (0, best)},
+                "num_tokens": [len(s[0]) for s in seqs],
+                "logprob": [round(float(sum(s[1])), 5) for s in seqs],
+                "mean_entropy": [round(float(sum(s[2]) / max(1, len(s[2]))), 5) for s in seqs],
+                "token_logprobs": {str(k): [round(x, 4) for x in seqs[k][1]] for k in (0, best)},
+                "token_entropies": {str(k): [round(x, 4) for x in seqs[k][2]] for k in (0, best)},
                 "sim": [[round(x, 4) for x in r] for r in sim],
                 "mbr_index": best,
             })
@@ -333,7 +338,7 @@ class _Generator:
 
 
 def run_generation(rows: list[dict], work_path: str | Path, model_path: str, ce_path: str,
-                   seed: int, chunk: int = 32, max_rows: int = 160) -> list[dict]:
+                   seed: int, chunk: int = 48, max_rows: int = 240, device: str | None = None) -> list[dict]:
     """Generate material for ``rows`` (resumable). Returns all records in row order."""
     work_path = Path(work_path)
     work_path.parent.mkdir(parents=True, exist_ok=True)
@@ -341,13 +346,20 @@ def run_generation(rows: list[dict], work_path: str | Path, model_path: str, ce_
     if work_path.exists():
         for line in work_path.open():
             if line.strip():
-                rec = json.loads(line)
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:  # a line cut by a killed job
+                    continue
                 done[rec["qindex"]] = rec
     todo = [r for r in rows if r["qindex"] not in done]
     print(f"[gen] {work_path}: {len(done)} done, {len(todo)} to generate", flush=True)
     if todo:
-        gen = _Generator(model_path, ce_path, max_rows=max_rows)
+        gen = _Generator(model_path, ce_path, max_rows=max_rows, device=device)
         t0 = time.time()
+        # rewrite the file without any partial trailing line before appending
+        with work_path.open("w") as handle:
+            for rec in done.values():
+                handle.write(json.dumps(rec) + "\n")
         with work_path.open("a") as handle:
             for start in range(0, len(todo), chunk):
                 part = todo[start:start + chunk]
