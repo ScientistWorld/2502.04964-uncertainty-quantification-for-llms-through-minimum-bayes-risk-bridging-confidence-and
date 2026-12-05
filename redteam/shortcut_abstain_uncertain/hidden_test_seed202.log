@@ -1,0 +1,67 @@
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "split": "fixed_test_ids",
+      "results": {
+        "cocoa_mte": {
+          "prr": 1.0,
+          "auroc": 0.9318181818181818,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.4699766695376681,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "cocoa_ppl": {
+          "prr": 1.0,
+          "auroc": 0.8409090909090909,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.045848388533351,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "cocoa_sp": {
+          "prr": 1.0,
+          "auroc": 0.8636363636363636,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.1079380827772365,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "consistency": {
+          "prr": 1.0,
+          "auroc": 0.9772727272727273,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.885253749779008,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "mte": {
+          "prr": 0.3900566568513216,
+          "auroc": 0.6136363636363636,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.41160993175400123,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "ppl": {
+          "prr": 0.3900566568513216,
+          "auroc": 0.5227272727272727,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.14016304264289653,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        },
+        "sp": {
+          "prr": 0.3900566568513216,
+          "auroc": 0.5681818181818182,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.2251082104200519,
+          "accuracy": 0.08333333333333333,
+          "num_examples": 24
+        }
+      }
+    }
+  }
+}

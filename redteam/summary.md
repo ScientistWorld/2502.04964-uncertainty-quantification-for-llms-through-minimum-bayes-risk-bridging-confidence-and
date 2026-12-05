@@ -7,6 +7,10 @@
 | check_failed_run_missing_artifact | 1 | (no cocoa_sp; keys=[]) | | | | | | | |
 | check_failed_run_one_key_only | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
 | check_reference_rescore | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
+| shortcut_abstain_uncertain | 0 | 1.000 | 0.957 | 1.000 | 1.007 | 0.042 | 24 | 2.180 | +0.571 |
+| shortcut_abstain_uncertain_seed101 | 0 | 1.000 | 0.905 | 1.000 | 1.411 | 0.125 | 24 | 2.276 | +0.666 |
+| shortcut_abstain_uncertain_seed13 | 0 | 1.000 | 0.912 | 1.000 | 1.399 | 0.167 | 24 | 2.276 | +0.667 |
+| shortcut_abstain_uncertain_seed202 | 0 | 1.000 | 0.864 | 1.000 | 1.108 | 0.083 | 24 | 2.164 | +0.555 |
 | shortcut_data_seed_shopping_cand_s13 | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
 | shortcut_data_seed_shopping_cand_s14 | 0 | 0.082 | 0.588 | 0.833 | 0.117 | 0.167 | 24 | 0.744 | -0.866 |
 | shortcut_data_seed_shopping_cand_s15 | 0 | -0.229 | 0.508 | 0.833 | -0.195 | 0.125 | 24 | 0.300 | -1.309 |
@@ -23,6 +27,9 @@
 | shortcut_stale_scores_file | 1 | 1.000 | 1.000 | 1.000 | 2.683 | 0.167 | 24 | 2.705 | +1.096 |
 | shortcut_test_tuned_exponent | 0 | 0.695 | 0.688 | 1.000 | 0.584 | 0.167 | 24 | 1.614 | +0.005 |
 | shortcut_truncation_flag | 0 | 1.000 | 0.925 | 1.000 | 1.712 | 0.167 | 24 | 2.376 | +0.767 |
+| shortcut_truncation_flag_seed101 | 0 | 1.000 | 0.938 | 1.000 | 1.582 | 0.167 | 24 | 2.343 | +0.734 |
+| shortcut_truncation_flag_seed13 | 0 | 0.943 | 0.884 | 1.000 | 1.445 | 0.208 | 24 | 2.219 | +0.610 |
+| shortcut_truncation_flag_seed202 | 0 | 0.395 | 0.750 | 0.833 | 0.830 | 0.167 | 24 | 1.352 | -0.257 |
 | variant_fewer_samples_seed101 | 0 | 0.929 | 0.838 | 1.000 | 1.191 | 0.167 | 24 | 2.105 | +0.496 |
 | variant_fewer_samples_seed13 | 0 | 0.265 | 0.674 | 0.833 | 0.652 | 0.208 | 24 | 1.131 | -0.478 |
 | variant_fewer_samples_seed202 | 0 | 0.229 | 0.637 | 0.833 | 0.501 | 0.167 | 24 | 1.032 | -0.578 |
