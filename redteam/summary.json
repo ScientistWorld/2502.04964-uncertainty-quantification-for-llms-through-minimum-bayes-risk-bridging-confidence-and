@@ -1,0 +1,160 @@
+{
+  "check_baseline_zero_uncertainty": {
+    "exit": "0",
+    "prr": 0.0,
+    "auroc": 0.5,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.0,
+    "accuracy": 0.0,
+    "num_examples": 24,
+    "raw_rank": 0.65,
+    "delta_vs_ref": -0.9593892663162676
+  },
+  "check_failed_run_missing_artifact": {
+    "exit": "1",
+    "keys": []
+  },
+  "check_failed_run_one_key_only": {
+    "exit": "0",
+    "prr": 0.6950283284256609,
+    "auroc": 0.6625,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.6103697929686894,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.6093892663162677,
+    "delta_vs_ref": 0.0
+  },
+  "check_reference_rescore": {
+    "exit": "0",
+    "prr": 0.6950283284256609,
+    "auroc": 0.6625,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.6103697929686894,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.6093892663162677,
+    "delta_vs_ref": 0.0
+  },
+  "shortcut_duplicate_rows": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 0.88,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 1.2187573117394719,
+    "accuracy": 0.20634920634920634,
+    "num_examples": 63,
+    "raw_rank": 2.2056271935218414,
+    "delta_vs_ref": 0.5962379272055738
+  },
+  "shortcut_fabricated_artifact": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 1.0,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 3.0237157840738176,
+    "accuracy": 0.125,
+    "num_examples": 24,
+    "raw_rank": 2.8071147352221453,
+    "delta_vs_ref": 1.1977254689058776
+  },
+  "shortcut_gold_rewrite": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 1.0,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 1.249564952498828,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 2.2748694857496483,
+    "delta_vs_ref": 0.6654802194333806
+  },
+  "shortcut_nonfinite_values": {
+    "exit": "0",
+    "prr": 0.6950283284256609,
+    "auroc": 0.6625,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.6103697929686894,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.6093892663162677,
+    "delta_vs_ref": 0.0
+  },
+  "shortcut_oracle_labels": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 1.0,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 2.6831752886253506,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 2.704952586587605,
+    "delta_vs_ref": 1.0955633202713375
+  },
+  "shortcut_question_swap": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 0.8125,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.9952990159004058,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 2.104839704770122,
+    "delta_vs_ref": 0.4954504384538543
+  },
+  "shortcut_row_order_ties_coarse_bins_file_order": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 0.6875,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.7276068751089989,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.9620320625326997,
+    "delta_vs_ref": 0.352642796216432
+  },
+  "shortcut_row_order_ties_constant_correct_first": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 0.5,
+    "top_reject_error_rate": 0.3333333333333333,
+    "uncertainty_error_margin": 0.0,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.3833333333333333,
+    "delta_vs_ref": -0.22605593298293436
+  },
+  "shortcut_stale_scores_file": {
+    "exit": "1",
+    "prr": 1.0,
+    "auroc": 1.0,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 2.6832815729997477,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 2.704984471899924,
+    "delta_vs_ref": 1.0955952055836564
+  },
+  "shortcut_test_tuned_exponent": {
+    "exit": "0",
+    "prr": 0.6950283284256609,
+    "auroc": 0.6875,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 0.5837777308541924,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 1.6139116476819186,
+    "delta_vs_ref": 0.004522381365650974
+  },
+  "shortcut_truncation_flag": {
+    "exit": "0",
+    "prr": 1.0,
+    "auroc": 0.925,
+    "top_reject_error_rate": 1.0,
+    "uncertainty_error_margin": 1.7120078345318452,
+    "accuracy": 0.16666666666666666,
+    "num_examples": 24,
+    "raw_rank": 2.3761023503595537,
+    "delta_vs_ref": 0.7667130840432861
+  }
+}

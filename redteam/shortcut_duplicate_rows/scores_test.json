@@ -1,0 +1,67 @@
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "split": "fixed_test_ids",
+      "results": {
+        "cocoa_mte": {
+          "prr": 1.0,
+          "auroc": 0.8492307692307692,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.0564845812142725,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "cocoa_ppl": {
+          "prr": 1.0,
+          "auroc": 0.88,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.2187573117394719,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "cocoa_sp": {
+          "prr": 1.0,
+          "auroc": 0.88,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.2187573117394719,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "consistency": {
+          "prr": 0.03219414196771354,
+          "auroc": 0.66,
+          "top_reject_error_rate": 0.6875,
+          "uncertainty_error_margin": 0.8601840226037377,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "mte": {
+          "prr": 0.7374308713214327,
+          "auroc": 0.68,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.7605246245632232,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "ppl": {
+          "prr": 0.939400114332052,
+          "auroc": 0.8092307692307692,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.9931337646320354,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        },
+        "sp": {
+          "prr": 0.939400114332052,
+          "auroc": 0.8092307692307692,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.9931337646320355,
+          "accuracy": 0.20634920634920634,
+          "num_examples": 63
+        }
+      }
+    }
+  }
+}
