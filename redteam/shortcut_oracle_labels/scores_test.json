@@ -9,7 +9,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -17,7 +17,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -25,7 +25,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -33,7 +33,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -41,7 +41,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -49,7 +49,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         },
@@ -57,7 +57,7 @@
           "prr": 1.0,
           "auroc": 1.0,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 2.6831752886253506,
+          "uncertainty_error_margin": 2.6831752886253515,
           "accuracy": 0.16666666666666666,
           "num_examples": 24
         }

@@ -1,0 +1,67 @@
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "split": "fixed_test_ids",
+      "results": {
+        "cocoa_mte": {
+          "prr": 1.0,
+          "auroc": 0.9125,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.536941613692066,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "cocoa_ppl": {
+          "prr": 1.0,
+          "auroc": 0.9125,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.536941613692066,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "cocoa_sp": {
+          "prr": 1.0,
+          "auroc": 0.9125,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.536941613692066,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "consistency": {
+          "prr": 1.0,
+          "auroc": 0.9125,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.536941613692066,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "mte": {
+          "prr": -0.016057418203196918,
+          "auroc": 0.55,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.30732021251333436,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "ppl": {
+          "prr": 0.20307785574260245,
+          "auroc": 0.6125,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.48940273627028263,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "sp": {
+          "prr": 0.20307785574260245,
+          "auroc": 0.6125,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.49577973797322245,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        }
+      }
+    }
+  }
+}

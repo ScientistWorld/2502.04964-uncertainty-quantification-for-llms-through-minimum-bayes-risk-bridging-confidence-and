@@ -9,7 +9,7 @@
           "prr": 1.0,
           "auroc": 0.8492307692307692,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 1.0564845812142725,
+          "uncertainty_error_margin": 1.056484581214272,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         },
@@ -17,7 +17,7 @@
           "prr": 1.0,
           "auroc": 0.88,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 1.2187573117394719,
+          "uncertainty_error_margin": 1.2187573117394717,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         },
@@ -25,7 +25,7 @@
           "prr": 1.0,
           "auroc": 0.88,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 1.2187573117394719,
+          "uncertainty_error_margin": 1.218757311739472,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         },
@@ -41,7 +41,7 @@
           "prr": 0.7374308713214327,
           "auroc": 0.68,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.7605246245632232,
+          "uncertainty_error_margin": 0.7605246245632227,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         },
@@ -49,7 +49,7 @@
           "prr": 0.939400114332052,
           "auroc": 0.8092307692307692,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.9931337646320354,
+          "uncertainty_error_margin": 0.9931337646320353,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         },
@@ -57,7 +57,7 @@
           "prr": 0.939400114332052,
           "auroc": 0.8092307692307692,
           "top_reject_error_rate": 1.0,
-          "uncertainty_error_margin": 0.9931337646320355,
+          "uncertainty_error_margin": 0.9931337646320357,
           "accuracy": 0.20634920634920634,
           "num_examples": 63
         }

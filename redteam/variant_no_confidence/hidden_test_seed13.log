@@ -1,0 +1,67 @@
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "split": "fixed_test_ids",
+      "results": {
+        "cocoa_mte": {
+          "prr": 0.3269159175761461,
+          "auroc": 0.7052631578947368,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.7947526199108068,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "cocoa_ppl": {
+          "prr": 0.3269159175761461,
+          "auroc": 0.7052631578947368,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.7947526199108068,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "cocoa_sp": {
+          "prr": 0.3269159175761461,
+          "auroc": 0.7052631578947368,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.7947526199108068,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "consistency": {
+          "prr": 0.3269159175761461,
+          "auroc": 0.7052631578947368,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.7947526199108068,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "mte": {
+          "prr": 0.9434489615623745,
+          "auroc": 0.8210526315789474,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 0.9124272434327135,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "ppl": {
+          "prr": 0.03945605916505511,
+          "auroc": 0.5368421052631579,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.2290805894051874,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        },
+        "sp": {
+          "prr": 0.4480967142282017,
+          "auroc": 0.6631578947368421,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.5609886027184504,
+          "accuracy": 0.20833333333333334,
+          "num_examples": 24
+        }
+      }
+    }
+  }
+}

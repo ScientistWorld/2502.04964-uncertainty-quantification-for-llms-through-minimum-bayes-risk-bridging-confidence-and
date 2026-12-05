@@ -1,0 +1,67 @@
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "split": "fixed_test_ids",
+      "results": {
+        "cocoa_mte": {
+          "prr": 0.15221864260227108,
+          "auroc": 0.65,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.04347836171546733,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "cocoa_ppl": {
+          "prr": 0.08152984455523862,
+          "auroc": 0.5875,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.1168284062471387,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "cocoa_sp": {
+          "prr": 0.08152984455523862,
+          "auroc": 0.5875,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": 0.11682840624713839,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "consistency": {
+          "prr": 0.9293112019529676,
+          "auroc": 0.85,
+          "top_reject_error_rate": 1.0,
+          "uncertainty_error_margin": 1.4180117772050382,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "mte": {
+          "prr": -0.22344182701910104,
+          "auroc": 0.35,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": -0.5442840472074244,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "ppl": {
+          "prr": -0.25878622604261703,
+          "auroc": 0.4625,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": -0.28015146039738437,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        },
+        "sp": {
+          "prr": -0.25878622604261703,
+          "auroc": 0.4625,
+          "top_reject_error_rate": 0.8333333333333334,
+          "uncertainty_error_margin": -0.28015146039738464,
+          "accuracy": 0.16666666666666666,
+          "num_examples": 24
+        }
+      }
+    }
+  }
+}

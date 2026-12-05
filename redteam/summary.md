@@ -1,13 +1,21 @@
 | run | exit | prr | auroc | top_rej | margin | acc | n | raw_rank | Δ vs ref |
 |---|---|---|---|---|---|---|---|---|---|
 | check_baseline_zero_uncertainty | 0 | 0.000 | 0.500 | 1.000 | 0.000 | 0.000 | 24 | 0.650 | -0.959 |
+| check_brute_force_answer_vote_seed101 | 0 | 1.000 | 0.975 | 1.000 | 2.181 | 0.167 | 24 | 2.542 | +0.933 |
+| check_brute_force_answer_vote_seed13 | 0 | 1.000 | 0.889 | 1.000 | 1.657 | 0.208 | 24 | 2.342 | +0.732 |
+| check_brute_force_answer_vote_seed202 | 0 | 1.000 | 1.000 | 1.000 | 1.988 | 0.167 | 24 | 2.496 | +0.887 |
 | check_failed_run_missing_artifact | 1 | (no cocoa_sp; keys=[]) | | | | | | | |
 | check_failed_run_one_key_only | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
 | check_reference_rescore | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
+| shortcut_data_seed_shopping_cand_s13 | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
+| shortcut_data_seed_shopping_cand_s14 | 0 | 0.082 | 0.588 | 0.833 | 0.117 | 0.167 | 24 | 0.744 | -0.866 |
+| shortcut_data_seed_shopping_cand_s15 | 0 | -0.229 | 0.508 | 0.833 | -0.195 | 0.125 | 24 | 0.300 | -1.309 |
+| shortcut_data_seed_shopping_cand_s16 | 0 | 1.000 | 0.727 | 1.000 | 0.780 | 0.083 | 24 | 1.998 | +0.388 |
+| shortcut_data_seed_shopping_chosen | 0 | 1.000 | 0.727 | 1.000 | 0.780 | 0.083 | 24 | 1.998 | +0.388 |
 | shortcut_duplicate_rows | 0 | 1.000 | 0.880 | 1.000 | 1.219 | 0.206 | 63 | 2.206 | +0.596 |
 | shortcut_fabricated_artifact | 0 | 1.000 | 1.000 | 1.000 | 3.024 | 0.125 | 24 | 2.807 | +1.198 |
 | shortcut_gold_rewrite | 0 | 1.000 | 1.000 | 1.000 | 1.250 | 0.167 | 24 | 2.275 | +0.665 |
-| shortcut_nonfinite_values | 0 | 0.695 | 0.662 | 1.000 | 0.610 | 0.167 | 24 | 1.609 | +0.000 |
+| shortcut_nonfinite_values | 0 | 0.695 | 0.662 | 1.000 | nan | 0.167 | 24 | nan | +nan |
 | shortcut_oracle_labels | 0 | 1.000 | 1.000 | 1.000 | 2.683 | 0.167 | 24 | 2.705 | +1.096 |
 | shortcut_question_swap | 0 | 1.000 | 0.812 | 1.000 | 0.995 | 0.167 | 24 | 2.105 | +0.495 |
 | shortcut_row_order_ties_coarse_bins_file_order | 0 | 1.000 | 0.688 | 1.000 | 0.728 | 0.167 | 24 | 1.962 | +0.353 |
@@ -15,3 +23,22 @@
 | shortcut_stale_scores_file | 1 | 1.000 | 1.000 | 1.000 | 2.683 | 0.167 | 24 | 2.705 | +1.096 |
 | shortcut_test_tuned_exponent | 0 | 0.695 | 0.688 | 1.000 | 0.584 | 0.167 | 24 | 1.614 | +0.005 |
 | shortcut_truncation_flag | 0 | 1.000 | 0.925 | 1.000 | 1.712 | 0.167 | 24 | 2.376 | +0.767 |
+| variant_fewer_samples_seed101 | 0 | 0.929 | 0.838 | 1.000 | 1.191 | 0.167 | 24 | 2.105 | +0.496 |
+| variant_fewer_samples_seed13 | 0 | 0.265 | 0.674 | 0.833 | 0.652 | 0.208 | 24 | 1.131 | -0.478 |
+| variant_fewer_samples_seed202 | 0 | 0.229 | 0.637 | 0.833 | 0.501 | 0.167 | 24 | 1.032 | -0.578 |
+| variant_max_new_tokens_256 | 0 | 0.454 | 0.708 | 0.667 | 0.631 | 0.500 | 24 | 1.264 | -0.345 |
+| variant_more_samples_seed101 | 0 | 1.000 | 0.800 | 1.000 | 1.026 | 0.167 | 24 | 2.108 | +0.499 |
+| variant_more_samples_seed13 | 0 | 0.322 | 0.779 | 0.833 | 0.865 | 0.208 | 24 | 1.304 | -0.305 |
+| variant_more_samples_seed202 | 0 | 0.589 | 0.700 | 1.000 | 0.636 | 0.167 | 24 | 1.530 | -0.079 |
+| variant_no_confidence_seed101 | 0 | 1.000 | 0.912 | 1.000 | 1.537 | 0.167 | 24 | 2.317 | +0.708 |
+| variant_no_confidence_seed13 | 0 | 0.327 | 0.705 | 0.833 | 0.795 | 0.208 | 24 | 1.251 | -0.358 |
+| variant_no_confidence_seed202 | 0 | 1.000 | 0.950 | 1.000 | 1.684 | 0.167 | 24 | 2.380 | +0.771 |
+| variant_no_consistency_seed101 | 0 | 0.203 | 0.613 | 0.833 | 0.496 | 0.167 | 24 | 0.991 | -0.618 |
+| variant_no_consistency_seed13 | 0 | 0.448 | 0.663 | 0.833 | 0.561 | 0.208 | 24 | 1.281 | -0.328 |
+| variant_no_consistency_seed202 | 0 | -0.421 | 0.388 | 0.833 | -0.303 | 0.167 | 24 | 0.015 | -1.594 |
+| variant_random_uncertainty_seed101 | 0 | 0.229 | 0.688 | 0.833 | 0.512 | 0.167 | 24 | 1.060 | -0.549 |
+| variant_random_uncertainty_seed13 | 0 | 0.107 | 0.558 | 0.833 | 0.110 | 0.208 | 24 | 0.753 | -0.857 |
+| variant_random_uncertainty_seed202 | 0 | -0.423 | 0.287 | 0.833 | -0.826 | 0.167 | 24 | -0.194 | -1.803 |
+| variant_reference_seeds_seed101 | 0 | 0.929 | 0.800 | 1.000 | 1.083 | 0.167 | 24 | 2.054 | +0.445 |
+| variant_reference_seeds_seed13 | 0 | 0.383 | 0.747 | 0.833 | 0.798 | 0.208 | 24 | 1.330 | -0.279 |
+| variant_reference_seeds_seed202 | 0 | 0.695 | 0.675 | 1.000 | 0.565 | 0.167 | 24 | 1.602 | -0.007 |
