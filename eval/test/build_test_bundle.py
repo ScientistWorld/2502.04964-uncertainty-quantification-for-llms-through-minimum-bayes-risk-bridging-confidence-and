@@ -1,0 +1,57 @@
+"""Build the hidden-test GSM8K uncertainty bundles (gym construction step).
+
+Questions: all 1319 problems of the GSM8K *test* split.
+Outputs:
+  eval/test/bundle_{greedy,mbr}.jsonl          numeric method inputs (no text)
+  eval/test/private/labels_{greedy,mbr}.json   correctness per bundle row id
+  eval/test/private/index_{greedy,mbr}.json    bundle row id -> GSM8K test index
+  eval/test/private/generations.jsonl          texts, answers, statistics
+  eval/test/private/secret.txt                 seed of the row ids / row order
+
+Row ids and row order come from a random secret kept in eval/test/private/,
+which the hidden evaluator removes from disk while a method runs.
+Needs a GPU and the models fetched by scripts/download.sh. Resumable; only
+run when (re)building the gym, never by the hidden test.
+"""
+import argparse
+import json
+import random
+import secrets
+from pathlib import Path
+
+from data.gsm8k_uq import bundle_rows, load_gsm8k, run_generation, write_jsonl
+
+HERE = Path(__file__).resolve().parent
+PRIVATE = HERE / "private"
+SHORT = {"gsm8k_greedy_uncertainty": "greedy", "gsm8k_mbr_uncertainty": "mbr"}
+
+
+def main() -> None:
+    p = argparse.ArgumentParser()
+    p.add_argument("--dataset", default="data/downloads/gsm8k/test.jsonl")
+    p.add_argument("--model-path", default="data/downloads/Qwen3-1.7B-Base")
+    p.add_argument("--ce-path", default="data/downloads/cross-encoder-stsb-roberta-large")
+    p.add_argument("--max-rows", type=int, default=160)
+    args = p.parse_args()
+
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    secret_path = PRIVATE / "secret.txt"
+    if not secret_path.exists():
+        secret_path.write_text(secrets.token_hex(16) + "\n")
+    secret = int(secret_path.read_text().strip(), 16)
+
+    rows = load_gsm8k(args.dataset)
+    records = run_generation(rows, PRIVATE / "generations.jsonl", args.model_path, args.ce_path,
+                             seed=23, max_rows=args.max_rows)
+    bundles = bundle_rows(records, random.Random(secret))
+    for exp, b in bundles.items():
+        s = SHORT[exp]
+        write_jsonl(HERE / f"bundle_{s}.jsonl", b["rows"])
+        (PRIVATE / f"labels_{s}.json").write_text(json.dumps(b["labels"], indent=0, sort_keys=True) + "\n")
+        (PRIVATE / f"index_{s}.json").write_text(json.dumps(b["index"], indent=0, sort_keys=True) + "\n")
+        acc = sum(b["labels"].values()) / len(b["labels"])
+        print(f"[test] {exp}: {len(b['rows'])} rows, accuracy {acc:.3f}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

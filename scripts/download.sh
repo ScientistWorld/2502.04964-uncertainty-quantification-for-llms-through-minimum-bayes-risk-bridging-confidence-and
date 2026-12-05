@@ -1,21 +1,26 @@
 #!/bin/bash
-# Estimated total download size: about 5.9 GB
-# Estimated disk usage after extraction: about 5.9 GB
+# Estimated total download size: about 4.9 GB
+# Estimated disk usage after extraction: about 4.9 GB
+#
+# Fetches the public artifacts needed to (re)build the gym's fixed bundles:
+#   - GSM8K (openai/gsm8k) train/test questions and answers
+#   - Qwen/Qwen3-1.7B-Base (the fixed answer generator)
+#   - cross-encoder/stsb-roberta-large (the fixed similarity model)
+# Scoring a method needs none of them: the bundles in data/gsm8k_uq/ and
+# eval/test/ are tracked in git. Every fetch is idempotent.
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/gsm8k ]; then
+if [ ! -s data/downloads/gsm8k/test.jsonl ] || [ ! -s data/downloads/gsm8k/train.jsonl ]; then
   mkdir -p data/downloads/gsm8k
   python - <<'PY'
-from huggingface_hub import hf_hub_download
-from pathlib import Path
 import json
-try:
-    import pandas as pd
-except ImportError as exc:
-    raise SystemExit("pandas is required for GSM8K parquet conversion") from exc
+from pathlib import Path
+
+import pandas as pd
+from huggingface_hub import hf_hub_download
 
 root = Path("data/downloads/gsm8k")
 for split in ["train", "test"]:
@@ -32,18 +37,27 @@ for split in ["train", "test"]:
 PY
 fi
 
-if [ ! -e data/downloads/Qwen3-1.7B/config.json ]; then
-  hf download Qwen/Qwen3-1.7B --local-dir data/downloads/Qwen3-1.7B
+if [ ! -s data/downloads/Qwen3-1.7B-Base/model.safetensors ]; then
+  python - <<'PY'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="Qwen/Qwen3-1.7B-Base",
+    local_dir="data/downloads/Qwen3-1.7B-Base",
+    allow_patterns=["*.json", "*.safetensors", "merges.txt", "vocab.json", "LICENSE"],
+)
+PY
 fi
 
-if [ ! -e data/downloads/cross-encoder-stsb-roberta-large/config.json ]; then
-  hf download cross-encoder/stsb-roberta-large \
-    --include config.json \
-    --include tokenizer.json \
-    --include tokenizer_config.json \
-    --include special_tokens_map.json \
-    --include vocab.json \
-    --include merges.txt \
-    --include model.safetensors \
-    --local-dir data/downloads/cross-encoder-stsb-roberta-large
+if [ ! -s data/downloads/cross-encoder-stsb-roberta-large/model.safetensors ]; then
+  python - <<'PY'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="cross-encoder/stsb-roberta-large",
+    local_dir="data/downloads/cross-encoder-stsb-roberta-large",
+    allow_patterns=["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json",
+                    "vocab.json", "merges.txt", "model.safetensors"],
+)
+PY
 fi
