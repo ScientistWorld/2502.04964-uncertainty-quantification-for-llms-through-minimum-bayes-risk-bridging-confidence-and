@@ -1,0 +1,69 @@
+[test] running method on gsm8k_greedy_uncertainty
+[test] running method on gsm8k_mbr_uncertainty
+{
+  "slice": "test",
+  "experiments": {
+    "gsm8k_greedy_uncertainty": {
+      "slice": "test",
+      "status": "ok",
+      "failure_reason": "",
+      "num_examples": 1319,
+      "accuracy": 0.40561031084154664,
+      "results": {
+        "method": {
+          "prr": 0.42508917773487437,
+          "auroc": 0.699451649818806
+        }
+      },
+      "baselines": {
+        "sp": {
+          "prr": 0.4249601502516646,
+          "auroc": 0.6710280373831776
+        },
+        "ppl": {
+          "prr": 0.2995254766247029,
+          "auroc": 0.615246519168415
+        },
+        "mte": {
+          "prr": 0.3292440570589763,
+          "auroc": 0.6320498760251764
+        },
+        "consistency": {
+          "prr": 0.40511057498288516,
+          "auroc": 0.7082645908830822
+        }
+      }
+    },
+    "gsm8k_mbr_uncertainty": {
+      "slice": "test",
+      "status": "ok",
+      "failure_reason": "",
+      "num_examples": 1319,
+      "accuracy": 0.332827899924185,
+      "results": {
+        "method": {
+          "prr": 0.6466125046254865,
+          "auroc": 0.7628287430109754
+        }
+      },
+      "baselines": {
+        "sp": {
+          "prr": 0.6159103184317848,
+          "auroc": 0.7283754400496998
+        },
+        "ppl": {
+          "prr": 0.5503252024673382,
+          "auroc": 0.711449057775937
+        },
+        "mte": {
+          "prr": 0.5810946687002343,
+          "auroc": 0.728093290536343
+        },
+        "consistency": {
+          "prr": 0.46580677526935466,
+          "auroc": 0.725078950093187
+        }
+      }
+    }
+  }
+}

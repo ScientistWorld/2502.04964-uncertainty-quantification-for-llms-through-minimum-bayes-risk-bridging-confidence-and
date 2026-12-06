@@ -1,0 +1,2 @@
+[fit] gsm8k_greedy_uncertainty: train PRR cocoa_sp=0.357, cocoa_ppl=0.434, cocoa_mte=0.460 -> mte
+[fit] gsm8k_mbr_uncertainty: train PRR cocoa_sp=0.703, cocoa_ppl=0.640, cocoa_mte=0.676 -> sp
