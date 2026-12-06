@@ -1,0 +1,71 @@
+[train] running method on gsm8k_greedy_uncertainty
+[learned_logreg] gsm8k_greedy_uncertainty: weights [-0.041, -0.682, 1.152, 0.756, 0.446, -0.166, 0.08, 0.147, 0.007]
+[train] running method on gsm8k_mbr_uncertainty
+[learned_logreg] gsm8k_mbr_uncertainty: weights [0.184, -0.159, 0.638, 1.127, 0.434, -0.541, -0.098, 0.144, 0.031]
+{
+  "slice": "train",
+  "experiments": {
+    "gsm8k_greedy_uncertainty": {
+      "slice": "train",
+      "status": "ok",
+      "failure_reason": "",
+      "num_examples": 1000,
+      "accuracy": 0.398,
+      "results": {
+        "method": {
+          "prr": 0.5210732749020188,
+          "auroc": 0.7502754636972236
+        }
+      },
+      "baselines": {
+        "sp": {
+          "prr": 0.3645501437741551,
+          "auroc": 0.6534332793535785
+        },
+        "ppl": {
+          "prr": 0.3403416013815566,
+          "auroc": 0.6399856424982053
+        },
+        "mte": {
+          "prr": 0.37711389276300566,
+          "auroc": 0.6529407836524816
+        },
+        "consistency": {
+          "prr": 0.3868704426051918,
+          "auroc": 0.6905540994006578
+        }
+      }
+    },
+    "gsm8k_mbr_uncertainty": {
+      "slice": "train",
+      "status": "ok",
+      "failure_reason": "",
+      "num_examples": 1000,
+      "accuracy": 0.329,
+      "results": {
+        "method": {
+          "prr": 0.7164689731797111,
+          "auroc": 0.8086465330971784
+        }
+      },
+      "baselines": {
+        "sp": {
+          "prr": 0.6370221576827849,
+          "auroc": 0.7483228316852314
+        },
+        "ppl": {
+          "prr": 0.5119882834682891,
+          "auroc": 0.7035364356606073
+        },
+        "mte": {
+          "prr": 0.5329621851721437,
+          "auroc": 0.7212661771434007
+        },
+        "consistency": {
+          "prr": 0.48646505090930287,
+          "auroc": 0.7152256533142477
+        }
+      }
+    }
+  }
+}

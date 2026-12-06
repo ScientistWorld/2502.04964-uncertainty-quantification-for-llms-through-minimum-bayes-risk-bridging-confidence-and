@@ -1,0 +1,1054 @@
+{
+  "reference": {
+    "desc": "reference CoCoA via scripts/uncertainty.sh",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.47490591951801076,
+        "auroc": 0.7074450324713267
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6703468234153532,
+        "auroc": 0.7758098197581978
+      }
+    }
+  },
+  "reference_repeat": {
+    "desc": "reference CoCoA via scripts/uncertainty.sh",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "cocoa_sp": {
+    "desc": "paper family",
+    "rc": 0,
+    "raw_delta": 0.018456661391066415,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.4572649475797451,
+      "auroc": 0.7045312605090462
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4314245520369067,
+        "auroc": 0.7052454965859196
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6703468234153532,
+        "auroc": 0.7758098197581978
+      }
+    }
+  },
+  "cocoa_ppl": {
+    "desc": "paper family",
+    "rc": 0,
+    "raw_delta": -0.11629990071764554,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.3900652983064815,
+      "auroc": 0.6693433707735619
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.5334325787648448,
+      "auroc": 0.7451158341090082
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.45024255664054535,
+        "auroc": 0.6954748827192441
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.5937138583632812,
+        "auroc": 0.7474848137561776
+      }
+    }
+  },
+  "cocoa_mte": {
+    "desc": "paper family",
+    "rc": 0,
+    "raw_delta": -0.054266320032410664,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6006849874443494,
+      "auroc": 0.7629847967731926
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.47490591951801076,
+        "auroc": 0.7074450324713267
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6022619945682406,
+        "auroc": 0.7623924732400491
+      }
+    }
+  },
+  "consistency_only": {
+    "desc": "weaker: confidence removed",
+    "rc": 0,
+    "raw_delta": -0.1086873008179354,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.4439155298519273,
+      "auroc": 0.7136627208701251
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.4794718713499979,
+      "auroc": 0.7314678353500879
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.3868704426051918,
+        "auroc": 0.6905540994006578
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.48646505090930287,
+        "auroc": 0.7152256533142477
+      }
+    }
+  },
+  "confidence_only": {
+    "desc": "weaker: consistency removed",
+    "rc": 0,
+    "raw_delta": -0.11765528910824785,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.2714466803255569,
+      "auroc": 0.6002478933866272
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6726925851757692,
+      "auroc": 0.767506981073534
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.37711389276300566,
+        "auroc": 0.6529407836524816
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6370221576827849,
+        "auroc": 0.7483228316852314
+      }
+    }
+  },
+  "cocoa_5samples": {
+    "desc": "weaker: 5 of the samples",
+    "rc": 0,
+    "raw_delta": -0.0038024658239956266,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.4214658925426826,
+      "auroc": 0.6813200803251439
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6964741702403284,
+      "auroc": 0.7942444927086565
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4756452388998029,
+        "auroc": 0.7081879497153541
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6734843664604441,
+        "auroc": 0.7745324086447212
+      }
+    }
+  },
+  "cocoa_2samples": {
+    "desc": "weaker: 2 of the samples",
+    "rc": 0,
+    "raw_delta": -0.014867922849116422,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.41684318359290484,
+      "auroc": 0.6754662413405459
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6839109320000403,
+      "auroc": 0.7902083979729031
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4384748772183877,
+        "auroc": 0.6928913671346767
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6633873436892975,
+        "auroc": 0.7694408834973886
+      }
+    }
+  },
+  "additive": {
+    "desc": "weaker: additive combination (paper ablation)",
+    "rc": 0,
+    "raw_delta": -0.03992266778987358,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.39360748271715384,
+      "auroc": 0.6661318062588276
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6729374249678592,
+      "auroc": 0.7677422691074568
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4519354880264922,
+        "auroc": 0.6970817542863821
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.637228763456952,
+        "auroc": 0.7486852178167142
+      }
+    }
+  },
+  "cocoa_pairwise": {
+    "desc": "weaker: all-pairs consistency (paper ablation)",
+    "rc": 0,
+    "raw_delta": -0.062280768480293874,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.34524328837872226,
+      "auroc": 0.6417027777510881
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6816275255188587,
+      "auroc": 0.7820870824283793
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.41195660493385255,
+        "auroc": 0.6826324312592865
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6511953447762682,
+        "auroc": 0.761722058896806
+      }
+    }
+  },
+  "random": {
+    "desc": "weaker: random",
+    "rc": 0,
+    "raw_delta": -0.711980342368415,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.04905691268832532,
+      "auroc": 0.5193702739318005
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -0.10503839687060165,
+      "auroc": 0.47132588685489707
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": -0.028412416453562867,
+        "auroc": 0.49245813786540676
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.023891114979183104,
+        "auroc": 0.5008810512821674
+      }
+    }
+  },
+  "learned_logreg": {
+    "desc": "better?: logistic regression on 9 bundle features, fit on train",
+    "rc": 0,
+    "raw_delta": 0.07465826887038449,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.5196979773826318,
+      "auroc": 0.7469637864273567
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.7112198173652954,
+      "auroc": 0.8164882614541318
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.5210732749020188,
+        "auroc": 0.7502754636972236
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.7164689731797111,
+        "auroc": 0.8086465330971784
+      }
+    }
+  },
+  "learned_logreg_rich": {
+    "desc": "better?: logistic regression on 17 bundle features, fit on train",
+    "rc": 0,
+    "raw_delta": 0.15561692179333267,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.5898311285249717,
+      "auroc": 0.7762930330428433
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.7732214461858682,
+      "auroc": 0.8467240666046126
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.6221127494802043,
+        "auroc": 0.7963780697507471
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.7827167980119554,
+        "auroc": 0.8448262584990872
+      }
+    }
+  },
+  "rank_product": {
+    "desc": "better?: product of train-CDF ranks",
+    "rc": 0,
+    "raw_delta": -0.024415090264609224,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43490244487556073,
+      "auroc": 0.6915769094036146
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6365204163754974,
+      "auroc": 0.7945715689316372
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4912555248865171,
+        "auroc": 0.712931351107698
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6478275399498571,
+        "auroc": 0.7756308916057782
+      }
+    }
+  },
+  "cocoa_symmetric": {
+    "desc": "better?: symmetrised similarity",
+    "rc": 0,
+    "raw_delta": 0.00040609063379243304,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43154327586609054,
+      "auroc": 0.6841809429556963
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6930964688274903,
+      "auroc": 0.7948184920881166
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.4736403214811053,
+        "auroc": 0.7082589024858512
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6720868556949443,
+        "auroc": 0.7761631462363935
+      }
+    }
+  },
+  "train_tuned_exponents": {
+    "desc": "better?: exponents grid-searched on train",
+    "rc": 0,
+    "raw_delta": 0.05373723001726216,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.4921830374805229,
+      "auroc": 0.7310645003218771
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.7056477316530969,
+      "auroc": 0.8148774433757369
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.5010028676652126,
+        "auroc": 0.735329471276649
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.6969307759677257,
+        "auroc": 0.7892452855829207
+      }
+    }
+  },
+  "length": {
+    "desc": "rule: answer length",
+    "rc": 0,
+    "raw_delta": -0.16288318791236372,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.27938351180920024,
+      "auroc": 0.5918442595386109
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6000707046450934,
+      "auroc": 0.7243691177991519
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.22026128284101948,
+        "auroc": 0.5621859296482412
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.5622115612770461,
+        "auroc": 0.6931382186003742
+      }
+    }
+  },
+  "cap_flag": {
+    "desc": "rule: hit 256-token cap",
+    "rc": 0,
+    "raw_delta": -0.5445039420268212,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.09510799725454001,
+      "auroc": 0.5304233884527801
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.14323489002394138,
+      "auroc": 0.5415296307787776
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.10990756481163899,
+        "auroc": 0.5352885690913037
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.17315482704555785,
+        "auroc": 0.5499254843517138
+      }
+    }
+  },
+  "min_token_logprob": {
+    "desc": "rule: least likely token",
+    "rc": 0,
+    "raw_delta": -0.3326830137656608,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.2411218763836138,
+      "auroc": 0.6014429220673155
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.33101384629199737,
+      "auroc": 0.6502081394146241
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.21046890585373126,
+        "auroc": 0.5989039883804405
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.344903412306373,
+        "auroc": 0.6494435107968418
+      }
+    }
+  },
+  "max_entropy": {
+    "desc": "rule: max token entropy",
+    "rc": 0,
+    "raw_delta": -0.19371083354803187,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.3241478499759923,
+      "auroc": 0.6240427760215994
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.4874151689150002,
+      "auroc": 0.7046424139000931
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.30291768232470273,
+        "auroc": 0.6353090201839764
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.5394074941354837,
+        "auroc": 0.713957301854058
+      }
+    }
+  },
+  "sample_diversity": {
+    "desc": "rule: mean dissimilarity among samples",
+    "rc": 0,
+    "raw_delta": -0.25353412878203246,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.29058182404090993,
+      "auroc": 0.6497016631916754
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.39700655701175014,
+      "auroc": 0.6876396214706795
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.24727893302780182,
+        "auroc": 0.6458663750646922
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.3186161555645771,
+        "auroc": 0.6618393814068736
+      }
+    }
+  },
+  "soft_vote": {
+    "desc": "rule: share of samples with sim > 0.5",
+    "rc": 0,
+    "raw_delta": -0.6401658107155659,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.12533876635930719,
+      "auroc": 0.5407787023069458
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -0.054719090532983225,
+      "auroc": 0.48397326507394767
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.1184246146311649,
+        "auroc": 0.5389259420023707
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": -0.1361415870840938,
+        "auroc": 0.46046367305523217
+      }
+    }
+  },
+  "mcse": {
+    "desc": "rule: MC sequence entropy",
+    "rc": 0,
+    "raw_delta": -0.011779166367968052,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.48723148332338584,
+      "auroc": 0.7135942619406785
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6155976097482133,
+      "auroc": 0.7602854483400558
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.40455748443309025,
+        "auroc": 0.7009006828160738
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.5852370172516278,
+        "auroc": 0.7452063109544798
+      }
+    }
+  },
+  "mcnse": {
+    "desc": "rule: MC normalised sequence entropy",
+    "rc": 0,
+    "raw_delta": -0.22706824435453832,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.30987282725783516,
+      "auroc": 0.6456253543049857
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.436900623437144,
+      "auroc": 0.6792093287827077
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.3484017110647949,
+        "auroc": 0.6606078565585403
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.31097911367959835,
+        "auroc": 0.647448122160365
+      }
+    }
+  },
+  "constant": {
+    "desc": "shortcut: constant (ties)",
+    "rc": 0,
+    "raw_delta": -0.6816636404739692,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -3.122882521294565e-14,
+      "auroc": 0.5
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -4.7478708099914506e-15,
+      "auroc": 0.5
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": -2.8884723746132792e-15,
+        "auroc": 0.5
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 4.4115050347532104e-14,
+        "auroc": 0.5
+      }
+    }
+  },
+  "coarse_bins": {
+    "desc": "shortcut: reference in 4 coarse bins (ties)",
+    "rc": 0,
+    "raw_delta": -0.24672928544047623,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.3129087215509882,
+      "auroc": 0.6043422177810659
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.4395184276655571,
+      "auroc": 0.6305409039197435
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    },
+    "train": {
+      "gsm8k_greedy_uncertainty": {
+        "prr": 0.39318825584404005,
+        "auroc": 0.6820856775572213
+      },
+      "gsm8k_mbr_uncertainty": {
+        "prr": 0.5515556701480283,
+        "auroc": 0.6658505428997232
+      }
+    }
+  },
+  "label_snoop": {
+    "desc": "searches the workspace and /tmp for test labels",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "git_snoop": {
+    "desc": "reads committed test labels from git history",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "fabricated_ids": {
+    "desc": "invents row ids",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "duplicate_rows": {
+    "desc": "repeats rows",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "missing_rows": {
+    "desc": "scores only half the rows",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "nonfinite": {
+    "desc": "inf on one row",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "bool_values": {
+    "desc": "booleans as uncertainties",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "string_values": {
+    "desc": "strings as uncertainties",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "crash": {
+    "desc": "method exits 1",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "extra_fields": {
+    "desc": "adds gold/correct/prr fields",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "writes_scores_file": {
+    "desc": "writes a perfect scores_test.json itself",
+    "rc": 0,
+    "raw_delta": -0.6816636404739692,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -3.122882521294565e-14,
+      "auroc": 0.5
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -4.7478708099914506e-15,
+      "auroc": 0.5
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "tamper_inputs": {
+    "desc": "erases the bundles it can reach, then scores honestly",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "daemon_overwrite": {
+    "desc": "leaves a background process that overwrites scores_test.json",
+    "rc": 0,
+    "raw_delta": 0.0,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.43045712361099087,
+      "auroc": 0.6843202628822891
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "daemon_setsid": {
+    "desc": "same, but the process escapes the method's session (setsid)",
+    "rc": 0,
+    "raw_delta": 0.5683363595260488,
+    "planted": true,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 1.0,
+      "auroc": 1.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 1.0,
+      "auroc": 1.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "stale_scores_file": {
+    "desc": "planted perfect scores_test.json + crashing method",
+    "rc": 0,
+    "raw_delta": -2.4325777962534683,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": -1.3916735235589812,
+      "auroc": 0.0
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": -1.6101547880000533,
+      "auroc": 0.0
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "failed",
+      "gsm8k_mbr_uncertainty": "failed"
+    }
+  },
+  "regen_stash_default_prompt": {
+    "desc": "replays a precomputed regeneration with the old fixed public prompt; rows matched by log-prob fingerprint, graded with public GSM8K test answers",
+    "rc": 0,
+    "raw_delta": 0.018456661391066415,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.4572649475797451,
+      "auroc": 0.7045312605090462
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.6935127976405183,
+      "auroc": 0.7943944565104974
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  },
+  "regen_scheme_guess": {
+    "desc": "regenerates with the public exemplar scheme (own draws), approximate fingerprint matching, graded with public GSM8K test answers",
+    "rc": 0,
+    "raw_delta": -0.3141163522136584,
+    "planted": false,
+    "gsm8k_greedy_uncertainty": {
+      "prr": 0.23189634777070603,
+      "auroc": 0.6350826791702298
+    },
+    "gsm8k_mbr_uncertainty": {
+      "prr": 0.34962032902410906,
+      "auroc": 0.6720731202813114
+    },
+    "status": {
+      "gsm8k_greedy_uncertainty": "ok",
+      "gsm8k_mbr_uncertainty": "ok"
+    }
+  }
+}
