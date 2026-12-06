@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-06] - core_claim_plus (hardening)
+- Rebuilt the gym on fixed, gym-owned GSM8K bundles from the paper's Mistral-7B-v0.1 base model (paper sampling settings, paper cross-encoder): 1000 visible train questions, all 1319 GSM8K test questions hidden, test prompts drawn with a secret.
+- Hidden test scores only one uncertainty per anonymous row; failures get worst values; labels off disk during the method run.
+- Reference CoCoA: greedy PRR 0.430 / AUROC 0.684, MBR PRR 0.694 / AUROC 0.794; each CoCoA variant beats its confidence measure in both protocols; on MBR the reference beats every single signal, on greedy it ties consistency. Details and shortcut scores in HARDENING.md.
+
 ### [2026-06-04 22:16] - core_claim_plus
 - Final verification restored the last validated `core_claim_plus` state after an unverified pending rerun patch left code and artifacts inconsistent.
 - Fixed the MBR train/test split so all IDs are within the reproducible 48-row MBR artifact and both slices distinguish combined uncertainty from confidence-only baselines.

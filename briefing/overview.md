@@ -18,10 +18,11 @@ shows improved rejection performance on QA, summarization, and translation.
 - On the paper's main greedy-decoding table, CoCoA-family scores improve over
   their corresponding SP, PPL, and MTE confidence baselines across QA, NMT, and
   summarization aggregates.
-- The paper reports GSM8K PRR/AUROC improvements for several 7B/8B base
-  models; this workspace reproduces the GSM8K setting at smaller scale with an
-  accessible open model.
-- Reproduced milestone: `core_claim_plus`. On 64 GSM8K best-sample examples
-  with the Qwen3 replacement model, CoCoA-SP reached PRR 0.586 versus SP 0.509
-  and consistency 0.351. On 48 GSM8K MBR-selection examples, CoCoA-SP reached
-  PRR 0.793 versus SP 0.578 and consistency 0.372.
+- This gym reproduces the GSM8K setting with one of the paper's own models
+  (Mistral-7B-v0.1 base, 8-shot chain-of-thought, 10 samples at T=1.0 /
+  top-k 50, RoBERTa-large STS-B cross-encoder) on all 1319 GSM8K test
+  questions (hidden) and 1000 train questions (visible).
+- Reproduced milestone: `core_claim_plus`. Hidden-test PRR of the reference
+  CoCoA: greedy 0.430 (SP 0.371, MTE 0.271, consistency 0.444), MBR 0.694
+  (SP 0.673, MTE 0.538, consistency 0.479); every CoCoA variant beats its own
+  confidence measure in both protocols.

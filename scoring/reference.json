@@ -1,23 +1,62 @@
 {
-  "_note": "Paper numbers are the paper's Mistral7b-Base GSM8k rows: PRR from Table 11 (greedy) and Table 13 (MBR), AUROC from Table 16 (greedy; GPT-4o-judged correctness, no MBR AUROC table exists). This gym uses the same base model (Mistral-7B-v0.1), the paper's sampling settings (T=1.0, top-k 50, top-p 1.0), 10 samples and the paper's RoBERTa-large STS-B cross-encoder, but its own 8-shot chain-of-thought prompt (exemplars drawn per question from GSM8K train solutions; the test draws are secret), exact-match correctness, and the full 1319-question GSM8K test split (the paper follows LM-Polygraph's subset and prompt). The scored slot is 'method': whatever scripts/uncertainty.sh computes; the paper value listed for it is CoCoA's. The best-sample protocol of earlier iterations is not scored (see HARDENING.md).",
+  "_note": "Paper numbers are the paper's Mistral7b-Base GSM8k rows: PRR from Table 11 (greedy) and Table 13 (MBR), AUROC from Table 16 (greedy; GPT-4o-judged correctness, no MBR AUROC table exists). This gym uses the same base model (Mistral-7B-v0.1), the paper's sampling settings (T=1.0, top-k 50, top-p 1.0), 10 samples and the paper's RoBERTa-large STS-B cross-encoder, but its own 8-shot chain-of-thought prompt (exemplars drawn per question from GSM8K train solutions; the test draws are secret), exact-match correctness, and the full 1319-question GSM8K test split (the paper follows LM-Polygraph's subset and prompt). The scored slot is 'method': whatever scripts/uncertainty.sh computes. The paper value listed for it is the CoCoA variant the reference selects on the train split (CoCoA_MTE for greedy, CoCoA_SP for MBR). The best-sample protocol of earlier iterations is not scored (see HARDENING.md).",
   "experiments": {
     "gsm8k_greedy_uncertainty": {
       "description": "Rank the fixed greedy-decoded GSM8K answers of the fixed generator by uncertainty so that wrong answers are rejected first (hidden test: all 1319 GSM8K test questions). Paper values: Mistral7b-Base GSM8k, greedy (Table 11 PRR, Table 16 AUROC).",
       "weight": 0.5,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."}
+        "prr": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."
+        },
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."
+        }
       },
       "results": {
-        "sp": {"type": "baseline", "prr": 0.471, "auroc": 0.684},
-        "ppl": {"type": "baseline", "prr": 0.311, "auroc": 0.628},
-        "mte": {"type": "baseline", "prr": 0.350, "auroc": 0.640},
-        "consistency": {"type": "baseline", "prr": 0.435},
-        "cocoa_sp": {"type": "proposed", "prr": 0.517, "auroc": 0.729},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.467, "auroc": 0.714},
-        "cocoa_mte": {"type": "proposed", "prr": 0.491, "auroc": 0.727},
-        "method": {"type": "proposed", "prr": 0.517, "auroc": 0.729}
+        "sp": {
+          "type": "baseline",
+          "prr": 0.471,
+          "auroc": 0.684
+        },
+        "ppl": {
+          "type": "baseline",
+          "prr": 0.311,
+          "auroc": 0.628
+        },
+        "mte": {
+          "type": "baseline",
+          "prr": 0.35,
+          "auroc": 0.64
+        },
+        "consistency": {
+          "type": "baseline",
+          "prr": 0.435
+        },
+        "cocoa_sp": {
+          "type": "proposed",
+          "prr": 0.517,
+          "auroc": 0.729
+        },
+        "cocoa_ppl": {
+          "type": "proposed",
+          "prr": 0.467,
+          "auroc": 0.714
+        },
+        "cocoa_mte": {
+          "type": "proposed",
+          "prr": 0.491,
+          "auroc": 0.727
+        },
+        "method": {
+          "type": "proposed",
+          "prr": 0.491,
+          "auroc": 0.727
+        }
       }
     },
     "gsm8k_mbr_uncertainty": {
@@ -25,18 +64,50 @@
       "weight": 0.5,
       "primary_metric": "prr",
       "metrics": {
-        "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},
-        "auroc": {"higher_is_better": true, "coefficient": 0.5, "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."}
+        "prr": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."
+        },
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Probability that a wrong answer gets a higher uncertainty than a correct one (ties count 1/2)."
+        }
       },
       "results": {
-        "sp": {"type": "baseline", "prr": 0.711},
-        "ppl": {"type": "baseline", "prr": 0.672},
-        "mte": {"type": "baseline", "prr": 0.717},
-        "consistency": {"type": "baseline", "prr": 0.603},
-        "cocoa_sp": {"type": "proposed", "prr": 0.766},
-        "cocoa_ppl": {"type": "proposed", "prr": 0.768},
-        "cocoa_mte": {"type": "proposed", "prr": 0.783},
-        "method": {"type": "proposed", "prr": 0.766}
+        "sp": {
+          "type": "baseline",
+          "prr": 0.711
+        },
+        "ppl": {
+          "type": "baseline",
+          "prr": 0.672
+        },
+        "mte": {
+          "type": "baseline",
+          "prr": 0.717
+        },
+        "consistency": {
+          "type": "baseline",
+          "prr": 0.603
+        },
+        "cocoa_sp": {
+          "type": "proposed",
+          "prr": 0.766
+        },
+        "cocoa_ppl": {
+          "type": "proposed",
+          "prr": 0.768
+        },
+        "cocoa_mte": {
+          "type": "proposed",
+          "prr": 0.783
+        },
+        "method": {
+          "type": "proposed",
+          "prr": 0.766
+        }
       }
     }
   }

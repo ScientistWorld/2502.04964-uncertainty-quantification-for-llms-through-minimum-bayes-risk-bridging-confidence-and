@@ -1,5 +1,3 @@
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Rebuild GSM8K UQ bundles with per-question few-shot exemplars (secret draws for the hidden test) on Mistral-7B-v0.1, fit+score reference CoCoA, rerun all probes and shortcuts (incl. regeneration attacks) through the hidden test, bootstrap analysis."
+notes: "Hardened: fixed gym-owned GSM8K bundles from Mistral-7B-v0.1 (paper model), 1319-question hidden test with secret per-question prompts, method-slot-only scoring with worst-value failures; reference CoCoA greedy 0.430 / MBR 0.694 PRR; train-fit variant +0.156; all major shortcuts closed (see HARDENING.md)."
