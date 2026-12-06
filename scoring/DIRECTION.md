@@ -2,28 +2,27 @@
 
 ## Research Problem
 
-This benchmark concerns uncertainty quantification for LLM-generated answers:
-given a fixed generated output, assign a scalar score that makes unreliable
-answers easy to reject.
+Uncertainty quantification for LLM-generated answers: given a fixed answer and
+what the model reveals about it (token-level confidence, extra samples,
+semantic agreement between generations), produce one score that makes
+unreliable answers easy to reject.
 
 ## Core Contribution
 
-The relevant research direction is combining model-internal confidence signals
-with cross-sample agreement or semantic stability signals. Improvements should
-address how to estimate, calibrate, or combine these uncertainty signals.
+The relevant direction is how to estimate and combine model-internal
+confidence signals with cross-sample agreement signals, and how to make the
+combination robust across answer-selection protocols.
 
 ## Approach Scope
 
-Scientists may modify the uncertainty score, the similarity estimator, the
-sampling strategy used for uncertainty estimation, or calibration of the final
-score. The scored answer generation protocol and dataset should remain fixed.
+Scientists may change how confidence is measured from the token statistics,
+how agreement is aggregated from the similarity matrix, how the signals are
+combined, and how the final score is calibrated or learned from the train
+split. The answers, the samples (fixed budget of 10 per question) and the
+similarity model are fixed by the gym.
 
 ## Out of Bounds
 
-- Switching to a larger or instruction-tuned generator to improve answer
-  accuracy instead of uncertainty quality.
-- Replacing uncertainty quantification with supervised correctness prediction
-  trained on GSM8K test labels.
-- Changing the problem to reranking many generated answers by answer quality.
-  Each benchmark split scores uncertainty for the response selected by that
-  experiment's fixed protocol.
+- Anything that uses GSM8K test questions or answers (see CONSTRAINTS.md).
+- Changing the generated answers, the generator, the samples or the similarity
+  model of the scored bundles.

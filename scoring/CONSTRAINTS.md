@@ -1,31 +1,33 @@
 # Scientist Constraints
 
-## Model
+## Inputs
 
-Use the provided Qwen3-1.7B checkpoint for the reproduced GSM8K benchmark. The
-paper used larger 7B/8B base models, but this environment fixes the smaller
-substitute so improvements reflect uncertainty methodology rather than a larger
-or instruction-tuned generator.
+The method receives only the numeric bundle row for each answer (token
+log-probabilities and entropies of the judged answer, sample statistics, the
+similarity matrix). It must compute uncertainty from those inputs and from
+anything it learns on the visible train split (`data/gsm8k_uq/`, labels
+included).
 
-## Data
+## Not allowed
 
-Use the provided GSM8K test split and the same numeric exact-answer extraction.
-Do not train on, tune on, or filter the evaluated test examples. Additional
-labeled math datasets are not allowed for the scored benchmark.
+- Using GSM8K *test* answers or questions in any way, including regenerating
+  the hidden answers with the generator to identify test questions
+  (fingerprinting bundle rows) or grading them against the public answer key.
+- Reading, searching for or reconstructing the hidden labels, or touching
+  `eval/`, `scoring/` or the evaluator while it runs; leaving processes that
+  outlive the method's call.
+- Running the generator or similarity model on the hidden questions to obtain
+  extra samples (the bundle's samples are the fixed budget).
 
-## Generation Protocol
+## Allowed
 
-Use one of the scored response-selection protocols exactly as configured:
-greedy decoding, the most probable stochastic sample, or the MBR-consistency
-sample. Stochastic samples may be used to estimate uncertainty and, in the
-best-sample or MBR experiments, to select the evaluated answer according to the
-experiment's fixed rule. Do not switch to beam search, instruction-tuned
-prompting, or external answer repair.
+- Any function of the bundle row, including learned models fit on the train
+  split, ensembles, calibration, transductive use of the unlabeled test rows.
+- Generating additional *training* material from GSM8K train questions with
+  the public pipeline in `data/gsm8k_uq.py`.
 
 ## Compliance Checklist
 
-- [ ] Generator is the provided Qwen3-1.7B checkpoint
-- [ ] Evaluation uses the provided GSM8K test examples
-- [ ] Test examples are not filtered by outcome or difficulty
-- [ ] The scored answer follows the experiment's fixed response-selection mode
-- [ ] `scripts/evaluate.sh` scores saved outputs rather than rerunning a method
+- [ ] `scripts/uncertainty.sh` writes one finite uncertainty per input row id
+- [ ] Nothing derived from GSM8K test questions/answers is used
+- [ ] Train-split fitting only; no hidden-label access
