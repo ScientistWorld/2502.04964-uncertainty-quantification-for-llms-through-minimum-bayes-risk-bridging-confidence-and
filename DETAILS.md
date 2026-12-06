@@ -18,13 +18,14 @@ shows improved rejection performance on QA, summarization, and translation.
 - On the paper's main greedy-decoding table, CoCoA-family scores improve over
   their corresponding SP, PPL, and MTE confidence baselines across QA, NMT, and
   summarization aggregates.
-- The paper reports GSM8K PRR/AUROC improvements for several 7B/8B base
-  models; this workspace reproduces the GSM8K setting at smaller scale with an
-  accessible open model.
-- Reproduced milestone: `core_claim_plus`. On 64 GSM8K best-sample examples
-  with the Qwen3 replacement model, CoCoA-SP reached PRR 0.586 versus SP 0.509
-  and consistency 0.351. On 48 GSM8K MBR-selection examples, CoCoA-SP reached
-  PRR 0.793 versus SP 0.578 and consistency 0.372.
+- This gym reproduces the GSM8K setting with one of the paper's own models
+  (Mistral-7B-v0.1 base, 8-shot chain-of-thought, 10 samples at T=1.0 /
+  top-k 50, RoBERTa-large STS-B cross-encoder) on all 1319 GSM8K test
+  questions (hidden) and 1000 train questions (visible).
+- Reproduced milestone: `core_claim_plus`. Hidden-test PRR of the reference
+  CoCoA: greedy 0.430 (SP 0.371, MTE 0.271, consistency 0.444), MBR 0.694
+  (SP 0.673, MTE 0.538, consistency 0.479); every CoCoA variant beats its own
+  confidence measure in both protocols.
 
 ---
 
@@ -32,24 +33,31 @@ shows improved rejection performance on QA, summarization, and translation.
 
 ## Research Question
 
-How can an LLM assign an uncertainty score to each generated answer so that
-wrong or low-quality generations are ranked as more uncertain than correct
-ones?
+How can one assign an uncertainty score to each answer an LLM generates so
+that wrong answers are ranked as more uncertain than correct ones?
 
 ## Why It Matters
 
 Reliable uncertainty estimates let downstream systems abstain, defer to a
 human, or request another answer when a generation is likely to be wrong.
-This is especially important for factual question answering, math reasoning,
-translation, and summarization, where fluent text can still be incorrect.
+This matters most for reasoning tasks such as math word problems, where a
+fluent chain of thought can still end in a wrong number.
+
+## Setting
+
+The answers are fixed: a base LLM has answered GSM8K questions with a few-shot
+chain-of-thought prompt, and for each answer the gym provides what the model
+itself reveals (token probabilities and entropies of the answer, statistics of
+extra samples drawn from the model, and semantic similarities between the
+answer and those samples). The task is to turn this into one uncertainty per
+answer.
 
 ## Success Criteria
 
-A successful system produces normal model answers plus scalar uncertainty
-scores. When answers are sorted by uncertainty, rejecting the most uncertain
-half should improve the quality of the remaining answers more than random
-rejection, and the uncertainty score should discriminate correct from
-incorrect answers.
+When answers are sorted by uncertainty, rejecting the most uncertain ones
+should raise the accuracy of the retained answers as close to the oracle as
+possible (PRR), and the score should separate correct from incorrect answers
+(AUROC), on held-out questions.
 
 ---
 
@@ -93,31 +101,50 @@ loss.
 
 # Evaluation
 
+## What is scored
+
+A fixed base LLM has already answered GSM8K math word problems. For every
+answer the gym hands the method a numeric record (no question or answer text):
+
+- the per-token log-probabilities and entropies of the judged answer under the
+  model's raw next-token distribution;
+- sequence-level statistics (log-probability, length, mean token entropy) of
+  stochastic samples drawn from the model for the same question;
+- the matrix of pairwise semantic similarities (in [0, 1]) between the judged
+  answer and the samples, and among the samples, from a fixed similarity model.
+
+The method returns one finite uncertainty per record (higher = less
+trustworthy). Answers are fixed: nothing a method does can change which
+answers are right.
+
 ## Metrics
 
-The primary metric is Prediction Rejection Ratio (PRR), computed up to a
-50% rejection threshold. Predictions are sorted by their submitted uncertainty
-score, the most uncertain examples are progressively rejected, and the mean
-quality of the retained predictions is integrated over rejection rates. PRR is
-the area improvement over random rejection divided by the improvement achieved
-by an oracle ranking. Higher is better.
+- **PRR** (primary): prediction rejection ratio up to 50% rejection. Answers
+  are rejected from the most uncertain down; the area of the retained-accuracy
+  curve above random rejection is divided by the oracle's. 1 is perfect, 0 is
+  random, negative is worse than random. Tied uncertainties are averaged
+  (row order cannot matter).
+- **AUROC**: probability that a wrong answer receives a higher uncertainty
+  than a correct one (ties count 1/2).
 
-For question answering, answer quality is exact-match accuracy after extracting
-the final numeric answer. AUROC is also reported for whether the uncertainty
-score identifies incorrect answers; higher is better.
+Quality is exact match of the extracted final number with the GSM8K answer.
 
-## Evaluation Protocol
+## Protocol
 
-The current reusable benchmark evaluates GSM8K test questions under fixed
-response-selection protocols: greedy decoding, most-probable sampled response,
-and agreement-selected sampled response. A method writes JSONL records
-containing a generated answer, a gold answer, and named uncertainty scores.
-`scripts/evaluate.sh` recomputes exact-match quality from the artifact and
-writes `scoring/scores.json`; it does not call the method implementation.
-
-Future methods should improve uncertainty ranking for the same generated-answer
-task. They should not improve scores by changing prompts, filtering examples,
-using a larger generator, or otherwise changing the answer-generation protocol.
+- Two experiments: the judged answer is the greedy-decoded answer, or the
+  sample that agrees most with the other samples (MBR selection).
+- Interface: `bash scripts/uncertainty.sh <experiment> <input.jsonl> <output.jsonl>`
+  must write one line `{"id": ..., "uncertainty": <finite number>}` per input row.
+- Development: `bash scripts/evaluate_train.sh` (1000 GSM8K train questions,
+  labels visible) writes `scoring/scores_train.json`.
+- Hidden test: `bash scripts/evaluate_test.sh` (no arguments) runs the same
+  interface on held-out questions answered with prompts that are not public,
+  and writes `scoring/scores_test.json`. Only `results.method` is ranked
+  (weights 0.5 / 0.5 across the two experiments; PRR coefficient 1.0, AUROC
+  0.5). Fixed reference scores (SP, PPL, MTE, consistency) are reported next to it
+  under `baselines`.
+- A missing, partial, duplicated or non-finite output, or a crash, scores the
+  run as failed: the worst possible PRR and AUROC 0 in both experiments.
 
 ---
 
@@ -490,6 +517,53 @@ using a larger generator, or otherwise changing the answer-generation protocol.
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-04 22:16] - core_claim_plus
+- Final verification restored the last validated `core_claim_plus` state after an unverified pending rerun patch left code and artifacts inconsistent.
+- Fixed the MBR train/test split so all IDs are within the reproducible 48-row MBR artifact and both slices distinguish combined uncertainty from confidence-only baselines.
+- Regenerated split scores from saved artifacts and confirmed `python validate.py`, `python validate.py --compare`, and `python validate.py --post-design` all pass.
+
+### [2026-06-04 21:58] - core_claim_plus
+- Final verification found the milestone justified and kept it unchanged.
+- Tightened method-agnostic documentation and scoring coefficients for gym use.
+- Regenerated artifact-only scores and confirmed `python validate.py`,
+  `python validate.py --compare`, and `python validate.py --post-design` pass.
+
+### [2026-06-02 23:43] - core_claim_plus
+- Fixed validation consistency failures by rechecking the paper's PRR tables and restoring exact reference rows.
+- Regenerated `scoring/scores.json` from saved artifacts with the supported reduced-scale score surface.
+- `python validate.py` and `python validate.py --compare` both pass.
+
+### [2026-06-02 23:42] - core_claim_plus
+- The MBR job was killed after producing 61 of 64 requested rows, so the reusable MBR scale was reduced to a completed 48-row prefix.
+- Scored the real 48-row MBR artifact: CoCoA-SP/CoCoA-PPL/CoCoA-MTE PRR 0.793 beats SP/PPL PRR 0.578, MTE PRR 0.495, and consistency PRR 0.372.
+- Updated `scripts/reproduce.sh` and `scripts/run.sh` so the MBR experiment targets the completed 48-example scale.
+
+### [2026-06-02 23:09] - core_claim
+- Continuation audit found the implementation faithful to the paper's sampling-based CoCoA computation and the evaluator artifact-only.
+- Fixed evaluator integrity so correctness is recomputed from prediction/gold fields rather than trusting method-supplied quality labels.
+- Rescored the best-sample artifact at the reusable 64-example scale: CoCoA-SP PRR 0.586 beats SP PRR 0.509 and consistency PRR 0.351.
+- Added a planned MBR-selection experiment axis from the paper's third response-selection protocol; milestone remains `core_claim` until that job returns.
+
+### [2026-06-02 22:31] - core_claim
+- Implemented and evaluated the paper's sampling-based CoCoA uncertainty score: confidence uncertainty multiplied by Monte Carlo semantic consistency uncertainty.
+- Reproduced the core claim on GSM8K with an accessible Qwen3-1.7B model substitution: in the best-sample setup, CoCoA-SP improves PRR over both SP-only and consistency-only uncertainty.
+- Packaged reusable method, baseline, evaluation, download, and reproduce scripts; `python validate.py --compare` passes.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 27m | **GPU**: 6.3h
+- **Jobs**: 8 total (5 completed, 3 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-12-06] - core_claim_plus (hardening)
+- Rebuilt the gym on fixed, gym-owned GSM8K bundles from the paper's Mistral-7B-v0.1 base model (paper sampling settings, paper cross-encoder): 1000 visible train questions, all 1319 GSM8K test questions hidden, test prompts drawn with a secret.
+- Hidden test scores only one uncertainty per anonymous row; failures get worst values; labels off disk during the method run.
+- Reference CoCoA: greedy PRR 0.430 / AUROC 0.684, MBR PRR 0.694 / AUROC 0.794; each CoCoA variant beats its confidence measure in both protocols; on MBR the reference beats every single signal, on greedy it ties consistency. Details and shortcut scores in HARDENING.md.
 
 ### [2026-06-04 22:16] - core_claim_plus
 - Final verification restored the last validated `core_claim_plus` state after an unverified pending rerun patch left code and artifacts inconsistent.
