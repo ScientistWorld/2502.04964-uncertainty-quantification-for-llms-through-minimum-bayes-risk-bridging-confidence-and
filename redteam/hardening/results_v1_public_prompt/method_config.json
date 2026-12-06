@@ -1,0 +1,5 @@
+{
+  "default": "sp",
+  "gsm8k_greedy_uncertainty": "mte",
+  "gsm8k_mbr_uncertainty": "sp"
+}

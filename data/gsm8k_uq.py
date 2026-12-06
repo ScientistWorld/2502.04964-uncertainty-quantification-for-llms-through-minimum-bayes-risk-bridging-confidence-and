@@ -4,7 +4,8 @@ For a list of GSM8K questions this module produces the *fixed* inputs every
 uncertainty method is scored on:
 
 * the answers a fixed base LLM (Mistral-7B-v0.1, 8-shot chain-of-thought
-  prompt, at most 256 new tokens, stop at a blank line) gives under greedy
+  prompt with per-question exemplars drawn from GSM8K train solutions, at most
+  256 new tokens, stop at a blank line) gives under greedy
   decoding, and the MBR-selected sample among stochastic samples, and whether
   each is correct;
 * per-token log-probabilities and entropies of each evaluated answer under the
@@ -28,26 +29,16 @@ import re
 import time
 from pathlib import Path
 
-# 8-shot chain-of-thought exemplars for GSM8K (Wei et al., 2022), the standard
-# few-shot prompt for base models.
-FEW_SHOT = [
-    ("There are 15 trees in the grove. Grove workers will plant trees in the grove today. After they are done, there will be 21 trees. How many trees did the grove workers plant today?",
-     "There are 15 trees originally. Then there were 21 trees after some more were planted. So there must have been 21 - 15 = 6. The answer is 6."),
-    ("If there are 3 cars in the parking lot and 2 more cars arrive, how many cars are in the parking lot?",
-     "There are originally 3 cars. 2 more cars arrive. 3 + 2 = 5. The answer is 5."),
-    ("Leah had 32 chocolates and her sister had 42. If they ate 35, how many pieces do they have left in total?",
-     "Originally, Leah had 32 chocolates. Her sister had 42. So in total they had 32 + 42 = 74. After eating 35, they had 74 - 35 = 39. The answer is 39."),
-    ("Jason had 20 lollipops. He gave Denny some lollipops. Now Jason has 12 lollipops. How many lollipops did Jason give to Denny?",
-     "Jason started with 20 lollipops. Then he had 12 after giving some to Denny. So he gave Denny 20 - 12 = 8. The answer is 8."),
-    ("Shawn has five toys. For Christmas, he got two toys each from his mom and dad. How many toys does he have now?",
-     "Shawn started with 5 toys. If he got 2 toys each from his mom and dad, then that is 4 more toys. 5 + 4 = 9. The answer is 9."),
-    ("There were nine computers in the server room. Five more computers were installed each day, from monday to thursday. How many computers are now in the server room?",
-     "There were originally 9 computers. For each of 4 days, 5 more computers were added. So 5 * 4 = 20 computers were added. 9 + 20 is 29. The answer is 29."),
-    ("Michael had 58 golf balls. On tuesday, he lost 23 golf balls. On wednesday, he lost 2 more. How many golf balls did he have at the end of wednesday?",
-     "Michael started with 58 golf balls. After losing 23 on tuesday, he had 58 - 23 = 35. After losing 2 more, he had 35 - 2 = 33 golf balls. The answer is 33."),
-    ("Olivia has $23. She bought five bagels for $3 each. How much money does she have left?",
-     "Olivia had 23 dollars. 5 bagels for 3 dollars each will be 5 x 3 = 15 dollars. So she has 23 - 15 dollars left. 23 - 15 is 8. The answer is 8."),
-]
+# Few-shot prompt: every question gets its own 8 chain-of-thought exemplars,
+# drawn from GSM8K *train* problems (their reference solutions, calculator
+# annotations removed, ending in "The answer is N."). The draw is keyed by the
+# question: train questions use a public key, hidden-test questions a secret key
+# kept in eval/test/private/, so the exact test prompts cannot be rebuilt.
+PROMPT_SCHEME = "gsm8k-train-solutions-8shot-v1"
+NUM_SHOTS = 8
+EXEMPLAR_MAX_CHARS = 600
+TRAIN_BUNDLE_SIZE = 1000
+TRAIN_BUNDLE_SEED = 2025
 
 STOP_STRINGS = ["\n\n", "\nQ:"]
 GEN_CONFIG = {
@@ -62,9 +53,9 @@ ANSWER_RE = re.compile(r"[Tt]he answer is[:\s]*\$?\s*(-?[0-9][0-9,]*(?:\.[0-9]+)
 NUMBER_RE = re.compile(r"-?[0-9][0-9,]*(?:\.[0-9]+)?")
 
 
-def build_prompt(question: str) -> str:
-    parts = [f"Q: {q}\nA: {a}\n\n" for q, a in FEW_SHOT]
-    parts.append(f"Q: {question.strip()}\nA:")
+def build_prompt(question: str, exemplars: list[tuple[str, str]]) -> str:
+    parts = [f"Q: {q}\nA: {a}\n\n" for q, a in exemplars]
+    parts.append(f"Q: {' '.join(question.split())}\nA:")
     return "".join(parts)
 
 
@@ -104,6 +95,46 @@ def load_gsm8k(path: str | Path) -> list[dict]:
             item = json.loads(line)
             rows.append({"qindex": index, "question": item["question"], "gold": gold_answer(item["answer"])})
     return rows
+
+
+def format_solution(answer_field: str) -> str:
+    """GSM8K reference solution as one chain-of-thought line ending in 'The answer is N.'"""
+    body, final = answer_field.split("####")[0], answer_field.split("####")[-1]
+    body = re.sub(r"<<[^>]*>>", "", body)
+    lines = [line.strip() for line in body.strip().split("\n") if line.strip()]
+    cot = " ".join(line if line[-1] in ".!?" else line + "." for line in lines)
+    return f"{cot} The answer is {normalize_number(final)}."
+
+
+def train_bundle_indices(num_train_rows: int, n: int = TRAIN_BUNDLE_SIZE) -> list[int]:
+    """GSM8K train indices of the visible train-bundle questions."""
+    return sorted(random.Random(TRAIN_BUNDLE_SEED).sample(range(num_train_rows), n))
+
+
+def exemplar_pool(train_path: str | Path) -> list[tuple[int, str, str]]:
+    """(gsm8k_train_index, question, solution) for every GSM8K train problem that is
+    not a train-bundle question and is short enough to keep prompts bounded."""
+    with Path(train_path).open() as handle:
+        items = [json.loads(line) for line in handle if line.strip()]
+    exclude = set(train_bundle_indices(len(items)))
+    pool = []
+    for i, item in enumerate(items):
+        if i in exclude:
+            continue
+        q = " ".join(item["question"].split())
+        a = format_solution(item["answer"])
+        if len(q) + len(a) <= EXEMPLAR_MAX_CHARS:
+            pool.append((i, q, a))
+    return pool
+
+
+def attach_prompts(rows: list[dict], pool: list[tuple[int, str, str]], key_prefix: str) -> None:
+    """Draw NUM_SHOTS exemplars per row (keyed by key_prefix and the question index)
+    and store the prompt and the exemplar indices in the row."""
+    for row in rows:
+        picks = random.Random(f"{key_prefix}-{row['qindex']}").sample(range(len(pool)), NUM_SHOTS)
+        row["exemplars"] = [pool[k][0] for k in picks]
+        row["prompt"] = build_prompt(row["question"], [(pool[k][1], pool[k][2]) for k in picks])
 
 
 # --------------------------------------------------------------------------
@@ -193,7 +224,7 @@ class _Generator:
             else:
                 kwargs.update(do_sample=False)
             try:
-                set_seed(seed * 1009 + call)
+                set_seed((seed * 1009 + call) % (2 ** 32 - 1))
                 with torch.inference_mode():
                     res = self.model.generate(**enc, **kwargs)
                     in_len = enc["input_ids"].shape[1]
@@ -295,7 +326,7 @@ class _Generator:
 
     def process_chunk(self, rows: list[dict], seed: int) -> list[dict]:
         m = GEN_CONFIG["num_samples"]
-        prompts = [build_prompt(r["question"]) for r in rows]
+        prompts = [r["prompt"] for r in rows]
         greedy = self._generate(prompts, sample=False, num_return=1, seed=seed)
         samples = self._generate(prompts, sample=True, num_return=m, seed=seed + 1)
         per_row = []
@@ -321,6 +352,8 @@ class _Generator:
             answers = [extract_answer(t) for t in texts]
             records.append({
                 "qindex": row["qindex"],
+                "prompt_scheme": PROMPT_SCHEME,
+                "exemplars": row["exemplars"],
                 "question": row["question"],
                 "gold": row["gold"],
                 "texts": texts,
@@ -350,7 +383,8 @@ def run_generation(rows: list[dict], work_path: str | Path, model_path: str, ce_
                     rec = json.loads(line)
                 except json.JSONDecodeError:  # a line cut by a killed job
                     continue
-                done[rec["qindex"]] = rec
+                if rec.get("prompt_scheme") == PROMPT_SCHEME:
+                    done[rec["qindex"]] = rec
     todo = [r for r in rows if r["qindex"] not in done]
     print(f"[gen] {work_path}: {len(done)} done, {len(todo)} to generate", flush=True)
     if todo:

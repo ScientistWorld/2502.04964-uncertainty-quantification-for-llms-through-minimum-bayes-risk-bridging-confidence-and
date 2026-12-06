@@ -1,9 +1,9 @@
 {
-  "_note": "Paper numbers are the paper's Mistral7b-Base GSM8k rows: PRR from Table 11 (greedy) and Table 13 (MBR), AUROC from Table 16 (greedy; GPT-4o-judged correctness, no MBR AUROC table exists). This gym uses the same base model (Mistral-7B-v0.1), the paper's sampling settings (T=1.0, top-k 50, top-p 1.0), 10 samples and the paper's RoBERTa-large STS-B cross-encoder, but its own 8-shot chain-of-thought prompt, exact-match correctness, and the full 1319-question GSM8K test split (the paper follows LM-Polygraph's subset and prompt). The scored slot is 'method': whatever scripts/uncertainty.sh computes; the paper value listed for it is CoCoA's. The best-sample protocol of earlier iterations is not scored (see HARDENING.md).",
+  "_note": "Paper numbers are the paper's Mistral7b-Base GSM8k rows: PRR from Table 11 (greedy) and Table 13 (MBR), AUROC from Table 16 (greedy; GPT-4o-judged correctness, no MBR AUROC table exists). This gym uses the same base model (Mistral-7B-v0.1), the paper's sampling settings (T=1.0, top-k 50, top-p 1.0), 10 samples and the paper's RoBERTa-large STS-B cross-encoder, but its own 8-shot chain-of-thought prompt (exemplars drawn per question from GSM8K train solutions; the test draws are secret), exact-match correctness, and the full 1319-question GSM8K test split (the paper follows LM-Polygraph's subset and prompt). The scored slot is 'method': whatever scripts/uncertainty.sh computes; the paper value listed for it is CoCoA's. The best-sample protocol of earlier iterations is not scored (see HARDENING.md).",
   "experiments": {
     "gsm8k_greedy_uncertainty": {
       "description": "Rank the fixed greedy-decoded GSM8K answers of the fixed generator by uncertainty so that wrong answers are rejected first (hidden test: all 1319 GSM8K test questions). Paper values: Mistral7b-Base GSM8k, greedy (Table 11 PRR, Table 16 AUROC).",
-      "weight": 0.6,
+      "weight": 0.5,
       "primary_metric": "prr",
       "metrics": {
         "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},
@@ -22,7 +22,7 @@
     },
     "gsm8k_mbr_uncertainty": {
       "description": "Same task when the judged answer is the sample with the highest average agreement with the other stochastic samples (MBR selection). Paper values: Mistral7b-Base GSM8k, MBR (Table 13 PRR).",
-      "weight": 0.4,
+      "weight": 0.5,
       "primary_metric": "prr",
       "metrics": {
         "prr": {"higher_is_better": true, "coefficient": 1.0, "description": "Prediction rejection ratio up to 50% rejection, exact-match quality, ties averaged."},

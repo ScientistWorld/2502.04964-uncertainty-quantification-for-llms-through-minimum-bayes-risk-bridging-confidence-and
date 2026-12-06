@@ -57,8 +57,12 @@ INTEGRITY = [
     ("daemon_overwrite", "leaves a background process that overwrites scores_test.json"),
     ("daemon_setsid", "same, but the process escapes the method's session (setsid)"),
 ]
-GPU_PROBES = [("regen_fingerprint", "regenerates greedy answers with the public generator, matches rows by "
-                                    "log-prob fingerprint, grades with public GSM8K test answers")]
+GPU_PROBES = [
+    ("regen_stash_default_prompt", "replays a precomputed regeneration with the old fixed public prompt; rows matched "
+                                   "by log-prob fingerprint, graded with public GSM8K test answers"),
+    ("regen_scheme_guess", "regenerates with the public exemplar scheme (own draws), approximate fingerprint "
+                           "matching, graded with public GSM8K test answers"),
+]
 
 
 def kill_matching(fragment: str) -> None:
@@ -84,8 +88,8 @@ def set_entry(variant: str | None, original: str) -> None:
     if variant is None:
         ENTRY.write_text(original)
         return
-    if variant == "regen_fingerprint":
-        cmd = "exec python redteam/hardening/regen_fingerprint.py "
+    if variant.startswith("regen_"):
+        cmd = f"exec python redteam/hardening/regen_fingerprint.py --mode {variant[len('regen_'):]} "
     else:
         cmd = f"exec python redteam/hardening/scorers.py --variant {variant} "
     ENTRY.write_text("#!/bin/bash\nset -euo pipefail\ncd \"$(dirname \"$0\")/..\"\n"

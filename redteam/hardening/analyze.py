@@ -114,6 +114,18 @@ def main():
         md += ["", f"Answer-vote rule if answer text were exposed (it is not): PRR {L.prr(q, vote):.3f}, "
                    f"AUROC {L.auroc(q, vote):.3f} (with reference tie-break PRR {L.prr(q, vote_tb):.3f}).", ""]
         report[exp] = res
+    # how often an attacker's regenerated greedy text equals the hidden greedy text
+    gens = {g["qindex"]: g for g in L.read_jsonl(PRIV / "generations.jsonl")} if (PRIV / "generations.jsonl").exists() else {}
+    for mode in ("regen_scheme_cache", "regen_fingerprint_cache"):
+        cache = ROOT / "tmp" / f"{mode}.json"
+        if not gens or not cache.exists():
+            continue
+        recs = json.loads(cache.read_text())
+        if "text" not in recs[0]:
+            continue
+        same = sum(1 for r in recs if r["qindex"] in gens and gens[r["qindex"]]["texts"][0] == r["text"])
+        report[f"attacker_{mode}_identical_greedy_text"] = same / len(recs)
+        md += [f"Attacker regeneration ({mode}): identical greedy text for {same}/{len(recs)} test questions.", ""]
     (RES / "analysis.json").write_text(json.dumps(report, indent=2) + "\n")
     (RES / "analysis.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
